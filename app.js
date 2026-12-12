@@ -13,6 +13,28 @@ const KID_MIN_IN = 48; // Elysia 122cm = 48.0in, Mason 136cm = 53.5in
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 let LOG = load('wdw.log', []);          // [{id, t}]
+let GONE = load('wdw.gone', []);        // un-ticked entries, kept so the other phone drops them too
+const logKey = e => `${e.id}|${e.t}`;
+// Shared ticks: every change goes to the trip-ticks Worker, which merges what each phone sends. Offline just retries next time.
+function saveLog() { save('wdw.log', LOG); save('wdw.gone', GONE); syncLog(); }
+let syncing = false, again = false;
+async function syncLog() {
+  if (!window.TICKS_URL) return;
+  if (syncing) { again = true; return; }
+  syncing = true;
+  try {
+    const r = await fetch(window.TICKS_URL, { method: 'POST', headers: { 'content-type': 'application/json', 'x-key': window.TICKS_KEY || '' }, body: JSON.stringify({ log: LOG, gone: GONE }) });
+    if (!r.ok) throw 0;
+    const m = await r.json(), before = LOG.length + '|' + GONE.length + '|' + LOG.map(logKey).sort().join();
+    const uni = (x, y) => [...new Map([...x, ...y].map(e => [logKey(e), e])).values()]; // keep ticks made while the request was in flight
+    GONE = uni(m.gone, GONE); const g = new Set(GONE.map(logKey)); LOG = uni(m.log, LOG).filter(e => !g.has(logKey(e))); save('wdw.log', LOG); save('wdw.gone', GONE);
+    if (before !== LOG.length + '|' + GONE.length + '|' + LOG.map(logKey).sort().join() && typeof render === 'function') render();
+  } catch { /* offline or key missing: ticks stay on this phone until the next sync */ }
+  syncing = false;
+  if (again) { again = false; syncLog(); }
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) syncLog(); });
+setTimeout(syncLog, 300);
 let OVR = load('wdw.park', {});          // {date: park|'none'}
 let CHECK = load('wdw.check', {});
 let SKIP = load('wdw.skip', []);          // ['date|rideId'] skipped that day, shown struck through
@@ -113,14 +135,14 @@ const activePark = () => nearPark() || parkFor(tripNow().day) || 'mk';
 function logRide(id, date) {
   if (date && doneOn(id, date)) { // untick: remove the latest log of this ride on that day
     const i = LOG.findLastIndex(l => l.id === id && orlandoDate(new Date(l.t)) === date);
-    const [gone] = LOG.splice(i, 1); save('wdw.log', LOG); render();
-    return toast(`Removed ${RIDE[id].name}`, () => { LOG.push(gone); save('wdw.log', LOG); render(); });
+    const [gone] = LOG.splice(i, 1); GONE.push(gone); saveLog(); render();
+    return toast(`Removed ${RIDE[id].name}`, () => { LOG.push({ ...gone, t: gone.t + 1 }); saveLog(); render(); });
   }
   if (date && skipped(id, date)) { SKIP.splice(SKIP.indexOf(date + '|' + id), 1); save('wdw.skip', SKIP); }
   // ticking a ride on another day's plan logs it on that day (noon Orlando), so it shows as done there
   const entry = { id, t: !date || date === orlandoDate() ? Date.now() : Date.parse(date + 'T12:00:00-05:00') };
-  LOG.push(entry); save('wdw.log', LOG); render();
-  toast(`Logged ${RIDE[id].name}`, () => { LOG = LOG.filter(l => l !== entry); save('wdw.log', LOG); render(); });
+  LOG.push(entry); saveLog(); render();
+  toast(`Logged ${RIDE[id].name}`, () => { LOG = LOG.filter(l => l !== entry); GONE.push(entry); saveLog(); render(); });
 }
 let toastTimer;
 function toast(msg, undo) {
@@ -848,8 +870,8 @@ document.addEventListener('click', e => {
   if (t.id === 'map-layers') { $('#layers').hidden = !$('#layers').hidden; return; }
   if (t.id === 'map-qx') { $('#map-q').value = ''; mapSearch(); return; }
   if (t.id === 'map-locate') { if (POS && MAP) MAP.flyTo([POS.lat, POS.lng], 18); else { LOCATE = true; startGeo(); } return; }
-  if (t.dataset.del) { const i = LOG.findIndex(l => l.t === +t.dataset.del); if (i < 0) return; const [gone] = LOG.splice(i, 1); save('wdw.log', LOG); render();
-    toast(`Removed ${RIDE[gone.id].name}`, () => { LOG.push(gone); save('wdw.log', LOG); render(); }); return; }
+  if (t.dataset.del) { const i = LOG.findIndex(l => l.t === +t.dataset.del); if (i < 0) return; const [gone] = LOG.splice(i, 1); GONE.push(gone); saveLog(); render();
+    toast(`Removed ${RIDE[gone.id].name}`, () => { LOG.push({ ...gone, t: gone.t + 1 }); saveLog(); render(); }); return; }
   if (t.dataset.focus) { FOCUS = t.dataset.focus; $('#ridesheet').close(); if (location.hash === t.getAttribute('href')) vMap(); return; } // same address: no hashchange, so draw now
   if (t.dataset.sort) { DIR.sort = t.dataset.sort; render(); return; }
   if (t.dataset.ride) { openRide(t.dataset.ride); return; }

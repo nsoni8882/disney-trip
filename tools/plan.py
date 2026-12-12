@@ -169,7 +169,12 @@ def main():
     GEN = re.compile(r'^(Early Entry|From \d|After lunch, slow down|Evening, before the show|After Fantasmic|Rain likely)')
     for d in days:
         if d['date'] >= FROM: d['steps'] = [x for x in d['steps'] if not GEN.match(x)]  # makes a rerun give the same result; lived days keep their text
-    frozen = {k for d in days if d['date'] < FROM for k in d.get('rides', [])}  # lived days count as ridden
+    frozen = {k for d in days if d['date'] < FROM for k in d.get('rides', [])}  # no tick data: assume lived days went as planned
+    try:  # what we really rode, ticked in the app and kept by the trip-ticks Worker; rides missed on past days go back into the pool
+        log = json.load(urllib.request.urlopen(urllib.request.Request('https://trip-ticks.nikunj-sap.workers.dev/ticks', headers={'User-Agent': 'trip-replan'})))['log']  # Cloudflare refuses urllib's default agent
+        frozen = {e['id'][:8] for e in log if e['t'] >= 1797483600000}  # 17 Dec 2026 00:00 Orlando, earlier ticks were tests
+        print('ticks:', len(log), 'rides ridden on the trip:', len(frozen))
+    except Exception as e: print('no ticks, assuming past days went as planned:', e)
     done = {r['id'] for r in RIDES if r['id'][:8] in frozen}
     allp = {pk: [r for r in RIDES if r['park'] == pk and usable(r)] for pk in P}
     pools = {pk: [r for r in allp[pk] if r['id'] not in done] for pk in P}

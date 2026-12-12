@@ -1,0 +1,12 @@
+name = "trip-ticks"
+main = "src/index.js"
+compatibility_date = "2026-09-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://nsoni8882.github.io,http://127.0.0.1:4399,http://localhost:4399"
+
+[[kv_namespaces]]
+binding = "TICKS"
+id = "0a1fb85f531448039a31e92af4fd5cd9"
+
+# Secret, set with `wrangler secret put WRITE_KEY`: the key the app sends to write ticks.

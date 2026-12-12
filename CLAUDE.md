@@ -16,3 +16,6 @@ Static phone-first site for the family Orlando trip (17-27 Dec 2026), served by 
 - Hooks in `.claude/hooks` enforce this (commit blocked without bug-echo/Playwright proof). Never weaken them unless the owner asks.
 - Quality over quantity; say plainly what is only partly verified. Output style: short, action first.
 - Never state a transport or timing fact as certain unless it came from a Disney or Virgin source; mark estimates as "about".
+
+## Shared ride ticks
+Ticks sync through the Cloudflare Worker `trip-ticks` (`worker/`, KV store, `wrangler deploy`). The app merges its local list with the Worker's (`syncLog` in app.js); `tools/plan.py` reads them each morning so missed rides go back into the plan. `TICKS_KEY` in config.js is public by design and only lets this site write.
