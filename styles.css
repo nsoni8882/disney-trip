@@ -595,3 +595,15 @@ body.has-card .fab { display: none; }
 .tag.off { color: var(--r); border-color: rgba(236, 106, 94, .35); }
 .pc-tags:empty { display: none; }
 .dir-tools[hidden], .rgrid[hidden] { display: none; }
+
+/* shows sit between the rides, styled apart: time on the left, gold rail */
+.k-sh { --fc: #1f9d8f; }
+.show-row { display: grid; grid-template-columns: 52px 1fr; gap: 8px; align-items: center; padding: 10px 8px 10px 10px; border-top: 1px solid var(--line); border-left: 3px solid var(--gold); min-width: 0; background: rgba(232, 182, 76, .05); }
+.show-time { font: 500 16px/1 var(--sans); color: var(--gold); text-align: center; }
+.show-ico { width: 56px; height: 56px; border-radius: 12px; display: grid; place-items: center; flex: none; background: var(--s2); color: var(--gold); box-shadow: inset 0 0 0 1px var(--line2); }
+.show-ico .i { width: 24px; height: 24px; }
+.tag.show { color: var(--gold); border-color: rgba(232, 182, 76, .4); }
+.tag.ok { color: var(--g); border-color: rgba(111, 207, 151, .35); }
+.show-hero { aspect-ratio: 16 / 7; display: grid; place-items: center; background: var(--s2); }
+.show-hero::after { display: none; }
+.show-big { color: var(--gold); } .show-big .i { width: 56px; height: 56px; stroke-width: 1.2; }

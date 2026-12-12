@@ -158,7 +158,31 @@ function away(r) { // distance from us, or null without location
   return { m, txt: m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1)} km`, walk: m < 2500 ? `${Math.max(1, Math.round(m / 70))} min walk` : 'bus or Skyliner' };
 }
 // Food: FOOD comes from data.js. kind q = counter meal (1 credit), s = snack (1 credit), t = sit-down (not on the free plan)
-const FOODB = Object.fromEntries(FOOD.map(f => [f.id, f])), PLACE = { ...RIDE, ...FOODB };
+const FOODB = Object.fromEntries(FOOD.map(f => [f.id, f])), SHOWB = Object.fromEntries(SHOWS.map(f => [f.id, f])), PLACE = { ...RIDE, ...FOODB, ...SHOWB };
+const GSHOW = '<path d="M12 3l2.4 5.2 5.6.7-4.1 3.9 1 5.6-4.9-2.7-4.9 2.7 1-5.6L4 8.9l5.6-.7z"/>';
+const showGlyph = () => `<svg class="i" viewBox="0 0 24 24">${GSHOW}</svg>`;
+const mins = hm => +hm.slice(0, 2) * 60 + +hm.slice(3, 5);
+// Today uses the live times; other days use the usual times from the feed (marked "usual time")
+function showTimes(s, date) {
+  const live = date === orlandoDate() && LIVE[s.park]?.shows?.find(x => x.name.startsWith(s.name));
+  return live ? { times: live.times.map(t => t.slice(11, 16)), usual: false } : { times: s.t, usual: true };
+}
+function showRow(s, date) {
+  const { times, usual } = showTimes(s, date); if (!times.length) return null;
+  const pref = mins(s.pref), t = times.find(x => mins(x) >= pref) || times.at(-1), others = times.filter(x => x !== t).slice(0, 3);
+  return { t: mins(t), html: `<li class="show-row rise" style="--i:${rideRow.i = (rideRow.i || 0) + 1}"><span class="show-time num">${t}</span>
+    <button class="ride-open" data-show="${s.id}"><span class="show-ico">${showGlyph()}</span><span class="ride-txt"><span class="rn">${esc(s.name)}</span>
+    <span class="rm"><span class="tag show">${esc(s.type)}</span><span class="tag ok">Free</span>${s.mins} min${usual ? ' · usual time' : ''}${others.length ? ' · also ' + others.join(', ') : ''}</span></span></button></li>` };
+}
+// The day's rides in order, with shows slotted in by time. Rides get an estimated time from opening, about 45 minutes each
+function dayList(rides, d, date, park) {
+  const hr = hoursFor(park, date), o = hr.early || hr.open, start = o ? mins(hhmm(o.openingTime)) : 480;
+  let close = hr.open ? mins(hhmm(hr.open.closingTime)) : 1320; if (close <= start) close += 1440;
+  const shows = (park === d.park ? d.shows || [] : []).map(id => showRow(SHOWB[id], date)).filter(x => x && x.t >= start && x.t < close).sort((a, b) => a.t - b.t);
+  let h = '';
+  rides.forEach((r, i) => { const est = start + i * 45; while (shows.length && shows[0].t <= est) h += shows.shift().html; h += rideRow(r, date); });
+  return h + shows.map(x => x.html).join('');
+}
 const KIND = { q: 'Meal credit', s: 'Snack credit', t: 'Sit-down, not on plan' };
 const GLYPHF = { q: '<path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3Zm0 0v7"/>',
   s: '<path d="m7 11 4.08 10.35a1 1 0 0 0 1.84 0L17 11M17 7A5 5 0 0 0 7 7M17 7a2 2 0 0 1 0 4H7a2 2 0 0 1 0-4"/>',
@@ -369,7 +393,7 @@ function vPlan(sel) {
   if (park) {
     const p = plan(sel), left = [...p.base, ...p.carry].filter(r => !doneOn(r.id, sel) && !skipped(r.id, sel)).length;
     h += `<div class="card ${sel === today ? '' : 'nowait'}"><div class="label"><span>Rides, in order</span><span class="lbl-r">${sel === today ? liveDot(park) : ''}<span class="num">${p.base.length + p.carry.length - left} of ${p.base.length + p.carry.length} done</span></span></div>
-      <ul class="rides">${p.base.map(r => rideRow(r, sel)).join('')}</ul>
+      <ul class="rides">${dayList(p.base, d, sel, park)}</ul>
       ${p.carry.length ? `<div class="carry"><div class="label">Missed on earlier ${PARKS[park].name} days</div><ul class="rides">${p.carry.map(r => rideRow(r, sel)).join('')}</ul></div>` : ''}
       ${sel === today ? `<div class="carry"><div class="label">Shows today, live times</div>${vShows(park)}</div>` : ''}
       <p class="foot">${sel === today ? 'Tick a ride to log it for today.' : 'Live waits show on the day. Tick a ride to log it for this day.'}</p></div>`;
@@ -547,10 +571,23 @@ function vRide(id) {
       <a class="btn ghost" href="#map/${r.park}" data-focus="${id}">${icon('map')}Show on map</a></div>
   </div>`;
 }
+function vShow(id) {
+  const s = SHOWB[id], { times, usual } = showTimes(s, tripNow().phase === 'on' ? orlandoDate() : ''), a = away(s);
+  return `<div class="rs-hero show-hero p-${s.park}"><span class="show-big">${showGlyph()}</span><form method="dialog"><button class="icon-btn rs-x" aria-label="Close">${icon('x')}</button></form></div>
+  <div class="rs-body"><div class="rs-park"><i class="pdot p-${s.park}"></i>${PARKS[s.park].name} · ${esc(s.type)}</div>
+    <h2 class="title">${esc(s.name)}</h2>
+    <div class="kids"><span class="tag ok">Free with your park ticket</span>${s.mins ? `<span class="tag">${s.mins} min</span>` : ''}</div>
+    <p class="rs-desc">${esc(s.desc)}</p>
+    <dl class="kv"><dt>Cost</dt><dd><b>Free</b> for all four of you, it is included in the park ticket</dd>
+      ${s.note ? `<dt>Optional extra</dt><dd>${esc(s.note)}</dd>` : ''}
+      <dt>Times</dt><dd class="num">${times.length ? times.join(' · ') : 'None listed today'}<br><span class="muted">${usual ? 'Usual times from the live feed. Confirm in the Disney app on the day' : 'Live times for today'}</span></dd>
+      <dt>Where</dt><dd>${esc(PARKS[s.park].name)}${a ? `, ${a.txt} from you (${a.walk})` : ''}. Tap Show on map for the exact spot</dd></dl>
+    <div class="rs-act"><a class="btn gold" href="#map/${s.park}" data-focus="${id}">${icon('map')}Show on map</a><a class="btn ghost" href="${dirUrl(s)}" target="_blank" rel="noopener">${icon('directions')}Directions</a></div></div>`;
+}
 function openRide(id) {
-  RS = id; $('#rs').innerHTML = vRide(id);
+  RS = id; $('#rs').innerHTML = SHOWB[id] ? vShow(id) : vRide(id);
   const d = $('#ridesheet'); if (!d.open) d.showModal();
-  hydrateNums(d); fetchLive(RIDE[id].park);
+  hydrateNums(d); fetchLive(PLACE[id].park);
   const g = d.querySelector('.gallery'); // dots follow the swipe
   if (g) g.onscroll = () => { const i = Math.round(g.scrollLeft / g.clientWidth); d.querySelectorAll('.gdots i').forEach((x, j) => x.classList.toggle('on', i === j)); };
 }
@@ -561,7 +598,7 @@ let MAP, LAYER, ME, MEC, mapPark, FOCUS = null, BASE, SEL = null, ROUTE, CAT = '
 const GDARK = [{ elementType: 'geometry', stylers: [{ color: '#1b2130' }] }, { elementType: 'labels.text.fill', stylers: [{ color: '#a8b0c0' }] },
   { elementType: 'labels.text.stroke', stylers: [{ color: '#0d1017' }] }, { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#173450' }] },
   { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#2a3142' }] }, { featureType: 'poi.park', elementType: 'geometry', stylers: [{ color: '#1c3326' }] }];
-const CATS = [['all', 'All'], ['rides', 'Rides'], ['q', 'Meals'], ['s', 'Snacks'], ['t', 'Sit-down'], ['thrill', 'Big thrills']];
+const CATS = [['all', 'All'], ['rides', 'Rides'], ['q', 'Meals'], ['s', 'Snacks'], ['t', 'Sit-down'], ['shows', 'Shows'], ['thrill', 'Big thrills']];
 const OSM = ['https://tile.openstreetmap.org/{z}/{x}/{y}.png', '&copy; OpenStreetMap contributors'];
 const TILES = { map: OSM, night: OSM, sat: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', 'Imagery &copy; Esri, Maxar'] };
 function loadGoogle() { // Google Maps via the official JS API inside Leaflet, only when config.js has a key
@@ -580,9 +617,10 @@ async function setMapType(t) {
   BASE?.remove(); BASE = layer.addTo(MAP); BASE.bringToBack?.();
 }
 const dirUrl = p => `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=walking`; // opens the Google Maps app on a phone
-const inCat = p => CAT === 'all' || (CAT === 'rides' ? !p.kind : CAT === 'thrill' ? p.t === 3 : p.kind === CAT);
+const inCat = p => CAT === 'all' || (CAT === 'rides' ? !p.kind && !p.show : CAT === 'shows' ? p.show : CAT === 'thrill' ? p.t === 3 : p.kind === CAT);
 function pinHTML(p, i, drop, live) {
   const sel = SEL === p.id ? 'sel' : '', lab = `<span class="pl">${esc(p.name)}</span>`;
+  if (p.show) return `<div class="fpin k-sh ${sel} ${drop ? 'drop' : ''}" style="--d:${i * 25}ms">${showGlyph()}</div>${lab}`;
   if (p.kind) return `<div class="fpin k-${p.kind} ${sel} ${drop ? 'drop' : ''}" style="--d:${i * 25}ms">${foodGlyph(p.kind)}</div>${lab}`;
   const L2 = live[p.id], n = timesDone(p.id);
   const c = !L2 || L2.status !== 'OPERATING' ? 'x' : L2.wait == null || L2.wait < 20 ? 'g' : L2.wait < 45 ? 'a' : 'r', w = L2?.status === 'OPERATING' ? (L2.wait ?? '') : '';
@@ -590,19 +628,19 @@ function pinHTML(p, i, drop, live) {
 }
 function drawPlaces(drop) {
   LAYER.clearLayers();
-  const live = LIVE[mapPark]?.map || {}, list = [...RIDES, ...FOOD].filter(p => p.park === mapPark && inCat(p));
+  const live = LIVE[mapPark]?.map || {}, list = [...RIDES, ...FOOD, ...SHOWS].filter(p => p.park === mapPark && inCat(p));
   list.forEach((p, i) => L.marker([p.lat, p.lng], { title: p.name, riseOnHover: true, zIndexOffset: SEL === p.id ? 2000 : 0,
     icon: L.divIcon({ className: 'pl-wrap', iconSize: [40, 40], iconAnchor: [20, 20], html: pinHTML(p, i, drop, live) }) })
     .on('click', e => { L.DomEvent.stopPropagation(e); selectPlace(p.id); }).addTo(LAYER));
 }
 function placeCard(p) {
-  const a = away(p), isR = !p.kind, L2 = isR ? LIVE[p.park]?.map[p.id] : null;
-  const st = !isR ? `<span class="muted">${KIND[p.kind]}</span>` : L2?.status === 'OPERATING' ? `<b class="ok">Open</b>${L2.wait != null ? ` · ${L2.wait} min wait` : ''}` : L2?.status ? `<b class="bad">${L2.status === 'REFURBISHMENT' ? 'Closed for repairs' : L2.status === 'DOWN' ? 'Stopped for now' : 'Closed'}</b>` : '<span class="muted">Waits load when the park opens</span>';
+  const a = away(p), isR = !p.kind && !p.show, L2 = isR ? LIVE[p.park]?.map[p.id] : null, sh = p.show ? showTimes(p, tripNow().phase === 'on' ? orlandoDate() : '').times : [];
+  const st = p.show ? `<b class="ok">Free</b> · ${sh.length ? sh.slice(0, 4).join(' · ') : 'no times today'}` : !isR ? `<span class="muted">${KIND[p.kind]}</span>` : L2?.status === 'OPERATING' ? `<b class="ok">Open</b>${L2.wait != null ? ` · ${L2.wait} min wait` : ''}` : L2?.status ? `<b class="bad">${L2.status === 'REFURBISHMENT' ? 'Closed for repairs' : L2.status === 'DOWN' ? 'Stopped for now' : 'Closed'}</b>` : '<span class="muted">Waits load when the park opens</span>';
   return `<div class="pc-grab"></div><button class="icon-btn pc-x" data-pcx aria-label="Close">${icon('x')}</button>
-    <div class="pc-row"><div class="pc-main"><h2>${esc(p.name)}</h2><div class="pc-sub">${esc(isR ? p.type : p.land)} · ${PARKS[p.park].name}</div><div class="pc-stat">${st}</div>${isR ? `<div class="pc-tags">${heightTags(p)}</div>` : ''}
-    ${a ? `<div class="pc-sub num">${a.txt} · ${a.walk}</div>` : ''}</div>${isR ? pic(p, 'thumb') : `<span class="fi k-${p.kind} big">${foodGlyph(p.kind)}</span>`}</div>
-    <div class="pc-act"><a class="btn blue" href="${dirUrl(p)}" target="_blank" rel="noopener">${icon('directions')}Directions</a>${isR ? `<button class="btn ghost" data-ride="${p.id}">Details</button>` : ''}</div>
-    <p class="pc-desc">${esc(isR ? (p.note || p.desc) : p.menu)}</p>`;
+    <div class="pc-row"><div class="pc-main"><h2>${esc(p.name)}</h2><div class="pc-sub">${esc(p.show ? p.type : isR ? p.type : p.land)} · ${PARKS[p.park].name}</div><div class="pc-stat">${st}</div>${isR ? `<div class="pc-tags">${heightTags(p)}</div>` : ''}
+    ${a ? `<div class="pc-sub num">${a.txt} · ${a.walk}</div>` : ''}</div>${isR ? pic(p, 'thumb') : p.show ? `<span class="fi k-sh big">${showGlyph()}</span>` : `<span class="fi k-${p.kind} big">${foodGlyph(p.kind)}</span>`}</div>
+    <div class="pc-act"><a class="btn blue" href="${dirUrl(p)}" target="_blank" rel="noopener">${icon('directions')}Directions</a>${isR ? `<button class="btn ghost" data-ride="${p.id}">Details</button>` : p.show ? `<button class="btn ghost" data-show="${p.id}">Details</button>` : ''}</div>
+    <p class="pc-desc">${esc(p.show ? p.desc : isR ? (p.note || p.desc) : p.menu)}</p>`;
 }
 function showCard(anim = true) {
   const p = PLACE[SEL], c = $('#pcard');
@@ -656,8 +694,8 @@ function mapSearch() {
   const q = $('#map-q').value.trim().toLowerCase(), box = $('#map-res');
   $('#map-qx').hidden = !q; box.hidden = !q;
   if (!q) return;
-  const hit = [...RIDES, ...FOOD].filter(p => p.name.toLowerCase().includes(q)).sort((a, b) => (b.park === mapPark) - (a.park === mapPark)).slice(0, 7);
-  box.innerHTML = hit.map(p => `<li><button data-goto="${p.id}"><span class="fi ${p.kind ? 'k-' + p.kind : 'k-r'}">${p.kind ? foodGlyph(p.kind) : icon('map')}</span><span class="ft"><b>${esc(p.name)}</b><small>${esc(p.kind ? p.land + ' · ' + KIND[p.kind] : p.type)} · ${PARKS[p.park].name}</small></span></button></li>`).join('') || '<li class="sec" style="padding:12px 16px">Nothing found</li>';
+  const hit = [...RIDES, ...FOOD, ...SHOWS].filter(p => p.name.toLowerCase().includes(q)).sort((a, b) => (b.park === mapPark) - (a.park === mapPark)).slice(0, 7);
+  box.innerHTML = hit.map(p => `<li><button data-goto="${p.id}"><span class="fi ${p.show ? 'k-sh' : p.kind ? 'k-' + p.kind : 'k-r'}">${p.show ? showGlyph() : p.kind ? foodGlyph(p.kind) : icon('map')}</span><span class="ft"><b>${esc(p.name)}</b><small>${esc(p.kind ? p.land + ' · ' + KIND[p.kind] : p.type)} · ${PARKS[p.park].name}</small></span></button></li>`).join('') || '<li class="sec" style="padding:12px 16px">Nothing found</li>';
 }
 function goPlace(id) {
   $('#map-q').value = ''; mapSearch();
@@ -735,7 +773,7 @@ function render() {
   if (v === 'trip') $('#v-trip').innerHTML = vTrip();
   if (v === 'rides') $('#v-rides').innerHTML = vRides(arg);
   if (v === 'journal') $('#v-journal').innerHTML = vJournal();
-  if ($('#ridesheet').open && RS) $('#rs').innerHTML = vRide(RS);
+  if ($('#ridesheet').open && RS) $('#rs').innerHTML = SHOWB[RS] ? vShow(RS) : vRide(RS);
   hydrateNums();
   reveal();
   if (v === 'map') vMap(arg);
@@ -763,12 +801,13 @@ addEventListener('online', () => refresh(true)); addEventListener('offline', ren
 function fresh() { const v = $('#v-' + route().v); v.classList.add('fresh'); clearTimeout(fresh.t); fresh.t = setTimeout(() => v.classList.remove('fresh'), 900); }
 addEventListener('hashchange', () => { document.querySelectorAll('.view.fresh').forEach(x => x.classList.remove('fresh')); scrollTo(0, 0); fresh(); render(); refresh(); scrollTo(0, 0); });
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-tick],[data-geo],[data-sheet-park],[data-ride],[data-sort],[data-focus],[data-trail],[data-trailday],[data-del],[data-maptype],[data-skip],[data-rf],[data-cat],[data-goto],[data-pcx],#map-layers,#map-locate,#map-qx');
+  const t = e.target.closest('[data-tick],[data-geo],[data-sheet-park],[data-ride],[data-sort],[data-focus],[data-trail],[data-trailday],[data-del],[data-maptype],[data-show],[data-skip],[data-rf],[data-cat],[data-goto],[data-pcx],#map-layers,#map-locate,#map-qx');
   if (!t) return;
   if (t.dataset.trail) { TRAIL_DAY = t.dataset.trail; FIT_TRAIL = true; vMap(); return; }
   if (t.dataset.trailday) { TRAIL_DAY = t.dataset.trailday; FIT_TRAIL = true; return; } // the link then opens the map
   if (t.dataset.maptype) { setMapType(t.dataset.maptype); $('#layers').hidden = true; return; }
   if (t.dataset.skip) { const k = t.dataset.date + '|' + t.dataset.skip, i = SKIP.indexOf(k); i < 0 ? SKIP.push(k) : SKIP.splice(i, 1); save('wdw.skip', SKIP); render(); return; }
+  if (t.dataset.show) { openRide(t.dataset.show); return; }
   if (t.dataset.rf) { DIR.f = t.dataset.rf; render(); return; }
   if (t.dataset.cat) { CAT = t.dataset.cat; drawCats(); if (SEL && !inCat(PLACE[SEL])) { SEL = null; showCard(); } drawPlaces(false); return; }
   if (t.dataset.goto) { goPlace(t.dataset.goto); return; }
