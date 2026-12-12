@@ -98,7 +98,7 @@ function startGeo() {
   if (startGeo.id != null) return;
   save('wdw.geo', true);
   startGeo.id = navigator.geolocation.watchPosition(p => {
-    const n = { lat: p.coords.latitude, lng: p.coords.longitude };
+    const n = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy };
     const moved = !POS || dist(POS, n) > 25;
     POS = n;
     if (moved) render();
@@ -151,6 +151,29 @@ function away(r) { // distance from us, or null without location
   if (!POS) return null;
   const m = dist(POS, r);
   return { m, txt: m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1)} km`, walk: m < 2500 ? `${Math.max(1, Math.round(m / 70))} min walk` : 'bus or Skyliner' };
+}
+// Food: FOOD comes from data.js. kind q = counter meal (1 credit), s = snack (1 credit), t = sit-down (not on the free plan)
+const FOODB = Object.fromEntries(FOOD.map(f => [f.id, f])), PLACE = { ...RIDE, ...FOODB };
+const KIND = { q: 'Meal credit', s: 'Snack credit', t: 'Sit-down, not on plan' };
+const GLYPHF = { q: '<path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3Zm0 0v7"/>',
+  s: '<path d="m7 11 4.08 10.35a1 1 0 0 0 1.84 0L17 11M17 7A5 5 0 0 0 7 7M17 7a2 2 0 0 1 0 4H7a2 2 0 0 1 0-4"/>',
+  t: '<path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1ZM6 17h12"/>' };
+const walkMin = (a, b) => Math.max(1, Math.round(dist(a, b) / 70));
+const foodGlyph = k => `<svg class="i" viewBox="0 0 24 24">${GLYPHF[k]}</svg>`;
+function foodRow(f, rides = [], from = null) { // "from" is us; otherwise say how far it is from the nearest ride on the plan
+  const n = rides.map(r => [dist(r, f), r]).sort((a, b) => a[0] - b[0])[0];
+  const w = from ? `${walkMin(from, f)} min walk` : n && n[0] < 300 ? `${walkMin(n[1], f)} min from ${n[1].name}` : '';
+  return `<a class="food" href="#map/${f.park}" data-focus="${f.id}"><span class="fi k-${f.kind}">${foodGlyph(f.kind)}</span><span class="ft"><b>${esc(f.name)}</b>
+    <small>${esc(f.land)} · ${KIND[f.kind]}${w ? ' · ' + w : ''}</small><small class="fm">${esc(f.menu)}</small></span></a>`;
+}
+const nearestFood = (from, kinds, n = 3, park = null) => FOOD.filter(f => kinds.includes(f.kind) && (!park || f.park === park)).sort((a, b) => dist(from, a) - dist(from, b)).slice(0, n);
+function foodCard(d, park) {
+  const slots = park === d.park ? d.food : [['Meals', 'Counter-service places at this park', FOOD.filter(f => f.park === park && f.kind === 'q').slice(0, 5).map(f => f.id)]];
+  if (!slots?.length) return '';
+  const rides = park === d.park ? d.rides.map(id => RIDE[id]) : [];
+  return `<div class="card rise" style="--i:1"><div class="label"><span>Where to eat</span><span class="muted">2 meals + 1 snack each</span></div>
+    ${slots.map(([when, tip, ids]) => `<div class="meal"><div class="meal-h"><b>${esc(when)}</b>${tip ? `<span class="muted">${esc(tip)}</span>` : ''}</div>${ids.map(k => foodRow(FOODB[k], rides)).join('')}</div>`).join('')}
+    <p class="foot">Menus change, so check the Disney app before you queue. Order on the app from the bus or the queue to skip the counter.</p></div>`;
 }
 // Waits roll to their new value: render as <number-flow data-num=key data-v=value>, then hydrate after each render
 const NUMS = {};
@@ -288,6 +311,11 @@ function vToday() {
       <p class="foot" style="margin-top:12px">Orlando time. Percent is chance of rain.</p>`;
   }
   h += '</div>';
+  if (now.phase === 'on') { // closest food, meals at mealtimes and snacks between
+    const hr = +new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: 'numeric', hour12: false }).format(), meal = (hr >= 11 && hr < 15) || (hr >= 16 && hr < 21);
+    const here = near ? POS : null, list = here ? nearestFood(here, meal ? ['q'] : ['s'], 3, park) : FOOD.filter(f => f.park === park && f.kind === (meal ? 'q' : 's')).slice(0, 3);
+    h += `<div class="card"><div class="label"><span>${meal ? 'Hungry? Meals' : 'Peckish? Snacks'} ${here ? 'nearest you' : 'at ' + PARKS[park].short}</span><a href="#plan/${date}" class="muted">Day plan</a></div>${list.map(f => foodRow(f, [], here)).join('')}</div>`;
+  }
   h += `<div class="card"><div class="label"><span>Shows and parades today</span><span class="muted">${PARKS[park].short}</span></div>${vShows(park)}</div></div></div>`;
   // today's checklist snapshot
   if (pk) {
@@ -312,7 +340,7 @@ function vPlan(sel) {
 
   const w = wxDay(sel), hr = park ? hoursFor(park, sel) : {};
   h += '<div class="plan-grid">';
-  h += `<div class="card hero dayhero rise" style="--i:0">${heroBg(sel)}<div class="dayhead"><div>
+  h += `<div class="stack"><div class="card hero dayhero rise" style="--i:0">${heroBg(sel)}<div class="dayhead"><div>
       <div class="label">${fmtDay(sel, { weekday: 'long', day: 'numeric', month: 'long' })} · day ${DAYS.indexOf(d) + 1} of ${DAYS.length}</div>
       <h2 class="title">${esc(park === d.park ? d.title : park ? PARKS[park].name : d.title)}</h2></div>
       <select class="parksel" data-park="${sel}" aria-label="Park for this day">
@@ -325,7 +353,7 @@ function vPlan(sel) {
     </div>
     ${hr.party ? `<p class="warn" style="margin-top:12px">Closes at ${hhmm(hr.open?.closingTime)} for a ticketed event. Plan to leave before then.</p>` : ''}
     ${d.xmas?.length ? `<div class="xmas"><div class="label">Christmas extras this day</div><ul>${d.xmas.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
-    <ol class="steps" style="margin-top:12px">${(park === d.park || !d.park ? d.steps : [`Plan changed to ${PARKS[park]?.name || 'no park'}. Rides below are the best for the kids at this park.`]).map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>`;
+    <ol class="steps" style="margin-top:12px">${(park === d.park || !d.park ? d.steps : [`Plan changed to ${PARKS[park]?.name || 'no park'}. Rides below are the best for the kids at this park.`]).map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>${park || d.food?.length ? foodCard(d, park || d.park) : ''}</div>`;
 
   if (park) {
     const p = plan(sel), left = [...p.base, ...p.carry].filter(r => !doneOn(r.id, sel)).length;
@@ -346,7 +374,7 @@ const TODO = [ // [key, text, link, link label, due ISO (UK time) or null]
   ['cabconfirm', 'Confirm the Village Cars booking. Their email asked you to confirm the details, and the return on Mon 28 Dec is a bank holiday when their office is closed', 'tel:+441844342551', 'Call 01844 342551', '2026-12-16T17:00:00Z'],
   ['transfer', 'Book transport between Orlando airport and the hotel, there on Thu 17 Dec and back on Sun 27 Dec. Not in your Virgin package', 'https://www.mearsconnect.com/', 'Mears Connect', '2026-12-16T17:00:00Z'],
   ['mde', 'My Disney Experience app: sign in, link the hotel booking and the four tickets, and add the family', 'https://disneyworld.disney.go.com/plan/my-disney-experience/', 'About the app', null],
-  ['ll', 'Lightning Lane: as Disney hotel guests you can book from 7 days before check-in, so it is open now', 'https://disneyworld.disney.go.com/lightning-lane-passes/', 'Lightning Lane', null],
+  ['ll', 'Lightning Lane Multi Pass is open to book now (hotel guests book 7 days before check-in). About $17 to $39 per person per day, so buy it only for the busiest days: Magic Kingdom on 23 and 26 Dec, Hollywood Studios on 25 Dec. TRON and Rise of the Resistance are sold as separate Single Passes', 'https://disneyworld.disney.go.com/lightning-lane-passes/', 'Lightning Lane', null],
   ['insurance', 'Travel insurance documents saved on your phone. The UK GHIC card does not work in the USA', null, null, null],
   ['money', 'A card with no foreign fees. Tips: 18 to 20% at table-service meals, $1 to $2 a bag for porters', null, null, null],
   ['phone', 'US data on both phones (roaming or eSIM) for live waits and the map in the parks', null, null, null],
@@ -410,6 +438,15 @@ function vTrip() {
       <li>Collect bags, then customs: tell them about any food you are carrying</li>
       <li>Follow signs for your transfer: Mears Connect desk, or Ride Share pickup for Uber</li>
     </ol></div>
+  <div class="card"><div class="label"><span>Free dining plan, how to use it</span><span class="tag ok">Counter service</span></div>
+    <dl class="kv" style="margin-top:12px">
+      <dt>Each person</dt><dd>2 counter-service meals and 1 snack for every night. For 10 nights that is 20 meals and 10 snacks each, and 80 and 40 for the four of you. Credits are not shared between people and end at check-out on 27 Dec</dd>
+      <dt>Spend them</dt><dd>1 meal on arrival night, lunch and dinner on 18 to 26 Dec, lunch on 27 Dec. That is exactly 20</dd>
+      <dt>Breakfast</dt><dd>From the room so no credits go on it. Have a Publix or Instacart delivery to the hotel for cereal, fruit, milk and water</dd>
+      <dt>Snacks</dt><dd>Ice cream, Dole Whip-style swirls, popcorn, a cinnamon roll or a drink. The app marks what counts</dd>
+      <dt>Mug</dt><dd>The refillable mug refills only at hotel food-court drink stations, not in the parks</dd>
+      <dt>Not covered</dt><dd>Sit-down restaurants, shown as Sit-down in Where to eat. Pay cash, or book in the app and check for cancellations</dd></dl>
+    <p class="foot">Link the booking in the Disney app and it shows the credits you have left.</p></div>
   <div class="grid2">
     <div class="card"><div class="label">Hotel, 10 nights</div>
       <h2 class="title">Disney's Caribbean Beach Resort</h2>
@@ -475,6 +512,7 @@ function vRide(id) {
     <p class="rs-desc">${esc(r.desc)}</p>
     ${r.note ? `<p class="sec rs-note">${esc(r.note)}</p>` : ''}
     ${when.length ? `<p class="muted rs-note">Ridden ${when.join(', ')}</p>` : ''}
+    <div><div class="label" style="margin-bottom:4px">Eat near here</div>${nearestFood(r, ['q', 's'], 3, r.park).map(f => foodRow(f, [r])).join('')}</div>
     <div class="rs-act"><button class="btn gold" data-tick="${id}" data-date="${today}">${icon(doneOn(id, today) ? 'x' : 'check')}${doneOn(id, today) ? 'Untick today' : 'We rode it'}</button>
       <a class="btn ghost" href="#map/${r.park}" data-focus="${id}">${icon('map')}Show on map</a></div>
   </div>`;
@@ -488,28 +526,69 @@ function openRide(id) {
 }
 
 // ---------- map ----------
-let MAP, LAYER, ME, mapPark, FOCUS = null, BASE;
-// Base map: Google Maps (via the official JS API inside Leaflet) when config.js has a key, else OpenStreetMap / Esri imagery
+// Behaves like the Google Maps app: search box, category chips, tap a pin for a place card with Directions, blue dot, layers.
+let MAP, LAYER, ME, MEC, mapPark, FOCUS = null, BASE, SEL = null, ROUTE, CAT = 'all', LOCATE = false;
 const GDARK = [{ elementType: 'geometry', stylers: [{ color: '#1b2130' }] }, { elementType: 'labels.text.fill', stylers: [{ color: '#a8b0c0' }] },
   { elementType: 'labels.text.stroke', stylers: [{ color: '#0d1017' }] }, { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#173450' }] },
-  { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#2a3142' }] }, { featureType: 'poi.park', elementType: 'geometry', stylers: [{ color: '#1c3326' }] },
-  { featureType: 'poi', elementType: 'labels.icon', stylers: [{ saturation: -60 }] }];
-function loadGoogle() {
+  { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#2a3142' }] }, { featureType: 'poi.park', elementType: 'geometry', stylers: [{ color: '#1c3326' }] }];
+const CATS = [['all', 'All'], ['rides', 'Rides'], ['q', 'Meals'], ['s', 'Snacks'], ['t', 'Sit-down']];
+const OSM = ['https://tile.openstreetmap.org/{z}/{x}/{y}.png', '&copy; OpenStreetMap contributors'];
+const TILES = { map: OSM, night: OSM, sat: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', 'Imagery &copy; Esri, Maxar'] };
+function loadGoogle() { // Google Maps via the official JS API inside Leaflet, only when config.js has a key
   return loadGoogle.p ||= new Promise((ok, no) => {
     window.__gm = () => { const s2 = document.createElement('script'); s2.src = 'https://unpkg.com/leaflet.gridlayer.googlemutant@0.14.1/dist/Leaflet.GoogleMutant.js'; s2.onload = ok; s2.onerror = no; document.head.append(s2); };
     const s1 = document.createElement('script'); s1.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(window.MAPS_KEY)}&loading=async&callback=__gm`; s1.onerror = no; document.head.append(s1);
   });
 }
 async function setMapType(t) {
+  if (!TILES[t]) t = 'map';
   save('wdw.maptype', t);
   document.querySelectorAll('[data-maptype]').forEach(b => b.classList.toggle('on', b.dataset.maptype === t));
   let layer;
-  if (window.MAPS_KEY) try { await loadGoogle(); layer = L.gridLayer.googleMutant({ type: t === 'sat' ? 'hybrid' : 'roadmap', styles: t === 'sat' ? [] : GDARK, maxZoom: 21 }); } catch (e) { console.warn('Google Maps failed, using OpenStreetMap', e); }
-  layer ||= t === 'sat'
-    ? L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Imagery &copy; Esri, Maxar' })
-    : L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors', className: 'osm' });
+  if (window.MAPS_KEY) try { await loadGoogle(); layer = L.gridLayer.googleMutant({ type: t === 'sat' ? 'hybrid' : 'roadmap', styles: t === 'night' ? GDARK : [], maxZoom: 21 }); } catch (e) { console.warn('Google Maps failed, using free tiles', e); }
+  layer ||= L.tileLayer(TILES[t][0], { maxZoom: 20, maxNativeZoom: 19, attribution: TILES[t][1], className: 'tiles ' + t });
   BASE?.remove(); BASE = layer.addTo(MAP); BASE.bringToBack?.();
 }
+const dirUrl = p => `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=walking`; // opens the Google Maps app on a phone
+const inCat = p => CAT === 'all' || (CAT === 'rides' ? !p.kind : p.kind === CAT);
+function pinHTML(p, i, drop, live) {
+  const sel = SEL === p.id ? 'sel' : '', lab = `<span class="pl">${esc(p.name)}</span>`;
+  if (p.kind) return `<div class="fpin k-${p.kind} ${sel} ${drop ? 'drop' : ''}" style="--d:${i * 25}ms">${foodGlyph(p.kind)}</div>${lab}`;
+  const L2 = live[p.id], n = timesDone(p.id);
+  const c = !L2 || L2.status !== 'OPERATING' ? 'x' : L2.wait == null || L2.wait < 20 ? 'g' : L2.wait < 45 ? 'a' : 'r', w = L2?.status === 'OPERATING' ? (L2.wait ?? '') : '';
+  return `<div class="pin w-${c} ${n ? 'done' : ''} ${sel} ${drop ? 'drop' : ''}" style="--d:${i * 25}ms">${pic(p, 'fill small')}${w !== '' ? `<b>${w}</b>` : ''}</div>${lab}`;
+}
+function drawPlaces(drop) {
+  LAYER.clearLayers();
+  const live = LIVE[mapPark]?.map || {}, list = [...RIDES, ...FOOD].filter(p => p.park === mapPark && inCat(p));
+  list.forEach((p, i) => L.marker([p.lat, p.lng], { title: p.name, riseOnHover: true, zIndexOffset: SEL === p.id ? 2000 : 0,
+    icon: L.divIcon({ className: 'pl-wrap', iconSize: [40, 40], iconAnchor: [20, 20], html: pinHTML(p, i, drop, live) }) })
+    .on('click', e => { L.DomEvent.stopPropagation(e); selectPlace(p.id); }).addTo(LAYER));
+}
+function placeCard(p) {
+  const a = away(p), isR = !p.kind, L2 = isR ? LIVE[p.park]?.map[p.id] : null;
+  const st = !isR ? `<span class="muted">${KIND[p.kind]}</span>` : L2?.status === 'OPERATING' ? `<b class="ok">Open</b>${L2.wait != null ? ` · ${L2.wait} min wait` : ''}` : L2?.status ? `<b class="bad">${L2.status === 'REFURBISHMENT' ? 'Closed for repairs' : L2.status === 'DOWN' ? 'Stopped for now' : 'Closed'}</b>` : '<span class="muted">Waits load when the park opens</span>';
+  return `<div class="pc-grab"></div><button class="icon-btn pc-x" data-pcx aria-label="Close">${icon('x')}</button>
+    <div class="pc-row"><div class="pc-main"><h2>${esc(p.name)}</h2><div class="pc-sub">${esc(isR ? p.type : p.land)} · ${PARKS[p.park].name}</div><div class="pc-stat">${st}</div>
+    ${a ? `<div class="pc-sub num">${a.txt} · ${a.walk}</div>` : ''}</div>${isR ? pic(p, 'thumb') : `<span class="fi k-${p.kind} big">${foodGlyph(p.kind)}</span>`}</div>
+    <div class="pc-act"><a class="btn blue" href="${dirUrl(p)}" target="_blank" rel="noopener">${icon('directions')}Directions</a>${isR ? `<button class="btn ghost" data-ride="${p.id}">Details</button>` : ''}</div>
+    <p class="pc-desc">${esc(isR ? (p.note || p.desc) : p.menu)}</p>`;
+}
+function showCard(anim = true) {
+  const p = PLACE[SEL], c = $('#pcard');
+  c.hidden = !p; document.body.classList.toggle('has-card', !!p);
+  if (p) { c.innerHTML = placeCard(p); if (anim) { c.classList.remove('in'); void c.offsetWidth; c.classList.add('in'); } }
+  ROUTE?.remove(); ROUTE = null;
+  if (p && POS && MAP && dist(POS, p) < 3000) ROUTE = L.polyline([[POS.lat, POS.lng], [p.lat, p.lng]], { color: '#4285f4', weight: 4, opacity: .85, dashArray: '1 9', lineCap: 'round', interactive: false }).addTo(MAP);
+}
+function selectPlace(id, fly = true) {
+  const p = PLACE[id]; if (!p || !MAP) return;
+  SEL = id; if (!inCat(p)) { CAT = 'all'; drawCats(); }
+  drawPlaces(false); showCard();
+  if (fly) { const z = Math.max(MAP.getZoom(), 17.5), pt = MAP.project([p.lat, p.lng], z).add([0, matchMedia('(min-width:721px)').matches ? 0 : 90]); MAP.setView(MAP.unproject(pt, z), z, { animate: true }); }
+}
+const clearSel = () => { if (!SEL) return; SEL = null; showCard(); drawPlaces(false); };
+function drawCats() { $('#map-cats').innerHTML = CATS.map(([k, n]) => `<button class="gchip ${k === CAT ? 'on' : ''}" data-cat="${k}">${n}</button>`).join(''); }
 function vMap(park) {
   mapPark = PARKS[park] ? park : mapPark || activePark();
   $('#map-parks').innerHTML = Object.entries(PARKS).map(([k, p]) => `<a class="chip ${k === mapPark ? 'on' : ''}" href="#map/${k}"><i class="pdot p-${k}"></i>${p.name}</a>`).join('') + liveDot(mapPark);
@@ -517,28 +596,43 @@ function vMap(park) {
   if (!window.L) { $('#map').innerHTML = '<p class="sec" style="padding:20px">Map could not load. Check the connection.</p>'; return; }
   const first = !MAP;
   if (first) {
-    MAP = L.map('map', { zoomControl: false, zoomSnap: .25 });
+    MAP = L.map('map', { zoomControl: false, zoomSnap: .25, zoomDelta: .5, attributionControl: true });
+    MAP.attributionControl.setPrefix(false);
     setMapType(load('wdw.maptype', 'map'));
     LAYER = L.layerGroup().addTo(MAP);
+    drawCats();
+    const lab = () => $('#map').classList.toggle('labels', MAP.getZoom() >= 17); // names show once zoomed in, like Google
+    MAP.on('zoomend', lab); MAP.on('click', clearSel); lab();
   }
+  if (SEL && PLACE[SEL].park !== mapPark) { SEL = null; showCard(); }
   MAP.invalidateSize(); // the view was just shown; size must be right before any fitBounds below
-  LAYER.clearLayers();
-  const rides = RIDES.filter(r => r.park === mapPark), live = LIVE[mapPark]?.map || {};
   const drop = vMap.last !== mapPark; // pins drop in when a park first shows, not on every refresh
-  rides.forEach((r, i) => {
-    const L2 = live[r.id], n = timesDone(r.id);
-    const c = !L2 || L2.status !== 'OPERATING' ? 'x' : L2.wait == null || L2.wait < 20 ? 'g' : L2.wait < 45 ? 'a' : 'r';
-    const label = L2?.status === 'OPERATING' ? (L2.wait ?? '') : '';
-    L.marker([r.lat, r.lng], { title: r.name, riseOnHover: true, icon: L.divIcon({ className: '', iconSize: [40, 40], iconAnchor: [20, 20],
-      html: `<div class="pin w-${c} ${n ? 'done' : ''} ${drop ? 'drop' : ''}" style="--d:${i * 25}ms">${pic(r, 'fill small')}${label !== '' ? `<b>${label}</b>` : ''}</div>` }) })
-      .on('click', () => openRide(r.id)).addTo(LAYER);
-  });
+  drawPlaces(drop);
   drawTrail(drop);
-  if (POS) { if (!ME) ME = L.marker([POS.lat, POS.lng], { icon: L.divIcon({ className: '', html: '<div class="me"></div>', iconSize: [16, 16] }) }).addTo(MAP); else ME.setLatLng([POS.lat, POS.lng]); }
-  if (FOCUS && RIDE[FOCUS]?.park === mapPark) { MAP.setView([RIDE[FOCUS].lat, RIDE[FOCUS].lng], 18); FOCUS = null; }
+  if (POS) {
+    if (!ME) { ME = L.marker([POS.lat, POS.lng], { zIndexOffset: 3000, interactive: false, icon: L.divIcon({ className: '', html: '<div class="me"></div>', iconSize: [18, 18] }) }).addTo(MAP); MEC = L.circle([POS.lat, POS.lng], { radius: POS.acc || 20, color: '#4285f4', weight: 1, opacity: .4, fillOpacity: .12, interactive: false }).addTo(MAP); }
+    else { ME.setLatLng([POS.lat, POS.lng]); MEC.setLatLng([POS.lat, POS.lng]).setRadius(POS.acc || 20); }
+    if (SEL) showCard(false);
+  }
+  const rides = RIDES.filter(r => r.park === mapPark);
+  if (FOCUS && PLACE[FOCUS]?.park === mapPark) { const id = FOCUS; FOCUS = null; selectPlace(id); }
   else if (first || vMap.last !== mapPark) MAP.fitBounds(L.latLngBounds(rides.map(r => [r.lat, r.lng])).pad(.08));
+  if (LOCATE && POS) { LOCATE = false; MAP.flyTo([POS.lat, POS.lng], 18); }
   if (FIT_TRAIL && TRAIL) { const b = L.latLngBounds([]); TRAIL.eachLayer(m => m.getLatLng && b.extend(m.getLatLng())); if (b.isValid()) MAP.fitBounds(b.pad(.4), { maxZoom: 18 }); FIT_TRAIL = false; }
   vMap.last = mapPark;
+}
+// search box: rides and food from every park, tap one to fly there
+function mapSearch() {
+  const q = $('#map-q').value.trim().toLowerCase(), box = $('#map-res');
+  $('#map-qx').hidden = !q; box.hidden = !q;
+  if (!q) return;
+  const hit = [...RIDES, ...FOOD].filter(p => p.name.toLowerCase().includes(q)).sort((a, b) => (b.park === mapPark) - (a.park === mapPark)).slice(0, 7);
+  box.innerHTML = hit.map(p => `<li><button data-goto="${p.id}"><span class="fi ${p.kind ? 'k-' + p.kind : 'k-r'}">${p.kind ? foodGlyph(p.kind) : icon('map')}</span><span class="ft"><b>${esc(p.name)}</b><small>${esc(p.kind ? p.land + ' · ' + KIND[p.kind] : p.type)} · ${PARKS[p.park].name}</small></span></button></li>`).join('') || '<li class="sec" style="padding:12px 16px">Nothing found</li>';
+}
+function goPlace(id) {
+  $('#map-q').value = ''; mapSearch();
+  const p = PLACE[id]; FOCUS = id;
+  if (p.park !== mapPark) location.hash = '#map/' + p.park; else vMap();
 }
 
 // Our trail: the rides we logged at this park on one day, joined in the order we rode them
@@ -639,11 +733,17 @@ addEventListener('online', () => refresh(true)); addEventListener('offline', ren
 function fresh() { const v = $('#v-' + route().v); v.classList.add('fresh'); clearTimeout(fresh.t); fresh.t = setTimeout(() => v.classList.remove('fresh'), 900); }
 addEventListener('hashchange', () => { document.querySelectorAll('.view.fresh').forEach(x => x.classList.remove('fresh')); scrollTo(0, 0); fresh(); render(); refresh(); scrollTo(0, 0); });
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-tick],[data-geo],[data-sheet-park],[data-ride],[data-sort],[data-focus],[data-trail],[data-trailday],[data-del],[data-maptype]');
+  const t = e.target.closest('[data-tick],[data-geo],[data-sheet-park],[data-ride],[data-sort],[data-focus],[data-trail],[data-trailday],[data-del],[data-maptype],[data-cat],[data-goto],[data-pcx],#map-layers,#map-locate,#map-qx');
   if (!t) return;
   if (t.dataset.trail) { TRAIL_DAY = t.dataset.trail; FIT_TRAIL = true; vMap(); return; }
   if (t.dataset.trailday) { TRAIL_DAY = t.dataset.trailday; FIT_TRAIL = true; return; } // the link then opens the map
-  if (t.dataset.maptype) { setMapType(t.dataset.maptype); return; }
+  if (t.dataset.maptype) { setMapType(t.dataset.maptype); $('#layers').hidden = true; return; }
+  if (t.dataset.cat) { CAT = t.dataset.cat; drawCats(); if (SEL && !inCat(PLACE[SEL])) { SEL = null; showCard(); } drawPlaces(false); return; }
+  if (t.dataset.goto) { goPlace(t.dataset.goto); return; }
+  if ('pcx' in t.dataset) { clearSel(); return; }
+  if (t.id === 'map-layers') { $('#layers').hidden = !$('#layers').hidden; return; }
+  if (t.id === 'map-qx') { $('#map-q').value = ''; mapSearch(); return; }
+  if (t.id === 'map-locate') { if (POS && MAP) MAP.flyTo([POS.lat, POS.lng], 18); else { LOCATE = true; startGeo(); } return; }
   if (t.dataset.del) { const i = LOG.findIndex(l => l.t === +t.dataset.del); if (i < 0) return; const [gone] = LOG.splice(i, 1); save('wdw.log', LOG); render();
     toast(`Removed ${RIDE[gone.id].name}`, () => { LOG.push(gone); save('wdw.log', LOG); render(); }); return; }
   if (t.dataset.focus) { FOCUS = t.dataset.focus; $('#ridesheet').close(); if (location.hash === t.getAttribute('href')) vMap(); return; } // same address: no hashchange, so draw now
@@ -663,7 +763,7 @@ $('#fab').onclick = () => { sheetPark = activePark(); $('#log-q').value = ''; $(
 $('#log-q').oninput = vSheet;
 for (const d of ['#logsheet', '#ridesheet']) $(d).addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
 $('#ridesheet').addEventListener('close', () => { RS = null; });
-$('#map-locate').onclick = () => { if (POS && MAP) MAP.setView([POS.lat, POS.lng], 18); else startGeo(); };
+$('#map-q').oninput = mapSearch;
 
 if (load('wdw.geo', false)) startGeo();
 fresh(); render(); refresh(); fetchWx();

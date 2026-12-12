@@ -35,17 +35,26 @@
   <section id="v-plan" class="view"></section>
   <section id="v-rides" class="view"></section>
   <section id="v-map" class="view">
-    <div class="map-bar">
-      <div class="chips" id="map-parks"></div>
+    <div class="map-bar"><div class="chips" id="map-parks"></div></div>
+    <div class="mapwrap">
+      <div id="map"></div>
+      <div class="map-top">
+        <label class="gsearch"><svg class="i"><use href="#i-search"/></svg><input id="map-q" type="search" placeholder="Search rides and food" autocomplete="off" aria-label="Search the map"><button class="icon-btn" id="map-qx" hidden aria-label="Clear"><svg class="i"><use href="#i-x"/></svg></button></label>
+        <div class="chips" id="map-cats"></div>
+        <ul class="gresults" id="map-res" hidden></ul>
+      </div>
+      <div class="map-ctl">
+        <button class="gbtn" id="map-layers" aria-label="Map type"><svg class="i"><use href="#i-layers"/></svg></button>
+        <button class="gbtn" id="map-locate" aria-label="My location"><svg class="i"><use href="#i-locate"/></svg></button>
+      </div>
+      <div class="layers" id="layers" hidden>
+        <button data-maptype="map">Map</button><button data-maptype="sat">Satellite</button><button data-maptype="night">Night</button>
+      </div>
+      <div class="pcard" id="pcard" hidden></div>
     </div>
-    <div class="map-bar">
-      <div class="seg"><button class="seg-b" data-maptype="map">Map</button><button class="seg-b" data-maptype="sat">Satellite</button></div>
-      <button class="btn ghost small" id="map-locate"><svg class="i"><use href="#i-locate"/></svg>Find me</button>
-    </div>
-    <div id="map"></div>
     <div class="chips trail-bar" id="map-trail"></div>
     <p class="legend"><span><i class="dot g"></i>Under 20 min</span><span><i class="dot a"></i>20 to 45</span><span><i class="dot r"></i>Over 45</span><span><i class="dot x"></i>Closed</span><span><i class="ring"></i>Ridden</span></p>
-    <p class="legend hint">Tap a picture to see the ride</p>
+    <p class="legend hint">Tap a pin for details and Directions in Google Maps</p>
   </section>
   <section id="v-journal" class="view"></section>
   <section id="v-trip" class="view"></section>
@@ -75,6 +84,8 @@
     <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></symbol>
     <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M9 7h6M9 11h4"/></symbol>
  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-directions" viewBox="0 0 24 24"><path d="M3 11 22 2l-9 19-2-8-8-2Z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83ZM22 17.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65M22 12.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
