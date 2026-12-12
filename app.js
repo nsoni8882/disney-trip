@@ -169,7 +169,7 @@ function showRow(s, date) {
   const { times, usual } = showTimes(s, date); if (!times.length) return null;
   const pref = mins(s.pref), t = times.find(x => mins(x) >= pref) || times.at(-1), others = times.filter(x => x !== t).slice(0, 3);
   return { t: mins(t), html: `<li class="show-row rise" style="--i:${rideRow.i = (rideRow.i || 0) + 1}"><span class="show-time num">${t}</span>
-    <button class="ride-open" data-show="${s.id}"><span class="show-ico">${showGlyph()}</span><span class="ride-txt"><span class="rn">${esc(s.name)}</span>
+    <button class="ride-open" data-show="${s.id}">${pic(s, 'thumb')}<span class="ride-txt"><span class="rn">${esc(s.name)}</span>
     <span class="rm"><span class="tag show">${esc(s.type)}</span><span class="tag ok">Free</span>${s.mins} min${usual ? ' · usual time' : ''}${others.length ? ' · also ' + others.join(', ') : ''}</span></span></button></li>` };
 }
 // The day's rides in order, with shows slotted in by time. Rides get an estimated time from opening, about 45 minutes each
@@ -578,7 +578,7 @@ function rideRules(r) {
 }
 function vShow(id) {
   const s = SHOWB[id], { times, usual } = showTimes(s, tripNow().phase === 'on' ? orlandoDate() : ''), a = away(s);
-  return `<div class="rs-hero show-hero p-${s.park}"><span class="show-big">${showGlyph()}</span><form method="dialog"><button class="icon-btn rs-x" aria-label="Close">${icon('x')}</button></form></div>
+  return `<div class="rs-hero">${pic(s, 'fill')}<form method="dialog"><button class="icon-btn rs-x" aria-label="Close">${icon('x')}</button></form></div>
   <div class="rs-body"><div class="rs-park"><i class="pdot p-${s.park}"></i>${PARKS[s.park].name} · ${esc(s.type)}</div>
     <h2 class="title">${esc(s.name)}</h2>
     <div class="kids"><span class="tag ok">Free with your park ticket</span>${s.mins ? `<span class="tag">${s.mins} min</span>` : ''}</div>
@@ -643,7 +643,7 @@ function placeCard(p) {
   const st = p.show ? `<b class="ok">Free</b> · ${sh.length ? sh.slice(0, 4).join(' · ') : 'no times today'}` : !isR ? `<span class="muted">${KIND[p.kind]}</span>` : L2?.status === 'OPERATING' ? `<b class="ok">Open</b>${L2.wait != null ? ` · ${L2.wait} min wait` : ''}` : L2?.status ? `<b class="bad">${L2.status === 'REFURBISHMENT' ? 'Closed for repairs' : L2.status === 'DOWN' ? 'Stopped for now' : 'Closed'}</b>` : '<span class="muted">Waits load when the park opens</span>';
   return `<div class="pc-grab"></div><button class="icon-btn pc-x" data-pcx aria-label="Minimise or expand">${icon('chev')}</button>
     <div class="pc-row"><div class="pc-main"><h2>${esc(p.name)}</h2><div class="pc-sub">${esc(p.show ? p.type : isR ? p.type : p.land)} · ${PARKS[p.park].name}</div><div class="pc-stat">${st}</div>${isR ? `<div class="pc-tags">${heightTags(p)}</div>` : ''}
-    ${a ? `<div class="pc-sub num">${a.txt} · ${a.walk}</div>` : ''}</div>${isR ? pic(p, 'thumb') : p.show ? `<span class="fi k-sh big">${showGlyph()}</span>` : `<span class="fi k-${p.kind} big">${foodGlyph(p.kind)}</span>`}</div>
+    ${a ? `<div class="pc-sub num">${a.txt} · ${a.walk}</div>` : ''}</div>${isR || p.show ? pic(p, 'thumb') : `<span class="fi k-${p.kind} big">${foodGlyph(p.kind)}</span>`}</div>
     <div class="pc-act"><a class="btn blue" href="${dirUrl(p)}" target="_blank" rel="noopener">${icon('directions')}Directions</a>${isR ? `<button class="btn ghost" data-ride="${p.id}">Details</button>` : p.show ? `<button class="btn ghost" data-show="${p.id}">Details</button>` : ''}</div>
     <p class="pc-desc">${esc(p.show ? p.desc : isR ? (p.note || p.desc) : p.menu)}</p>`;
 }
