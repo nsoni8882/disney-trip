@@ -636,3 +636,10 @@ body.has-card .fab { display: none; }
 .show-hero { aspect-ratio: 16 / 7; display: grid; place-items: center; background: var(--s2); }
 .show-hero::after { display: none; }
 .show-big { color: var(--gold); } .show-big .i { width: 56px; height: 56px; stroke-width: 1.2; }
+
+/* anything that opens a ride or show is tappable, not just its button */
+:is([data-ride], [data-show]):not(button, a) { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pick[data-ride]:active { transform: scale(.99); }
+.warn [data-ride] { text-decoration: underline; text-underline-offset: 2px; }
+.rules { border-radius: 12px; background: var(--s2); border: 1px solid var(--line); padding: 12px 16px; }
+.rules .label { margin-bottom: 8px; }

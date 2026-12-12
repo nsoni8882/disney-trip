@@ -231,9 +231,9 @@ function vShows(park, max = 10) {
   const rows = sh.map(x => ({ ...x, next: x.times.find(t => new Date(t).toISOString() >= now) })).filter(x => x.next && !TICKETED.test(x.name))
     .sort((a, b) => a.next.localeCompare(b.next));
   if (!rows.length) return '<p class="sec">No more shows today.</p>';
-  return `<ul class="shows">${rows.slice(0, max).map((x, i) => `<li class="rise" style="--i:${i}"><span class="st num">${hhmm(x.next)}</span>
+  return `<ul class="shows">${rows.slice(0, max).map((x, i) => { const k = SHOWS.find(s => s.park === park && x.name.startsWith(s.name)); return `<li class="rise" style="--i:${i}"${k ? ` data-show="${k.id}" role="button"` : ''}><span class="st num">${hhmm(x.next)}</span>
     <span class="sn">${esc(x.name)}${XMAS.test(x.name) ? ' <span class="tag xm">Christmas</span>' : ''}
-    ${x.times.length > 1 ? `<small class="muted num">${x.times.filter(t => new Date(t).toISOString() >= now).slice(1, max > 10 ? 12 : 4).map(hhmm).join(' · ')}</small>` : ''}</span></li>`).join('')}</ul>`;
+    ${x.times.length > 1 ? `<small class="muted num">${x.times.filter(t => new Date(t).toISOString() >= now).slice(1, max > 10 ? 12 : 4).map(hhmm).join(' · ')}</small>` : ''}</span></li>`; }).join('')}</ul>`;
 }
 const isClosed = r => ['REFURBISHMENT', 'DOWN'].includes(LIVE[r.park]?.map[r.id]?.status);
 
@@ -319,7 +319,7 @@ function vToday() {
   const pk = parkFor(date);
   if (pk && now.phase === 'on') { // heads up: planned rides that are stopped or closed right now
     const p0 = plan(date), off = [...p0.base, ...p0.carry].filter(isClosed);
-    if (off.length) h += `<div class="warn">${off.map(r => `<b>${esc(r.name)}</b> ${LIVE[r.park].map[r.id].status === 'DOWN' ? 'has stopped for now' : 'is closed for repairs'}`).join('. ')}. Picks skip ${off.length > 1 ? 'them' : 'it'} until ${off.length > 1 ? 'they reopen' : 'it reopens'}.</div>`;
+    if (off.length) h += `<div class="warn">${off.map(r => `<b data-ride="${r.id}" role="button">${esc(r.name)}</b> ${LIVE[r.park].map[r.id].status === 'DOWN' ? 'has stopped for now' : 'is closed for repairs'}`).join('. ')}. Picks skip ${off.length > 1 ? 'them' : 'it'} until ${off.length > 1 ? 'they reopen' : 'it reopens'}.</div>`;
   }
   h += '<div class="grid2">';
   // up next
@@ -328,7 +328,7 @@ function vToday() {
   const picks = recommend(park, date);
   if (!LIVE[park]) h += '<p class="sec">Loading live wait times</p>';
   else if (!picks.length) h += `<p class="sec">Nothing open at ${PARKS[park].name} right now. Live waits appear when the park opens.</p>`;
-  else h += '<div class="next">' + picks.map((p, i) => `<div class="pick rise ${i ? '' : 'first'}" style="--i:${i}">
+  else h += '<div class="next">' + picks.map((p, i) => `<div class="pick rise ${i ? '' : 'first'}" style="--i:${i}" data-ride="${p.r.id}" role="button">
       <button class="pick-pic" data-ride="${p.r.id}" aria-label="About ${esc(p.r.name)}">${pic(p.r, i ? 'thumb' : 'cover')}</button>
       <div class="pick-body"><h2>${esc(p.r.name)}</h2><div class="why">${esc(p.why)}</div>
       ${i ? '' : `<div class="act"><button class="btn gold small" data-tick="${p.r.id}" data-date="${orlandoDate()}">${icon('check')}We rode it</button><button class="btn ghost small" data-ride="${p.r.id}">What is it</button></div>`}</div>
@@ -560,13 +560,21 @@ function vRide(id) {
       <div><b>${r.h ? r.h + 'in' : 'Any'}</b><small>height</small></div>
       ${a ? `<div><b>${a.txt}</b><small>${a.walk}</small></div>` : ''}
       <div><b>${num('n' + id, n)}</b><small>times ridden</small></div></div>
+    ${rideRules(r)}
     <p class="rs-desc">${esc(r.desc)}</p>
-    ${r.note ? `<p class="sec rs-note">${esc(r.note)}</p>` : ''}
     ${when.length ? `<p class="muted rs-note">Ridden ${when.join(', ')}</p>` : ''}
     <div><div class="label" style="margin-bottom:4px">Eat near here</div>${nearestFood(r, ['q', 's'], 3, r.park).map(f => foodRow(f, [r])).join('')}</div>
     <div class="rs-act"><button class="btn gold" data-tick="${id}" data-date="${today}">${icon(doneOn(id, today) ? 'x' : 'check')}${doneOn(id, today) ? 'Untick today' : 'We rode it'}</button>
       <a class="btn ghost" href="#map/${r.park}" data-focus="${id}">${icon('map')}Show on map</a></div>
   </div>`;
+}
+// Who can ride: the height limit against the kids (Elysia 122cm = 48.0in, Mason 136cm = 53.5in), thrill level, Rider Switch, the ride's own note
+function rideRules(r) {
+  const rows = [['Height', r.h ? `${r.h}in (${Math.round(r.h * 2.54)}cm) minimum. ${r.h >= 47 ? 'Mason fits. Elysia only just fits, so get her measured at the entrance first' : 'Mason and Elysia both fit'}` : 'No height limit, everyone can ride']];
+  if (r.t === 3) rows.push(['Thrill', 'Big thrill ride. Check the kids are happy before you queue']);
+  if (r.h) rows.push(['Rider Switch', 'Free. One adult waits with anyone not riding, then swaps in without queuing again']);
+  if (r.note) rows.push(['Good to know', r.note]);
+  return `<div class="rules"><div class="label">Who can ride</div><dl class="kv">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>`;
 }
 function vShow(id) {
   const s = SHOWB[id], { times, usual } = showTimes(s, tripNow().phase === 'on' ? orlandoDate() : ''), a = away(s);
@@ -726,7 +734,7 @@ function vJournal() {
   const parks = new Set(LOG.map(l => RIDE[l.id]?.park));
   const time = t => new Date(t).toLocaleTimeString('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit' });
   if (!LOG.length) return `<div class="stack"><h1 class="title">Our ride journal</h1>
-    <div class="card empty"><div class="collage">${RIDES.filter(r => r.k === 5 && r.img).slice(0, 6).map((r, i) => `<span class="rise" style="--i:${i}">${pic(r, 'cover')}</span>`).join('')}</div>
+    <div class="card empty"><div class="collage">${RIDES.filter(r => r.k === 5 && r.img).slice(0, 6).map((r, i) => `<span class="rise" style="--i:${i}" data-ride="${r.id}" role="button">${pic(r, 'cover')}</span>`).join('')}</div>
     <h2 class="title">Nothing ridden yet</h2><p class="sec">Tap Rode it after each ride. Every ride lands here with its photo and time, and draws your route on the map.</p></div></div>`;
   return `<div class="stack"><h1 class="title">Our ride journal</h1>
     <div class="card jstats num rise" style="--i:0">
@@ -739,7 +747,7 @@ function vJournal() {
       return `<section class="jday rise" style="--i:${di + 1}"><div class="jday-h"><h2 class="title">${fmtDay(d, { weekday: 'long', day: 'numeric', month: 'long' })}</h2>
         <span class="muted">${pks.map(p => `<i class="pdot p-${p}"></i> ${PARKS[p].name}`).join(' · ')} · ${ls.length} ride${ls.length > 1 ? 's' : ''}</span></div>
         <div class="jstrip">${ls.map(l => `<div class="jitem"><button class="jpic" data-ride="${l.id}">${pic(RIDE[l.id], 'cover')}<span class="jtime">${time(l.t)}</span></button>
-          <div class="jname">${esc(RIDE[l.id].name)}</div><button class="jdel" data-del="${l.t}" aria-label="Remove ${esc(RIDE[l.id].name)} at ${time(l.t)}">${icon('x')}</button></div>`).join('')}</div>
+          <div class="jname" data-ride="${l.id}" role="button">${esc(RIDE[l.id].name)}</div><button class="jdel" data-del="${l.t}" aria-label="Remove ${esc(RIDE[l.id].name)} at ${time(l.t)}">${icon('x')}</button></div>`).join('')}</div>
         <a class="btn ghost small" href="#map/${pks[0]}" data-trailday="${d}">${icon('map')}See this day's route</a></section>`; }).join('')}
   </div>`;
 }
