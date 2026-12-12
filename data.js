@@ -1,0 +1,258 @@
+// Generated from api.themeparks.wiki on 12 Dec 2026. h = min height in inches, t = thrill 1-3, k = kid priority 1-5
+const PARKS={
+ "mk": {
+  "id": "75ea578a-adc8-4116-a54d-dccb60765ef9",
+  "name": "Magic Kingdom",
+  "short": "MK",
+  "lat": 28.4182,
+  "lng": -81.5812,
+  "go": "Bus from Caribbean Beach (about 25 min)"
+ },
+ "ep": {
+  "id": "47f90d2c-e191-4239-a466-5892ef59a88b",
+  "name": "EPCOT",
+  "short": "EP",
+  "lat": 28.372,
+  "lng": -81.5494,
+  "go": "Skyliner, change at Riviera for the International Gateway (by France)"
+ },
+ "hs": {
+  "id": "288747d1-8b4f-4a64-867e-ea7c9b27bad8",
+  "name": "Hollywood Studios",
+  "short": "HS",
+  "lat": 28.3575,
+  "lng": -81.56,
+  "go": "Skyliner, direct line from the resort"
+ },
+ "ak": {
+  "id": "1c84a229-8862-4648-9c71-378ddd2c7693",
+  "name": "Animal Kingdom",
+  "short": "AK",
+  "lat": 28.358,
+  "lng": -81.5901,
+  "go": "Bus from Caribbean Beach (about 20 min)"
+ }
+};
+const RIDES=[{"id": "796b0a25-c51e-456e-9bb8-50a324e301b3", "park": "mk", "name": "Jingle Cruise", "lat": 28.41798, "lng": -81.58344, "h": 0, "t": 1, "k": 4, "note": "Jungle Cruise in its Christmas version"}, {"id": "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48", "park": "mk", "name": "The Barnstormer", "lat": 28.42077, "lng": -81.57839, "h": 35, "t": 2, "k": 3, "note": "Small first coaster"}, {"id": "9d4d5229-7142-44b6-b4fb-528920969a2c", "park": "mk", "name": "Seven Dwarfs Mine Train", "lat": 28.42037, "lng": -81.58031, "h": 38, "t": 2, "k": 5, "note": "Family coaster. Queue builds fast, go first"}, {"id": "e76c93df-31af-49a5-8e2f-752c76c937c9", "park": "mk", "name": "Enchanted Tales with Belle", "lat": 28.42099, "lng": -81.58093, "h": 0, "t": 1, "k": 3, "note": "Interactive story with Belle"}, {"id": "de3309ca-97d5-4211-bffe-739fed47e92f", "park": "mk", "name": "Big Thunder Mountain Railroad", "lat": 28.41996, "lng": -81.58464, "h": 40, "t": 2, "k": 5, "note": "Runaway mine train, great for both kids"}, {"id": "f5aad2d4-a419-4384-bd9a-42f86385c750", "park": "mk", "name": "\"it's a small world\"", "lat": 28.42048, "lng": -81.58204, "h": 0, "t": 1, "k": 4, "note": "Boat ride, fast moving queue"}, {"id": "890fa430-89c0-4a3f-96c9-11597888005e", "park": "mk", "name": "Dumbo the Flying Elephant", "lat": 28.42051, "lng": -81.57895, "h": 0, "t": 1, "k": 3, "note": ""}, {"id": "30fe3c64-af71-4c66-a54b-aa61fd7af177", "park": "mk", "name": "Swiss Family Treehouse", "lat": 28.41843, "lng": -81.5828, "h": 0, "t": 1, "k": 2, "note": "Walk-through, lots of stairs"}, {"id": "86a41273-5f15-4b54-93b6-829f140e5161", "park": "mk", "name": "Peter Pan's Flight", "lat": 28.42026, "lng": -81.58189, "h": 0, "t": 1, "k": 5, "note": "Short ride, long queue all day. Go early or late"}, {"id": "96455de6-f4f1-403c-9391-bf8396979149", "park": "mk", "name": "The Magic Carpets of Aladdin", "lat": 28.41843, "lng": -81.58347, "h": 0, "t": 1, "k": 3, "note": ""}, {"id": "0f57cecf-5502-4503-8bc3-ba84d3708ace", "park": "mk", "name": "Country Bear Musical Jamboree", "lat": 28.41879, "lng": -81.58372, "h": 0, "t": 1, "k": 2, "note": "Show, good sit down"}, {"id": "72c7343a-f7fb-4f66-95df-c91016de7338", "park": "mk", "name": "Buzz Lightyear's Space Ranger Spin", "lat": 28.41829, "lng": -81.57941, "h": 0, "t": 1, "k": 5, "note": "Laser shooting, compete for the high score"}, {"id": "6fd1e225-53a0-4a80-a577-4bbc9a471075", "park": "mk", "name": "Walt Disney's Enchanted Tiki Room", "lat": 28.41823, "lng": -81.58374, "h": 0, "t": 1, "k": 2, "note": "Show, good sit down"}, {"id": "f163ddcd-43e1-488d-8276-2381c1db0a39", "park": "mk", "name": "Tomorrowland Speedway", "lat": 28.41937, "lng": -81.5793, "h": 32, "t": 1, "k": 4, "note": "Under 54in, so an adult rides with each child"}, {"id": "273ddb8d-e7b5-4e34-8657-1113f49262a5", "park": "mk", "name": "Prince Charming Regal Carrousel", "lat": 28.42017, "lng": -81.58125, "h": 0, "t": 1, "k": 2, "note": ""}, {"id": "0aae716c-af13-4439-b638-d75fb1649df3", "park": "mk", "name": "Mad Tea Party", "lat": 28.42002, "lng": -81.57982, "h": 0, "t": 1, "k": 3, "note": "Spinning teacups"}, {"id": "e39b831b-7731-49bb-815b-289b4f49a9fd", "park": "mk", "name": "Walt Disney World Railroad - Main Street, U.S.A.", "lat": 28.41654, "lng": -81.5812, "h": 0, "t": 1, "k": 2, "note": "Steam train round the park"}, {"id": "b2260923-9315-40fd-9c6b-44dd811dbe64", "park": "mk", "name": "Space Mountain", "lat": 28.41883, "lng": -81.5782, "h": 44, "t": 3, "k": 4, "note": "Coaster in the dark"}, {"id": "8183f3f2-1b59-4b9c-b634-6a863bdf8d84", "park": "mk", "name": "Walt Disney's Carousel of Progress", "lat": 28.41803, "lng": -81.57901, "h": 0, "t": 1, "k": 1, "note": "Show"}, {"id": "7c5e1e02-3a44-4151-9005-44066d5ba1da", "park": "mk", "name": "Mickey's PhilharMagic", "lat": 28.42003, "lng": -81.58148, "h": 0, "t": 1, "k": 4, "note": "3D film, good sit down"}, {"id": "ffcfeaa2-1416-4920-a1ed-543c1a1695c4", "park": "mk", "name": "Tomorrowland Transit Authority PeopleMover", "lat": 28.41815, "lng": -81.57903, "h": 0, "t": 1, "k": 4, "note": "Hardly any wait, a nice rest"}, {"id": "e8f0b426-7645-4ea3-8b41-b94ae7091a41", "park": "mk", "name": "Monsters, Inc. Laugh Floor", "lat": 28.4184, "lng": -81.57974, "h": 0, "t": 1, "k": 3, "note": "Comedy show, good sit down"}, {"id": "2ebfb38c-5cb5-4de1-86c0-f7af14188022", "park": "mk", "name": "The Hall of Presidents", "lat": 28.41945, "lng": -81.58232, "h": 0, "t": 1, "k": 1, "note": "Show"}, {"id": "d9d12438-d999-4482-894b-8955fdb20ccf", "park": "mk", "name": "Astro Orbiter", "lat": 28.41849, "lng": -81.57899, "h": 0, "t": 1, "k": 3, "note": ""}, {"id": "5a43d1a7-ad53-4d25-abfe-25625f0da304", "park": "mk", "name": "TRON Lightcycle / Run", "lat": 28.41962, "lng": -81.57798, "h": 48, "t": 3, "k": 4, "note": "Fast launch coaster. Elysia just makes 48in"}, {"id": "73cb9445-0695-47a3-87ce-d08ae36b5f3c", "park": "mk", "name": "Tiana's Bayou Adventure", "lat": 28.41942, "lng": -81.58498, "h": 40, "t": 2, "k": 5, "note": "Log flume with a big drop. You will get wet"}, {"id": "2551a77d-023f-4ab1-9a19-8afec0190f39", "park": "mk", "name": "Haunted Mansion", "lat": 28.4202, "lng": -81.58288, "h": 0, "t": 1, "k": 4, "note": "Spooky but gentle"}, {"id": "0d94ad60-72f0-4551-83a6-ebaecdd89737", "park": "mk", "name": "The Many Adventures of Winnie the Pooh", "lat": 28.42021, "lng": -81.58027, "h": 0, "t": 1, "k": 4, "note": "Gentle, good for Elysia"}, {"id": "352feb94-e52e-45eb-9c92-e4b44c6b1a9d", "park": "mk", "name": "Pirates of the Caribbean", "lat": 28.41797, "lng": -81.58423, "h": 0, "t": 1, "k": 5, "note": "Boat ride, one small drop"}, {"id": "3cba0cb4-e2a6-402c-93ee-c11ffcb127ef", "park": "mk", "name": "Under the Sea - Journey of The Little Mermaid", "lat": 28.42112, "lng": -81.57998, "h": 0, "t": 1, "k": 3, "note": "Clamshell ride, rarely a long wait"}, {"id": "fb076275-0570-4d62-b2a9-4d6515130fa3", "park": "ep", "name": "The Seas with Nemo & Friends", "lat": 28.3749, "lng": -81.55085, "h": 0, "t": 1, "k": 4, "note": "Clamshell ride, then the aquarium"}, {"id": "1e735ffb-4868-47f1-b2cd-2ac1156cd5f0", "park": "ep", "name": "Remy's Ratatouille Adventure", "lat": 28.36825, "lng": -81.5531, "h": 0, "t": 1, "k": 5, "note": "3D trackless ride, near the Skyliner entrance"}, {"id": "75449e85-c410-4cef-a368-9d2ea5d52b58", "park": "ep", "name": "Journey Into Imagination With Figment", "lat": 28.37299, "lng": -81.5514, "h": 0, "t": 1, "k": 3, "note": ""}, {"id": "1f542745-cda1-4786-a536-5fff373e5964", "park": "ep", "name": "The American Adventure", "lat": 28.36752, "lng": -81.54945, "h": 0, "t": 1, "k": 1, "note": "Show"}, {"id": "37ae57c5-feaf-4e47-8f27-4b385be200f0", "park": "ep", "name": "Test Track", "lat": 28.37323, "lng": -81.54749, "h": 48, "t": 2, "k": 5, "note": "Design a car then race it. Elysia just makes 48in"}, {"id": "35ed719b-f7f0-488f-8346-4fbf8055d373", "park": "ep", "name": "Disney and Pixar Short Film Festival", "lat": 28.37263, "lng": -81.55115, "h": 0, "t": 1, "k": 2, "note": "Short films, good sit down"}, {"id": "8d7ccdb1-a22b-4e26-8dc8-65b1938ed5f0", "park": "ep", "name": "Frozen Ever After", "lat": 28.37074, "lng": -81.54653, "h": 0, "t": 1, "k": 5, "note": "Boat ride with a small drop"}, {"id": "57acb522-a6fc-4aa4-a80e-21f21f317250", "park": "ep", "name": "Turtle Talk With Crush", "lat": 28.37525, "lng": -81.55105, "h": 0, "t": 1, "k": 4, "note": "Crush talks to the kids live"}, {"id": "ee070d46-6a64-41c0-9f12-69dcfcca10a0", "park": "ep", "name": "Reflections of China", "lat": 28.36979, "lng": -81.54638, "h": 0, "t": 1, "k": 1, "note": "Film"}, {"id": "480fde8f-fe58-4bfb-b3ab-052a39d4db7c", "park": "ep", "name": "Spaceship Earth", "lat": 28.37558, "lng": -81.5494, "h": 0, "t": 1, "k": 3, "note": "Slow ride inside the big ball"}, {"id": "dae68dee-dfba-4128-b594-6aa12add1070", "park": "ep", "name": "Journey of Water, Inspired by Moana", "lat": 28.37469, "lng": -81.55038, "h": 0, "t": 1, "k": 3, "note": "Walk-through, kids play with the water"}, {"id": "8c8cd77d-97f6-4309-b285-42aad90e9f15", "park": "ep", "name": "Beauty and the Beast Sing-Along", "lat": 28.36886, "lng": -81.55298, "h": 0, "t": 1, "k": 3, "note": "Sing-along show"}, {"id": "61fb49f8-e62f-4e1c-ae0e-8ab9929037bc", "park": "ep", "name": "Canada Far and Wide in Circle-Vision 360", "lat": 28.37169, "lng": -81.55196, "h": 0, "t": 1, "k": 1, "note": "Film"}, {"id": "22f48b73-01df-460e-8969-9eb2b4ae836c", "park": "ep", "name": "Gran Fiesta Tour Starring The Three Caballeros", "lat": 28.37165, "lng": -81.54737, "h": 0, "t": 1, "k": 3, "note": "Boat ride inside the pyramid"}, {"id": "5b6475ad-4e9a-4793-b841-501aa382c9c0", "park": "ep", "name": "Mission: SPACE", "lat": 28.37393, "lng": -81.54716, "h": 40, "t": 2, "k": 3, "note": "Pick Green, the gentler one (Orange needs 44in)"}, {"id": "e3549451-b284-453d-9c31-e3b1207abd79", "park": "ep", "name": "Guardians of the Galaxy: Cosmic Rewind", "lat": 28.3749, "lng": -81.54784, "h": 42, "t": 3, "k": 5, "note": "Spinning coaster, the big one in EPCOT"}, {"id": "81b15dfd-cf6a-466f-be59-3dd65d2a2807", "park": "ep", "name": "Soarin' Across America", "lat": 28.37359, "lng": -81.55225, "h": 40, "t": 1, "k": 4, "note": "Hang-glider film ride"}, {"id": "8f353879-d6ac-4211-9352-4029efb47c18", "park": "ep", "name": "Living with the Land – Glimmering Greenhouses", "lat": 28.37424, "lng": -81.5523, "h": 0, "t": 1, "k": 2, "note": "Gentle boat ride through greenhouses"}, {"id": "399aa0a1-98e2-4d2b-b297-2b451e9665e1", "park": "hs", "name": "Slinky Dog Dash", "lat": 28.35625, "lng": -81.56279, "h": 38, "t": 2, "k": 5, "note": "Family coaster, perfect for both kids"}, {"id": "d56506e2-6ad3-443a-8065-fea37987248d", "park": "hs", "name": "Alien Swirling Saucers", "lat": 28.35538, "lng": -81.56238, "h": 32, "t": 1, "k": 4, "note": "Spinning ride, good for Elysia"}, {"id": "6e118e37-5002-408d-9d88-0b5d9cdb5d14", "park": "hs", "name": "Mickey & Minnie's Runaway Railway", "lat": 28.35668, "lng": -81.56057, "h": 0, "t": 1, "k": 5, "note": "Trackless ride into a cartoon"}, {"id": "1a2e70d9-50d5-4140-b69e-799e950f7d18", "park": "hs", "name": "Star Wars: Rise of the Resistance", "lat": 28.35488, "lng": -81.56046, "h": 40, "t": 2, "k": 5, "note": "The best ride in the park. Go first"}, {"id": "3b290419-8ca2-44bc-a710-a6c83fca76ec", "park": "hs", "name": "Star Tours – The Adventures Continue", "lat": 28.3557, "lng": -81.55889, "h": 40, "t": 2, "k": 4, "note": "Motion simulator"}, {"id": "34c4916b-989b-4ff1-a7e3-a6a846a3484f", "park": "hs", "name": "Millennium Falcon: Smugglers Run", "lat": 28.35389, "lng": -81.56169, "h": 38, "t": 2, "k": 4, "note": "Fly the Falcon. Mason pilots"}, {"id": "6f6998e8-a629-412c-b964-2cb06af8e26b", "park": "hs", "name": "The Twilight Zone Tower of Terror", "lat": 28.35955, "lng": -81.55977, "h": 40, "t": 3, "k": 3, "note": "Sudden drops in the dark. Ask Elysia first"}, {"id": "9211adc9-b296-4667-8e97-b40cf76108e4", "park": "hs", "name": "Vacation Fun - An Original Animated Short with Mickey & Minnie", "lat": 28.35632, "lng": -81.55903, "h": 0, "t": 1, "k": 2, "note": "Short film, good sit down"}, {"id": "20b5daa8-e1ea-436f-830c-2d7d18d929b5", "park": "hs", "name": "Toy Story Mania!", "lat": 28.3564, "lng": -81.56189, "h": 0, "t": 1, "k": 5, "note": "4D shooting game"}, {"id": "e516f303-e82d-4fd3-8fbf-8e6ab624cf89", "park": "hs", "name": "Rock 'n' Roller Coaster Starring The Muppets", "lat": 28.35971, "lng": -81.56059, "h": 48, "t": 3, "k": 3, "note": "Fast launch with loops. Elysia just makes 48in"}, {"id": "d58d9262-ec95-4161-80a0-07ca43b2f5f3", "park": "ak", "name": "Kali River Rapids", "lat": 28.35878, "lng": -81.58894, "h": 38, "t": 2, "k": 3, "note": "You will get soaked. Maybe skip on a cold day"}, {"id": "4f391f0e-52be-4f9d-99d6-b3ae0373b43c", "park": "ak", "name": "Wildlife Express Train", "lat": 28.35981, "lng": -81.59142, "h": 0, "t": 1, "k": 2, "note": "Train to Conservation Station"}, {"id": "1b15c77b-0311-4171-8e59-7f38e6d60754", "park": "ak", "name": "Zootopia: Better Zoogether!", "lat": 28.35749, "lng": -81.59012, "h": 0, "t": 1, "k": 4, "note": "Zootopia show ride"}, {"id": "e7976e25-4322-4587-8ded-fb1d9dcbb83c", "park": "ak", "name": "Gorilla Falls Exploration Trail", "lat": 28.35995, "lng": -81.59215, "h": 0, "t": 1, "k": 3, "note": "Gorillas, walk at your own pace"}, {"id": "7a5af3b7-9bc1-4962-92d0-3ea9c9ce35f0", "park": "ak", "name": "Na'vi River Journey", "lat": 28.35526, "lng": -81.59164, "h": 0, "t": 1, "k": 4, "note": "Gentle boat ride"}, {"id": "1a8ea967-229a-42a0-8290-59b036c84e14", "park": "ak", "name": "Maharajah Jungle Trek", "lat": 28.35938, "lng": -81.58902, "h": 0, "t": 1, "k": 3, "note": "Tigers, walk at your own pace"}, {"id": "24cf863c-b6ba-4826-a056-0b698989cbf7", "park": "ak", "name": "Avatar Flight of Passage", "lat": 28.35555, "lng": -81.59215, "h": 44, "t": 2, "k": 5, "note": "Best ride in the park. Go first"}, {"id": "32e01181-9a5f-4936-8a77-0dace1de836c", "park": "ak", "name": "Kilimanjaro Safaris", "lat": 28.35933, "lng": -81.59228, "h": 0, "t": 1, "k": 5, "note": "Animals are most awake in the morning"}, {"id": "64a6915f-a835-4226-ba5c-8389fc4cade3", "park": "ak", "name": "Expedition Everest - Legend of the Forbidden Mountain", "lat": 28.35848, "lng": -81.58738, "h": 44, "t": 3, "k": 4, "note": "Coaster that goes backwards"}, {"id": "d5dfc051-f951-40ac-8774-3e9961331ab9", "park": "ak", "name": "Bluey's Wild World at Conservation Station", "lat": 28.36533, "lng": -81.58872, "h": 0, "t": 1, "k": 4, "note": "Bluey play area"}];
+const DAYS=[
+ {
+  "date": "2026-12-17",
+  "park": null,
+  "title": "Travel day",
+  "rides": [],
+  "steps": [
+   "10:15 Pickup at home for Heathrow Terminal 3",
+   "14:30 VS91 departs Heathrow",
+   "19:10 Land at Orlando (MCO), then to Disney's Caribbean Beach Resort",
+   "Early night. Jet lag will wake everyone around 5am, which is perfect for tomorrow"
+  ]
+ },
+ {
+  "date": "2026-12-18",
+  "park": "ak",
+  "title": "Animal Kingdom, beat the jet lag",
+  "rides": [
+   "24cf863c-b6ba-4826-a056-0b698989cbf7",
+   "7a5af3b7-9bc1-4962-92d0-3ea9c9ce35f0",
+   "32e01181-9a5f-4936-8a77-0dace1de836c",
+   "64a6915f-a835-4226-ba5c-8389fc4cade3",
+   "e7976e25-4322-4587-8ded-fb1d9dcbb83c",
+   "1b15c77b-0311-4171-8e59-7f38e6d60754",
+   "d5dfc051-f951-40ac-8774-3e9961331ab9",
+   "1a8ea967-229a-42a0-8290-59b036c84e14",
+   "d58d9262-ec95-4161-80a0-07ca43b2f5f3"
+  ],
+  "steps": [
+   "You will be awake early anyway. Use Early Entry at 7:30 (resort guests)",
+   "Flight of Passage first, then Na'vi River while Pandora is quiet",
+   "Safari before 10am while the animals are active",
+   "Afternoon back at the hotel pool, early dinner, early bed"
+  ]
+ },
+ {
+  "date": "2026-12-19",
+  "park": "mk",
+  "title": "Magic Kingdom, Fantasyland first",
+  "rides": [
+   "9d4d5229-7142-44b6-b4fb-528920969a2c",
+   "86a41273-5f15-4b54-93b6-829f140e5161",
+   "0d94ad60-72f0-4551-83a6-ebaecdd89737",
+   "3cba0cb4-e2a6-402c-93ee-c11ffcb127ef",
+   "890fa430-89c0-4a3f-96c9-11597888005e",
+   "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48",
+   "0aae716c-af13-4439-b638-d75fb1649df3",
+   "f5aad2d4-a419-4384-bd9a-42f86385c750",
+   "7c5e1e02-3a44-4151-9005-44066d5ba1da",
+   "2551a77d-023f-4ab1-9a19-8afec0190f39",
+   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d",
+   "796b0a25-c51e-456e-9bb8-50a324e301b3",
+   "de3309ca-97d5-4211-bffe-739fed47e92f"
+  ],
+  "steps": [
+   "Early Entry 7:30. Go straight to Seven Dwarfs Mine Train, then Peter Pan",
+   "Stay in Fantasyland until late morning",
+   "Midday break at the hotel (bus back), return around 4pm",
+   "Evening: Pirates, Jingle Cruise, Big Thunder, then fireworks over the castle"
+  ]
+ },
+ {
+  "date": "2026-12-20",
+  "park": "hs",
+  "title": "Hollywood Studios, Star Wars and Toy Story",
+  "rides": [
+   "1a2e70d9-50d5-4140-b69e-799e950f7d18",
+   "399aa0a1-98e2-4d2b-b297-2b451e9665e1",
+   "20b5daa8-e1ea-436f-830c-2d7d18d929b5",
+   "d56506e2-6ad3-443a-8065-fea37987248d",
+   "6e118e37-5002-408d-9d88-0b5d9cdb5d14",
+   "34c4916b-989b-4ff1-a7e3-a6a846a3484f",
+   "3b290419-8ca2-44bc-a710-a6c83fca76ec",
+   "6f6998e8-a629-412c-b964-2cb06af8e26b",
+   "e516f303-e82d-4fd3-8fbf-8e6ab624cf89"
+  ],
+  "steps": [
+   "Skyliner from the resort, no bus needed",
+   "Early Entry: Rise of the Resistance or Slinky Dog Dash first, whichever is shorter",
+   "Toy Story Land then Galaxy's Edge before lunch",
+   "Tower of Terror and Rock 'n' Roller Coaster only if the kids want big thrills"
+  ]
+ },
+ {
+  "date": "2026-12-21",
+  "park": "ep",
+  "title": "EPCOT, rides in the front half",
+  "rides": [
+   "e3549451-b284-453d-9c31-e3b1207abd79",
+   "37ae57c5-feaf-4e47-8f27-4b385be200f0",
+   "5b6475ad-4e9a-4793-b841-501aa382c9c0",
+   "480fde8f-fe58-4bfb-b3ab-052a39d4db7c",
+   "fb076275-0570-4d62-b2a9-4d6515130fa3",
+   "57acb522-a6fc-4aa4-a80e-21f21f317250",
+   "81b15dfd-cf6a-466f-be59-3dd65d2a2807",
+   "8f353879-d6ac-4211-9352-4029efb47c18",
+   "75449e85-c410-4cef-a368-9d2ea5d52b58",
+   "dae68dee-dfba-4128-b594-6aa12add1070"
+  ],
+  "steps": [
+   "Skyliner to the International Gateway, walk to the front of the park",
+   "Guardians of the Galaxy at Early Entry, then Test Track",
+   "Seas with Nemo and Turtle Talk make a good calm hour",
+   "Festival of the Holidays food stalls around World Showcase for dinner"
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "park": null,
+  "title": "Rest day, pool and Disney Springs",
+  "rides": [],
+  "steps": [
+   "Lie in. The parks are busy this week, a slow day keeps everyone going",
+   "Pool and play area at Caribbean Beach",
+   "Evening at Disney Springs: shops, food, Christmas trees (bus from the resort)",
+   "Magic Kingdom closes at 6pm tonight for a ticketed party, so skip it"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "park": "mk",
+  "title": "Magic Kingdom, Tomorrowland and Adventureland",
+  "rides": [
+   "5a43d1a7-ad53-4d25-abfe-25625f0da304",
+   "b2260923-9315-40fd-9c6b-44dd811dbe64",
+   "72c7343a-f7fb-4f66-95df-c91016de7338",
+   "ffcfeaa2-1416-4920-a1ed-543c1a1695c4",
+   "f163ddcd-43e1-488d-8276-2381c1db0a39",
+   "d9d12438-d999-4482-894b-8955fdb20ccf",
+   "e8f0b426-7645-4ea3-8b41-b94ae7091a41",
+   "73cb9445-0695-47a3-87ce-d08ae36b5f3c",
+   "de3309ca-97d5-4211-bffe-739fed47e92f",
+   "96455de6-f4f1-403c-9391-bf8396979149",
+   "6fd1e225-53a0-4a80-a577-4bbc9a471075",
+   "e39b831b-7731-49bb-815b-289b4f49a9fd"
+  ],
+  "steps": [
+   "Early Entry 7:30: TRON first (Elysia measured at 48in, wear normal shoes), then Space Mountain",
+   "Buzz Lightyear, PeopleMover and Speedway before lunch",
+   "Midday break, back for the evening",
+   "Tiana's Bayou Adventure was closed for refurbishment on 12 Dec. The live status will show if it reopened"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "park": "ep",
+  "title": "Christmas Eve at EPCOT",
+  "rides": [
+   "1e735ffb-4868-47f1-b2cd-2ac1156cd5f0",
+   "8d7ccdb1-a22b-4e26-8dc8-65b1938ed5f0",
+   "22f48b73-01df-460e-8969-9eb2b4ae836c",
+   "81b15dfd-cf6a-466f-be59-3dd65d2a2807",
+   "fb076275-0570-4d62-b2a9-4d6515130fa3",
+   "8c8cd77d-97f6-4309-b285-42aad90e9f15",
+   "35ed719b-f7f0-488f-8346-4fbf8055d373"
+  ],
+  "steps": [
+   "Skyliner lands next to France. Remy's Ratatouille first at Early Entry, then Frozen Ever After",
+   "Walk World Showcase: holiday storytellers and festive food in each country",
+   "Candlelight Processional at America Gardens Theatre. Check times in the Disney app",
+   "Fireworks over the lagoon to finish"
+  ]
+ },
+ {
+  "date": "2026-12-25",
+  "park": "hs",
+  "title": "Christmas Day at Hollywood Studios",
+  "rides": [
+   "399aa0a1-98e2-4d2b-b297-2b451e9665e1",
+   "6e118e37-5002-408d-9d88-0b5d9cdb5d14",
+   "20b5daa8-e1ea-436f-830c-2d7d18d929b5",
+   "d56506e2-6ad3-443a-8065-fea37987248d",
+   "34c4916b-989b-4ff1-a7e3-a6a846a3484f",
+   "1a2e70d9-50d5-4140-b69e-799e950f7d18",
+   "3b290419-8ca2-44bc-a710-a6c83fca76ec",
+   "9211adc9-b296-4667-8e97-b40cf76108e4"
+  ],
+  "steps": [
+   "Presents at the hotel first. Christmas Day is the busiest day of the year",
+   "Skyliner over, no buses to queue for",
+   "Repeat the favourites from the 20th and catch anything missed",
+   "Evening show on Sunset Boulevard. Check times in the Disney app"
+  ]
+ },
+ {
+  "date": "2026-12-26",
+  "park": "mk",
+  "title": "Magic Kingdom, favourites and anything missed",
+  "rides": [
+   "86a41273-5f15-4b54-93b6-829f140e5161",
+   "9d4d5229-7142-44b6-b4fb-528920969a2c",
+   "de3309ca-97d5-4211-bffe-739fed47e92f",
+   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d",
+   "2551a77d-023f-4ab1-9a19-8afec0190f39",
+   "72c7343a-f7fb-4f66-95df-c91016de7338",
+   "796b0a25-c51e-456e-9bb8-50a324e301b3",
+   "f5aad2d4-a419-4384-bd9a-42f86385c750"
+  ],
+  "steps": [
+   "Very busy day. Early Entry 7:30 matters most today",
+   "Anything not ticked from the 19th and 23rd appears below automatically",
+   "Long break in the afternoon",
+   "Last Magic Kingdom fireworks of the trip"
+  ]
+ },
+ {
+  "date": "2026-12-27",
+  "park": "ep",
+  "title": "Going home",
+  "rides": [
+   "1e735ffb-4868-47f1-b2cd-2ac1156cd5f0",
+   "8d7ccdb1-a22b-4e26-8dc8-65b1938ed5f0",
+   "81b15dfd-cf6a-466f-be59-3dd65d2a2807"
+  ],
+  "steps": [
+   "Check out of the hotel. Bell Services can hold the bags",
+   "Optional morning at EPCOT by Skyliner for a last Remy and Frozen",
+   "Leave Disney by 16:30. Check-in closes at 19:45, 60 min before the flight",
+   "20:45 VS92 to Heathrow, lands 09:50 on Mon 28 Dec"
+  ]
+ }
+];
