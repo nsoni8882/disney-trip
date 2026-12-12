@@ -134,7 +134,28 @@ h2.title { font: 600 22px/1.2 var(--sans); letter-spacing: -.01em; text-wrap: ba
 .meta { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; color: var(--t2); margin-top: 8px; }
 .meta span { display: inline-flex; align-items: center; gap: 8px; }
 .meta .i { width: 16px; height: 16px; color: var(--t3); }
-select.parksel { background: var(--s2); color: var(--t1); border: 1px solid var(--line2); border-radius: 10px; padding: 8px 12px; font: inherit; font-size: 13px; }
+/* Park picker: styled native select everywhere; real custom popup where the browser supports appearance: base-select */
+select.parksel { appearance: none; -webkit-appearance: none; min-width: 168px; height: 40px; padding: 0 38px 0 14px; border-radius: 12px; border: 1px solid var(--line2); background: var(--s2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a8b0c0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 12px center / 16px no-repeat; color: var(--t1); font: 500 14px/1 var(--sans); cursor: pointer; transition: border-color var(--fast), background-color var(--fast); }
+select.parksel:hover { border-color: var(--gold); }
+select.parksel:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@supports (appearance: base-select) {
+  select.parksel, select.parksel::picker(select) { appearance: base-select; }
+  select.parksel { display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; background-image: none; padding: 0 12px 0 14px; }
+  select.parksel::picker-icon { content: ""; width: 16px; height: 16px; background: currentColor; color: var(--t2); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat; transition: rotate var(--menu) var(--ease); }
+  select.parksel:open::picker-icon { rotate: 180deg; }
+  select.parksel::picker(select) { margin-top: 6px; padding: 6px; min-width: anchor-size(width); background: var(--s2); border: 1px solid var(--line2); border-radius: 14px; box-shadow: 0 14px 34px rgba(0, 0, 0, .45); opacity: 0; transform: translateY(-6px) scale(.98); transform-origin: top right; transition: opacity var(--menu) var(--ease-out), transform var(--menu) var(--ease-out), display var(--menu) allow-discrete, overlay var(--menu) allow-discrete; }
+  select.parksel::picker(select):popover-open { opacity: 1; transform: none; }
+  @starting-style { select.parksel::picker(select):popover-open { opacity: 0; transform: translateY(-6px) scale(.98); } }
+  select.parksel option { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 9px; font: 500 14px/1.2 var(--sans); color: var(--t1); cursor: pointer; }
+  select.parksel option::checkmark { order: 2; margin-left: auto; color: var(--gold); }
+  select.parksel option::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--t3); flex: none; }
+  select.parksel option[value=mk]::before { background: var(--mk); }
+  select.parksel option[value=ep]::before { background: var(--ep); }
+  select.parksel option[value=hs]::before { background: var(--hs); }
+  select.parksel option[value=ak]::before { background: var(--ak); }
+  select.parksel option:hover, select.parksel option:focus-visible { background: var(--s3); outline: none; }
+}
+@media (max-width: 560px) { .dayhead select.parksel { width: 100%; } }
 .steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
 .steps li { counter-increment: s; display: grid; grid-template-columns: 24px 1fr; gap: 8px; padding: 8px 0; color: var(--t2); font-size: 14px; }
 .steps li::before { content: counter(s); color: var(--gold); font-variant-numeric: tabular-nums; font-size: 13px; padding-top: 1px; }
