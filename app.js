@@ -196,6 +196,8 @@ function foodRow(f, rides = [], from = null) { // "from" is us; otherwise say ho
     <small>${esc(f.land)} · ${KIND[f.kind]}${w ? ' · ' + w : ''}</small><small class="fm">${esc(f.menu)}</small></span></a>`;
 }
 const nearestFood = (from, kinds, n = 3, park = null) => FOOD.filter(f => kinds.includes(f.kind) && (!park || f.park === park)).sort((a, b) => dist(from, a) - dist(from, b)).slice(0, n);
+// "Getting there": how to reach the day's park from the hotel (rows come from PARKS[park].how, or the day's own `travel`)
+const travelBox = (rows, park) => (rows = rows || PARKS[park]?.how) ? `<div class="go"><div class="label">Getting there from the hotel</div><dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>` : '';
 function foodCard(d, park) {
   const slots = park === d.park ? d.food : [['Meals', 'Counter-service places at this park', FOOD.filter(f => f.park === park && f.kind === 'q').slice(0, 5).map(f => f.id)]];
   if (!slots?.length) return '';
@@ -387,6 +389,7 @@ function vPlan(sel) {
       ${park ? `<span>${icon('map')}${esc(PARKS[park].go)}</span>` : ''}
     </div>
     ${hr.party ? `<p class="warn" style="margin-top:12px">Closes at ${hhmm(hr.open?.closingTime)} for a ticketed event. Plan to leave before then.</p>` : ''}
+    ${travelBox(park === d.park || !d.park ? d.travel : null, park)}
     ${d.xmas?.length ? `<div class="xmas"><div class="label">Christmas extras this day</div><ul>${d.xmas.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
     <ol class="steps" style="margin-top:12px">${(park === d.park || !d.park ? d.steps : [`Plan changed to ${PARKS[park]?.name || 'no park'}. Rides below are the best for the kids at this park.`]).map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>${park || d.food?.length ? foodCard(d, park || d.park) : ''}</div>`;
 
