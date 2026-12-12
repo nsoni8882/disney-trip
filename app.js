@@ -178,7 +178,7 @@ function dayList(rides, d, date, park) {
   let close = hr.open ? mins(hhmm(hr.open.closingTime)) : 1320; if (close <= start) close += 1440;
   const shows = (park === d.park ? d.shows || [] : []).map(id => showRow(SHOWB[id], date)).filter(x => x && x.t >= start && x.t < close).sort((a, b) => a.t - b.t);
   let h = '';
-  rides.forEach((r, i) => { const est = start + i * 45; while (shows.length && shows[0].t <= est) h += shows.shift().html; h += rideRow(r, date); });
+  rides.forEach((r, i) => { const est = d.at?.[r.id] ? mins(d.at[r.id]) : start + i * 45; while (shows.length && shows[0].t <= est) h += shows.shift().html; h += rideRow(r, date); });
   return h + shows.map(x => x.html).join('');
 }
 const KIND = { q: 'Meal credit', s: 'Snack credit', t: 'Sit-down, not on plan' };
@@ -544,11 +544,11 @@ function vRides(arg) {
 
 // ---------- ride card (sheet) ----------
 let RS = null;
-// Days this ride is on the current plan, with the same "about" time dayList shows (opening + 45 min per ride before it)
+// Days this ride is on the current plan, with the planned time from tools/plan.py (about)
 function plannedWhen(r) {
   const rows = DAYS.filter(d => parkFor(d.date) === r.park).map(d => {
     const i = plan(d.date).base.findIndex(x => x.id === r.id); if (i < 0) return null;
-    const o = hoursFor(r.park, d.date), op = o.early || o.open, m = (op ? mins(hhmm(op.openingTime)) : 480) + i * 45;
+    const o = hoursFor(r.park, d.date), op = o.early || o.open, m = d.at?.[r.id] ? mins(d.at[r.id]) : (op ? mins(hhmm(op.openingTime)) : 480) + i * 45;
     return `<dt>${fmtDay(d.date)}</dt><dd>${PARKS[r.park].name}, about ${(m / 60 | 0) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m % 1440 < 720 ? 'am' : 'pm'}</dd>`;
   }).filter(Boolean);
   return `<div class="rules"><div class="label">In the plan</div>${rows.length ? `<dl class="kv">${rows.join('')}</dl>` : '<p class="muted rs-note">Not on any day of the current plan</p>'}</div>`;
