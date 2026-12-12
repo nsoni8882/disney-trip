@@ -653,7 +653,7 @@ function selectPlace(id, fly = true) {
   const p = PLACE[id]; if (!p || !MAP) return;
   SEL = id; if (!inCat(p)) { CAT = 'all'; drawCats(); }
   drawPlaces(false); showCard();
-  if (fly) { const z = Math.max(MAP.getZoom(), 17.5), pt = MAP.project([p.lat, p.lng], z).add([0, matchMedia('(min-width:721px)').matches ? 0 : 90]); MAP.setView(MAP.unproject(pt, z), z, { animate: true }); }
+  if (fly) { const z = Math.max(MAP.getZoom() || 0, 17.5), pt = MAP.project([p.lat, p.lng], z).add([0, matchMedia('(min-width:721px)').matches ? 0 : 90]); MAP.setView(MAP.unproject(pt, z), z, { animate: true }); }
 }
 const clearSel = () => { if (!SEL) return; SEL = null; showCard(); drawPlaces(false); };
 function drawCats() { $('#map-cats').innerHTML = CATS.map(([k, n]) => `<button class="gchip ${k === CAT ? 'on' : ''}" data-cat="${k}">${n}</button>`).join(''); }
