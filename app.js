@@ -33,6 +33,17 @@ const doneOn = (id, date) => LOG.some(l => l.id === id && orlandoDate(new Date(l
 const LIVE = {}, SCHED = {};
 let WX = null, POS = null;
 async function getJSON(url) { const r = await fetch(url); if (!r.ok) throw new Error(r.status + ' ' + url); return r.json(); }
+// Live status: green = fresh data from the feed (under 5 minutes old), red = offline, feed failed or data stale.
+const FAIL = {};
+function liveDot(parks) {
+  parks = [].concat(parks);
+  const at = Math.min(...parks.map(p => LIVE[p]?.at || 0));
+  const ok = navigator.onLine && at && Date.now() - at < 5 * 60e3 && !parks.some(p => FAIL[p]);
+  const t = at ? new Date(at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '';
+  const waiting = !at && !parks.some(p => FAIL[p]) && navigator.onLine;
+  const txt = waiting ? 'Connecting' : ok ? `Live · ${t}` : !navigator.onLine ? (at ? `Offline · from ${t}` : 'Offline') : at ? `Not live · from ${t}` : 'Not live';
+  return `<span class="live ${waiting ? 'wait' : ok ? 'ok' : 'bad'}" role="status" title="${ok ? 'Wait times are live from Disney' : 'Wait times are not live right now'}"><span class="live-dot"></span>${txt}</span>`;
+}
 async function fetchLive(park, force) {
   const c = LIVE[park];
   if (c && !force && Date.now() - c.at < 120e3) return c;
@@ -44,9 +55,9 @@ async function fetchLive(park, force) {
       if (x.entityType === 'SHOW' && x.showtimes?.length && !/^meet |pianist|musician|band|drummer|marimba|gazebo|mill stage|sergio|dapper|philharmonic|eco-rhythmics|divine|kora|beats and/i.test(x.name))
         shows.push({ name: x.name.replace(/™/g, ''), times: x.showtimes.map(t => t.startTime).filter(Boolean).sort() });
     }
-    LIVE[park] = { at: Date.now(), map, shows };
+    LIVE[park] = { at: Date.now(), map, shows }; delete FAIL[park];
     render();
-  } catch (e) { console.warn(e); }
+  } catch (e) { console.warn(e); FAIL[park] = Date.now(); render(); }
   return LIVE[park];
 }
 async function fetchSched(park) {
@@ -249,7 +260,7 @@ function vToday() {
   h += '<div class="grid2">';
   // up next
   h += `<div class="card"><div class="label"><span>${now.phase === 'pre' ? 'Live right now' : 'Up next'} at ${PARKS[park].name}${near ? ', near you' : ''}</span>
-    ${POS ? '' : `<button class="btn ghost small" data-geo>${icon('locate')}Use my location</button>`}</div>`;
+    <span class="lbl-r">${liveDot(park)}${POS ? '' : `<button class="btn ghost small" data-geo>${icon('locate')}Use my location</button>`}</span></div>`;
   const picks = recommend(park, date);
   if (!LIVE[park]) h += '<p class="sec">Loading live wait times</p>';
   else if (!picks.length) h += `<p class="sec">Nothing open at ${PARKS[park].name} right now. Live waits appear when the park opens.</p>`;
@@ -318,7 +329,7 @@ function vPlan(sel) {
 
   if (park) {
     const p = plan(sel), left = [...p.base, ...p.carry].filter(r => !doneOn(r.id, sel)).length;
-    h += `<div class="card"><div class="label"><span>Rides, in order</span><span class="num">${p.base.length + p.carry.length - left} of ${p.base.length + p.carry.length} done</span></div>
+    h += `<div class="card"><div class="label"><span>Rides, in order</span><span class="lbl-r">${sel >= today ? liveDot(park) : ''}<span class="num">${p.base.length + p.carry.length - left} of ${p.base.length + p.carry.length} done</span></span></div>
       <ul class="rides">${p.base.map(r => rideRow(r, sel)).join('')}</ul>
       ${p.carry.length ? `<div class="carry"><div class="label">Missed on earlier ${PARKS[park].name} days</div><ul class="rides">${p.carry.map(r => rideRow(r, sel)).join('')}</ul></div>` : ''}
       ${sel === today ? `<div class="carry"><div class="label">Shows today, live times</div>${vShows(park)}</div>` : ''}
@@ -430,7 +441,7 @@ function vRides(arg) {
     .sort(sort === 'near' ? (a, b) => dist(POS, a) - dist(POS, b) : sort === 'wait' ? (a, b) => w(a) - w(b) || b.k - a.k : (a, b) => a.name.localeCompare(b.name));
   const seg = (k, t) => `<button class="seg-b ${sort === k ? 'on' : ''}" data-sort="${k}" ${k === 'near' && !POS ? 'disabled' : ''}>${t}</button>`;
   return `<div class="stack">
-    <div class="dir-head"><h1 class="title">Every ride</h1><span class="muted num">${list.length} rides</span></div>
+    <div class="dir-head"><h1 class="title">Every ride</h1><span class="lbl-r">${liveDot(park === 'all' ? Object.keys(PARKS) : park)}<span class="muted num">${list.length} rides</span></span></div>
     <div class="chips">${[['all', 'All parks'], ...Object.entries(PARKS).map(([k, p]) => [k, p.name])].map(([k, n]) => `<a class="chip ${k === park ? 'on' : ''}" href="#rides/${k}">${k === 'all' ? '' : `<i class="pdot p-${k}"></i>`}${n}</a>`).join('')}</div>
     <div class="dir-tools"><div class="seg">${seg('near', 'Nearest')}${seg('wait', 'Shortest wait')}${seg('name', 'A to Z')}</div>
       <label class="toggle"><input type="checkbox" data-notyet ${DIR.notyet ? 'checked' : ''}><span>Not ridden yet</span></label>
@@ -454,6 +465,7 @@ function vRide(id) {
   <div class="rs-body">
     <div class="rs-park"><i class="pdot p-${r.park}"></i>${PARKS[r.park].name} · ${esc(r.type)}</div>
     <h2 class="title">${esc(r.name)}</h2>
+    ${liveDot(r.park)}
     <div class="rs-stats num">
       <div><b>${wait}</b><small>${L?.status === 'OPERATING' && L.wait != null ? 'min wait now' : 'right now'}</small></div>
       <div><b>${r.h ? r.h + 'in' : 'Any'}</b><small>height</small></div>
@@ -500,7 +512,7 @@ async function setMapType(t) {
 }
 function vMap(park) {
   mapPark = PARKS[park] ? park : mapPark || activePark();
-  $('#map-parks').innerHTML = Object.entries(PARKS).map(([k, p]) => `<a class="chip ${k === mapPark ? 'on' : ''}" href="#map/${k}"><i class="pdot p-${k}"></i>${p.name}</a>`).join('');
+  $('#map-parks').innerHTML = Object.entries(PARKS).map(([k, p]) => `<a class="chip ${k === mapPark ? 'on' : ''}" href="#map/${k}"><i class="pdot p-${k}"></i>${p.name}</a>`).join('') + liveDot(mapPark);
   if (!window.L) { $('#map').innerHTML = '<p class="sec" style="padding:20px">Map could not load. Check the connection.</p>'; return; }
   const first = !MAP;
   if (first) {
@@ -599,6 +611,7 @@ function render() {
   if (v === 'journal') $('#v-journal').innerHTML = vJournal();
   if ($('#ridesheet').open && RS) $('#rs').innerHTML = vRide(RS);
   hydrateNums();
+  reveal();
   if (v === 'map') vMap(arg);
   if ($('#logsheet').open) vSheet();
 }
@@ -612,8 +625,16 @@ function needed() {
 }
 function refresh(force) { for (const p of needed()) { fetchLive(p, force); fetchSched(p); } }
 
+// Cards below the fold rise in as they scroll into view (only after navigating, not on the 2-minute refresh).
+const IO = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); IO.unobserve(e.target); } }), { rootMargin: '0px 0px -40px 0px' });
+function reveal() {
+  if (!IO || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const v = document.querySelector('.view.on.fresh'); if (!v) return;
+  v.querySelectorAll('.card, .rcard, .jday').forEach(c => { if (c.getBoundingClientRect().top > innerHeight) { c.classList.add('reveal'); IO.observe(c); } });
+}
+addEventListener('online', render); addEventListener('offline', render);
 function fresh() { const v = $('#v-' + route().v); v.classList.add('fresh'); clearTimeout(fresh.t); fresh.t = setTimeout(() => v.classList.remove('fresh'), 900); }
-addEventListener('hashchange', () => { document.querySelectorAll('.view.fresh').forEach(x => x.classList.remove('fresh')); render(); fresh(); refresh(); scrollTo(0, 0); });
+addEventListener('hashchange', () => { document.querySelectorAll('.view.fresh').forEach(x => x.classList.remove('fresh')); scrollTo(0, 0); fresh(); render(); refresh(); });
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-tick],[data-geo],[data-sheet-park],[data-ride],[data-sort],[data-focus],[data-trail],[data-trailday],[data-del],[data-maptype]');
   if (!t) return;
@@ -642,7 +663,7 @@ $('#ridesheet').addEventListener('close', () => { RS = null; });
 $('#map-locate').onclick = () => { if (POS && MAP) MAP.setView([POS.lat, POS.lng], 18); else startGeo(); };
 
 if (load('wdw.geo', false)) startGeo();
-render(); fresh(); refresh(); fetchWx();
+fresh(); render(); refresh(); fetchWx();
 setInterval(() => refresh(true), 120e3);
 setInterval(fetchWx, 30 * 60e3);
 setInterval(() => { if (route().v === 'today' && tripNow().phase === 'pre' && !$('#logsheet').open) render(); }, 30e3);
