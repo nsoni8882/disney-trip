@@ -1,0 +1,121 @@
+import json,urllib.request,os,datetime
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+P={'mk':'75ea578a-adc8-4116-a54d-dccb60765ef9','ep':'47f90d2c-e191-4239-a466-5892ef59a88b','hs':'288747d1-8b4f-4a64-867e-ea7c9b27bad8','ak':'1c84a229-8862-4648-9c71-378ddd2c7693'}
+# prefix: (min height inches, thrill 1-3, kid priority 1-5, note)
+C={
+# Magic Kingdom
+'9d4d5229':(38,2,5,'Family coaster. Queue builds fast, go first'),
+'86a41273':(0,1,5,'Short ride, long queue all day. Go early or late'),
+'5a43d1a7':(48,3,4,'Fast launch coaster. Elysia just makes 48in'),
+'b2260923':(44,3,4,'Coaster in the dark'),
+'de3309ca':(40,2,5,'Runaway mine train, great for both kids'),
+'73cb9445':(40,2,5,'Log flume with a big drop. You will get wet'),
+'352feb94':(0,1,5,'Boat ride, one small drop'),
+'2551a77d':(0,1,4,'Spooky but gentle'),
+'796b0a25':(0,1,4,'Jungle Cruise in its Christmas version'),
+'0d94ad60':(0,1,4,'Gentle, good for Elysia'),
+'3cba0cb4':(0,1,3,'Clamshell ride, rarely a long wait'),
+'f5aad2d4':(0,1,4,'Boat ride, fast moving queue'),
+'890fa430':(0,1,3,''),
+'924a3b2c':(35,2,3,'Small first coaster'),
+'0aae716c':(0,1,3,'Spinning teacups'),
+'273ddb8d':(0,1,2,''),
+'7c5e1e02':(0,1,4,'3D film, good sit down'),
+'72c7343a':(0,1,5,'Laser shooting, compete for the high score'),
+'ffcfeaa2':(0,1,4,'Hardly any wait, a nice rest'),
+'f163ddcd':(32,1,4,'Under 54in, so an adult rides with each child'),
+'d9d12438':(0,1,3,''),
+'e8f0b426':(0,1,3,'Comedy show, good sit down'),
+'96455de6':(0,1,3,''),
+'6fd1e225':(0,1,2,'Show, good sit down'),
+'0f57cecf':(0,1,2,'Show, good sit down'),
+'30fe3c64':(0,1,2,'Walk-through, lots of stairs'),
+'e76c93df':(0,1,3,'Interactive story with Belle'),
+'e39b831b':(0,1,2,'Steam train round the park'),
+'8183f3f2':(0,1,1,'Show'),
+'2ebfb38c':(0,1,1,'Show'),
+# EPCOT
+'e3549451':(42,3,5,'Spinning coaster, the big one in EPCOT'),
+'37ae57c5':(40,2,5,'Design a car then race it'),
+'1e735ffb':(0,1,5,'3D trackless ride, near the Skyliner entrance'),
+'8d7ccdb1':(0,1,5,'Boat ride with a small drop'),
+'81b15dfd':(40,1,4,'Hang-glider film ride'),
+'5b6475ad':(40,2,3,'Pick Green, the gentler one (Orange needs 44in)'),
+'480fde8f':(0,1,3,'Slow ride inside the big ball'),
+'fb076275':(0,1,4,'Clamshell ride, then the aquarium'),
+'57acb522':(0,1,4,'Crush talks to the kids live'),
+'22f48b73':(0,1,3,'Boat ride inside the pyramid'),
+'75449e85':(0,1,3,''),
+'8f353879':(0,1,2,'Gentle boat ride through greenhouses'),
+'dae68dee':(0,1,3,'Walk-through, kids play with the water'),
+'61fb49f8':(0,1,1,'Film'),
+'1f542745':(0,1,1,'Show'),
+'8c8cd77d':(0,1,3,'Sing-along show'),
+'35ed719b':(0,1,2,'Short films, good sit down'),
+'ee070d46':(0,1,1,'Film'),
+# Hollywood Studios
+'1a2e70d9':(40,2,5,'The best ride in the park. Go first'),
+'399aa0a1':(38,2,5,'Family coaster, perfect for both kids'),
+'6e118e37':(0,1,5,'Trackless ride into a cartoon'),
+'20b5daa8':(0,1,5,'4D shooting game'),
+'34c4916b':(38,2,4,'Fly the Falcon. Mason pilots'),
+'d56506e2':(32,1,4,'Spinning ride, good for Elysia'),
+'3b290419':(40,2,4,'Motion simulator'),
+'6f6998e8':(40,3,3,'Sudden drops in the dark. Ask Elysia first'),
+'e516f303':(48,3,3,'Fast launch with loops. Elysia just makes 48in'),
+'9211adc9':(0,1,2,'Short film, good sit down'),
+# Animal Kingdom
+'24cf863c':(44,2,5,'Best ride in the park. Go first'),
+'7a5af3b7':(0,1,4,'Gentle boat ride'),
+'32e01181':(0,1,5,'Animals are most awake in the morning'),
+'64a6915f':(44,3,4,'Coaster that goes backwards'),
+'d58d9262':(38,2,3,'You will get soaked. Maybe skip on a cold day'),
+'1b15c77b':(0,1,4,'Zootopia show ride'),
+'d5dfc051':(0,1,4,'Bluey play area'),
+'e7976e25':(0,1,3,'Gorillas, walk at your own pace'),
+'1a8ea967':(0,1,3,'Tigers, walk at your own pace'),
+'4f391f0e':(0,1,2,'Train to Conservation Station'),
+}
+D=json.load(open('descs.json'))
+import os
+IMG=json.load(open('images.json')) if os.path.exists('images.json') else {}
+GAL=json.load(open('gallery.json')) if os.path.exists('gallery.json') else {}
+rides=[]
+for park,pid in P.items():
+  for x in json.load(open(f'c_{pid}.json'))['children']:
+    k=x['id'][:8]
+    if x['entityType']!='ATTRACTION' or k not in C: continue
+    h,t,kp,note=C[k]; L=x['location']
+    name=x['name'].replace('’',"'").replace('™','')
+    rides.append(dict(id=x['id'],park=park,name=name,lat=round(L['latitude'],5),lng=round(L['longitude'],5),h=h,t=t,k=kp,note=note,type=D[k][0],desc=D[k][1],img=IMG.get(k),gal=GAL.get(k,[])[1:5]))
+assert len(rides)==len(C), (len(rides),len(C))
+full={r['id'][:8]:r['id'] for r in rides}
+days=json.load(open('days.json'))
+for d in days:
+  d['rides']=[full[k] for k in d.get('rides',[])]
+  if 'at' in d: d['at']={full[k]:v for k,v in d['at'].items()}  # planned start time of each ride, from plan.py
+fd=[]
+for k,pk,land,kind,menu in json.load(open('food.json')):
+  for x in json.load(open(f"c_{P[pk]}.json"))['children']:
+    if x['id'][:8]==k:
+      L=x['location']; fd.append(dict(id=k,park=pk,name=x['name'].replace('’',"'").replace('®','').replace('™',''),lat=round(L['latitude'],5),lng=round(L['longitude'],5),land=land,kind=kind,menu=menu))
+assert len(fd)==len(json.load(open('food.json')))
+sh=[]
+LV={}
+for pk,pid in P.items():
+  for x in json.load(urllib.request.urlopen(f'https://api.themeparks.wiki/v1/entity/{pid}/live'))['liveData']: LV[x['id']]=x
+for k,pk,kind,mins,pref,desc,note in json.load(open('shows.json')):
+  for x in json.load(open(f"c_{P[pk]}.json"))['children']:
+    if x['id'][:8]==k:
+      L=x['location']; t=sorted(set(z['startTime'][11:16] for z in LV[x['id']].get('showtimes',[])))
+      sh.append(dict(id=k,park=pk,name=x['name'].replace('’',"'").replace('™','').split(' at ')[0],lat=round(L['latitude'],5),lng=round(L['longitude'],5),show=True,type=kind,mins=mins,pref=pref,desc=desc,note=note,t=t,img=IMG.get(k)))
+assert len(sh)==len(json.load(open('shows.json')))
+out='// Generated from api.themeparks.wiki on '+datetime.date.today().strftime('%d %b %Y')+' by tools/gen.py, rebuilt each morning by .github/workflows/replan.yml. h = min height in inches, t = thrill 1-3, k = kid priority 1-5\n'
+out+='const PARKS='+json.dumps(json.load(open('parks.json')),indent=1)+';\n'
+out+='const RIDES='+json.dumps(rides,ensure_ascii=False)+';\n'
+out+='const FOOD='+json.dumps(fd,ensure_ascii=False)+';\n'
+out+='const SHOWS='+json.dumps(sh,ensure_ascii=False)+';\n'
+out+='const DAYS='+json.dumps(days,indent=1,ensure_ascii=False)+';\n'
+out+='const PLAN_META='+(open('meta.json').read() if os.path.exists('meta.json') else 'null')+';\n'
+open('../data.js','w').write(out)
+print(len(rides),'rides')

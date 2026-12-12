@@ -1,4 +1,4 @@
-// Generated from api.themeparks.wiki on 12 Dec 2026. h = min height in inches, t = thrill 1-3, k = kid priority 1-5
+// Generated from api.themeparks.wiki on 12 Dec 2026 by tools/gen.py, rebuilt each morning by .github/workflows/replan.yml. h = min height in inches, t = thrill 1-3, k = kid priority 1-5
 const PARKS={
  "mk": {
   "id": "75ea578a-adc8-4116-a54d-dccb60765ef9",
@@ -150,14 +150,16 @@ const DAYS=[
   "title": "Animal Kingdom, visit 1: Avatar Flight of Passage first",
   "rides": [
    "24cf863c-b6ba-4826-a056-0b698989cbf7",
-   "32e01181-9a5f-4936-8a77-0dace1de836c",
+   "64a6915f-a835-4226-ba5c-8389fc4cade3",
+   "d5dfc051-f951-40ac-8774-3e9961331ab9",
    "1a8ea967-229a-42a0-8290-59b036c84e14",
    "e7976e25-4322-4587-8ded-fb1d9dcbb83c",
-   "64a6915f-a835-4226-ba5c-8389fc4cade3"
+   "4f391f0e-52be-4f9d-99d6-b3ae0373b43c",
+   "1b15c77b-0311-4171-8e59-7f38e6d60754"
   ],
   "steps": [
-   "Early Entry 7:36 am. Rides in this order: Avatar Flight of Passage (about 32 min wait), Kilimanjaro Safaris (about 66 min wait), Maharajah Jungle Trek, Gorilla Falls Exploration Trail",
-   "After lunch, slow down: Expedition Everest - Legend of the Forbidden Mountain (about 45 min wait), then a show or a rest",
+   "Early Entry 7:36 am. Rides in this order: Avatar Flight of Passage (about 32 min wait), Expedition Everest - Legend of the Forbidden Mountain (about 40 min wait), Bluey's Wild World at Conservation Station (about 25 min wait), Maharajah Jungle Trek, Gorilla Falls Exploration Trail",
+   "After lunch, slow down: Wildlife Express Train (about 15 min wait), Zootopia: Better Zoogether!, then a show or a rest",
    "Afternoon back at the hotel pool, early dinner, early bed"
   ],
   "xmas": [
@@ -199,35 +201,37 @@ const DAYS=[
   ],
   "at": {
    "24cf863c-b6ba-4826-a056-0b698989cbf7": "07:36",
-   "32e01181-9a5f-4936-8a77-0dace1de836c": "08:26",
-   "1a8ea967-229a-42a0-8290-59b036c84e14": "10:03",
-   "e7976e25-4322-4587-8ded-fb1d9dcbb83c": "10:42",
-   "64a6915f-a835-4226-ba5c-8389fc4cade3": "13:09"
+   "64a6915f-a835-4226-ba5c-8389fc4cade3": "08:28",
+   "d5dfc051-f951-40ac-8774-3e9961331ab9": "09:29",
+   "1a8ea967-229a-42a0-8290-59b036c84e14": "10:34",
+   "e7976e25-4322-4587-8ded-fb1d9dcbb83c": "11:13",
+   "4f391f0e-52be-4f9d-99d6-b3ae0373b43c": "13:01",
+   "1b15c77b-0311-4171-8e59-7f38e6d60754": "13:45"
   }
  },
  {
   "date": "2026-12-19",
   "park": "mk",
-  "title": "Magic Kingdom, visit 1: Jingle Cruise first",
+  "title": "Magic Kingdom, visit 1: TRON Lightcycle / Run first",
   "rides": [
-   "796b0a25-c51e-456e-9bb8-50a324e301b3",
+   "5a43d1a7-ad53-4d25-abfe-25625f0da304",
+   "72c7343a-f7fb-4f66-95df-c91016de7338",
    "de3309ca-97d5-4211-bffe-739fed47e92f",
    "352feb94-e52e-45eb-9c92-e4b44c6b1a9d",
-   "2551a77d-023f-4ab1-9a19-8afec0190f39",
-   "86a41273-5f15-4b54-93b6-829f140e5161",
+   "f5aad2d4-a419-4384-bd9a-42f86385c750",
    "9d4d5229-7142-44b6-b4fb-528920969a2c",
    "f163ddcd-43e1-488d-8276-2381c1db0a39",
-   "f5aad2d4-a419-4384-bd9a-42f86385c750",
-   "3cba0cb4-e2a6-402c-93ee-c11ffcb127ef",
-   "7c5e1e02-3a44-4151-9005-44066d5ba1da",
    "ffcfeaa2-1416-4920-a1ed-543c1a1695c4",
-   "e8f0b426-7645-4ea3-8b41-b94ae7091a41",
-   "890fa430-89c0-4a3f-96c9-11597888005e"
+   "d9d12438-d999-4482-894b-8955fdb20ccf",
+   "0aae716c-af13-4439-b638-d75fb1649df3",
+   "96455de6-f4f1-403c-9391-bf8396979149",
+   "890fa430-89c0-4a3f-96c9-11597888005e",
+   "2551a77d-023f-4ab1-9a19-8afec0190f39"
   ],
   "steps": [
-   "Early Entry 7:34 am. Rides in this order: Jingle Cruise (about 19 min wait), Big Thunder Mountain Railroad, Pirates of the Caribbean (about 21 min wait), Haunted Mansion (about 29 min wait), Peter Pan's Flight (about 52 min wait), Seven Dwarfs Mine Train, Tomorrowland Speedway (about 32 min wait)",
-   "After lunch, slow down: \"it's a small world\" (about 37 min wait), Under the Sea - Journey of The Little Mermaid (about 42 min wait), then a show or a rest",
-   "Evening, before the show: Mickey's PhilharMagic (about 17 min wait), Tomorrowland Transit Authority PeopleMover (about 26 min wait), Monsters, Inc. Laugh Floor, Dumbo the Flying Elephant (about 25 min wait)",
+   "Early Entry 7:37 am. Rides in this order: TRON Lightcycle / Run (about 22 min wait), Buzz Lightyear's Space Ranger Spin, Big Thunder Mountain Railroad (about 25 min wait), Pirates of the Caribbean (about 24 min wait), \"it's a small world\" (about 26 min wait), Seven Dwarfs Mine Train, Tomorrowland Speedway (about 32 min wait)",
+   "After lunch, slow down: Tomorrowland Transit Authority PeopleMover (about 21 min wait), Astro Orbiter (about 33 min wait), Mad Tea Party (about 32 min wait), then a show or a rest",
+   "Evening, before the show: The Magic Carpets of Aladdin (about 32 min wait), Dumbo the Flying Elephant (about 39 min wait), Haunted Mansion (about 37 min wait)",
    "Midday break at the hotel (bus back), return around 4pm"
   ],
   "xmas": [
@@ -284,19 +288,19 @@ const DAYS=[
    "22b78ed9"
   ],
   "at": {
-   "796b0a25-c51e-456e-9bb8-50a324e301b3": "07:34",
-   "de3309ca-97d5-4211-bffe-739fed47e92f": "08:11",
-   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d": "08:32",
-   "2551a77d-023f-4ab1-9a19-8afec0190f39": "09:11",
-   "86a41273-5f15-4b54-93b6-829f140e5161": "09:52",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c": "10:57",
-   "f163ddcd-43e1-488d-8276-2381c1db0a39": "11:17",
-   "f5aad2d4-a419-4384-bd9a-42f86385c750": "13:05",
-   "3cba0cb4-e2a6-402c-93ee-c11ffcb127ef": "14:00",
-   "7c5e1e02-3a44-4151-9005-44066d5ba1da": "16:44",
-   "ffcfeaa2-1416-4920-a1ed-543c1a1695c4": "17:25",
-   "e8f0b426-7645-4ea3-8b41-b94ae7091a41": "18:05",
-   "890fa430-89c0-4a3f-96c9-11597888005e": "18:43"
+   "5a43d1a7-ad53-4d25-abfe-25625f0da304": "07:37",
+   "72c7343a-f7fb-4f66-95df-c91016de7338": "08:09",
+   "de3309ca-97d5-4211-bffe-739fed47e92f": "08:37",
+   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d": "09:13",
+   "f5aad2d4-a419-4384-bd9a-42f86385c750": "09:57",
+   "9d4d5229-7142-44b6-b4fb-528920969a2c": "10:39",
+   "f163ddcd-43e1-488d-8276-2381c1db0a39": "10:59",
+   "ffcfeaa2-1416-4920-a1ed-543c1a1695c4": "13:03",
+   "d9d12438-d999-4482-894b-8955fdb20ccf": "13:37",
+   "0aae716c-af13-4439-b638-d75fb1649df3": "14:20",
+   "96455de6-f4f1-403c-9391-bf8396979149": "16:47",
+   "890fa430-89c0-4a3f-96c9-11597888005e": "17:34",
+   "2551a77d-023f-4ab1-9a19-8afec0190f39": "18:26"
   }
  },
  {
@@ -462,7 +466,7 @@ const DAYS=[
    "64a6915f-a835-4226-ba5c-8389fc4cade3"
   ],
   "steps": [
-   "Early Entry 7:36 am. Rides in this order: Na'vi River Journey (about 18 min wait), Kilimanjaro Safaris (about 70 min wait), Bluey's Wild World at Conservation Station (about 47 min wait)",
+   "Early Entry 7:36 am. Rides in this order: Na'vi River Journey (about 18 min wait), Kilimanjaro Safaris (about 70 min wait), Bluey's Wild World at Conservation Station (about 31 min wait)",
    "After lunch, slow down: Expedition Everest - Legend of the Forbidden Mountain (about 50 min wait), then a show or a rest",
    "Leave by about 1pm for the pool and a rest. This is the easy day, with Christmas Eve and Christmas Day next. Magic Kingdom closes at 6pm tonight for a ticketed party, so it is the one day to skip it"
   ],
@@ -514,24 +518,24 @@ const DAYS=[
  {
   "date": "2026-12-23",
   "park": "mk",
-  "title": "Magic Kingdom, visit 2: TRON Lightcycle / Run first",
+  "title": "Magic Kingdom, visit 2: Jingle Cruise first",
   "rides": [
-   "5a43d1a7-ad53-4d25-abfe-25625f0da304",
-   "72c7343a-f7fb-4f66-95df-c91016de7338",
-   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d",
+   "796b0a25-c51e-456e-9bb8-50a324e301b3",
    "de3309ca-97d5-4211-bffe-739fed47e92f",
+   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d",
+   "86a41273-5f15-4b54-93b6-829f140e5161",
    "9d4d5229-7142-44b6-b4fb-528920969a2c",
+   "72c7343a-f7fb-4f66-95df-c91016de7338",
+   "f5aad2d4-a419-4384-bd9a-42f86385c750",
    "f163ddcd-43e1-488d-8276-2381c1db0a39",
+   "7c5e1e02-3a44-4151-9005-44066d5ba1da",
    "ffcfeaa2-1416-4920-a1ed-543c1a1695c4",
-   "d9d12438-d999-4482-894b-8955fdb20ccf",
-   "0aae716c-af13-4439-b638-d75fb1649df3",
-   "96455de6-f4f1-403c-9391-bf8396979149",
-   "f5aad2d4-a419-4384-bd9a-42f86385c750"
+   "e8f0b426-7645-4ea3-8b41-b94ae7091a41"
   ],
   "steps": [
-   "Early Entry 7:37 am. Rides in this order: TRON Lightcycle / Run (about 26 min wait), Buzz Lightyear's Space Ranger Spin (about 26 min wait), Pirates of the Caribbean (about 25 min wait), Big Thunder Mountain Railroad (about 48 min wait), Seven Dwarfs Mine Train, Tomorrowland Speedway (about 38 min wait)",
-   "After lunch, slow down: Tomorrowland Transit Authority PeopleMover (about 25 min wait), Astro Orbiter (about 39 min wait), then a show or a rest",
-   "Evening, before the show: Mad Tea Party (about 38 min wait), The Magic Carpets of Aladdin (about 34 min wait), \"it's a small world\" (about 31 min wait)",
+   "Early Entry 7:34 am. Rides in this order: Jingle Cruise (about 22 min wait), Big Thunder Mountain Railroad (about 16 min wait), Pirates of the Caribbean (about 25 min wait), Peter Pan's Flight (about 59 min wait), Seven Dwarfs Mine Train, Buzz Lightyear's Space Ranger Spin (about 44 min wait)",
+   "After lunch, slow down: \"it's a small world\" (about 44 min wait), Tomorrowland Speedway (about 31 min wait), then a show or a rest",
+   "Evening, before the show: Mickey's PhilharMagic (about 20 min wait), Tomorrowland Transit Authority PeopleMover (about 31 min wait), Monsters, Inc. Laugh Floor",
    "Midday break, back for the evening"
   ],
   "xmas": [
@@ -585,17 +589,17 @@ const DAYS=[
    "22b78ed9"
   ],
   "at": {
-   "5a43d1a7-ad53-4d25-abfe-25625f0da304": "07:37",
-   "72c7343a-f7fb-4f66-95df-c91016de7338": "08:14",
-   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d": "08:58",
-   "de3309ca-97d5-4211-bffe-739fed47e92f": "09:40",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c": "10:44",
-   "f163ddcd-43e1-488d-8276-2381c1db0a39": "11:06",
-   "ffcfeaa2-1416-4920-a1ed-543c1a1695c4": "13:03",
-   "d9d12438-d999-4482-894b-8955fdb20ccf": "13:42",
-   "0aae716c-af13-4439-b638-d75fb1649df3": "16:43",
-   "96455de6-f4f1-403c-9391-bf8396979149": "17:34",
-   "f5aad2d4-a419-4384-bd9a-42f86385c750": "18:19"
+   "796b0a25-c51e-456e-9bb8-50a324e301b3": "07:34",
+   "de3309ca-97d5-4211-bffe-739fed47e92f": "08:14",
+   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d": "08:41",
+   "86a41273-5f15-4b54-93b6-829f140e5161": "09:25",
+   "9d4d5229-7142-44b6-b4fb-528920969a2c": "10:37",
+   "72c7343a-f7fb-4f66-95df-c91016de7338": "11:01",
+   "f5aad2d4-a419-4384-bd9a-42f86385c750": "13:07",
+   "f163ddcd-43e1-488d-8276-2381c1db0a39": "14:10",
+   "7c5e1e02-3a44-4151-9005-44066d5ba1da": "16:44",
+   "ffcfeaa2-1416-4920-a1ed-543c1a1695c4": "17:28",
+   "e8f0b426-7645-4ea3-8b41-b94ae7091a41": "18:14"
   }
  },
  {
@@ -751,11 +755,13 @@ const DAYS=[
    "72c7343a-f7fb-4f66-95df-c91016de7338",
    "de3309ca-97d5-4211-bffe-739fed47e92f",
    "352feb94-e52e-45eb-9c92-e4b44c6b1a9d",
-   "30fe3c64-af71-4c66-a54b-aa61fd7af177",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c"
+   "3cba0cb4-e2a6-402c-93ee-c11ffcb127ef",
+   "9d4d5229-7142-44b6-b4fb-528920969a2c",
+   "30fe3c64-af71-4c66-a54b-aa61fd7af177"
   ],
   "steps": [
-   "Early Entry 7:36 am. Rides in this order: Space Mountain (about 19 min wait), Buzz Lightyear's Space Ranger Spin (about 17 min wait), Big Thunder Mountain Railroad (about 33 min wait), Pirates of the Caribbean (about 37 min wait), Swiss Family Treehouse, Seven Dwarfs Mine Train",
+   "Early Entry 7:36 am. Rides in this order: Space Mountain (about 19 min wait), Buzz Lightyear's Space Ranger Spin, Big Thunder Mountain Railroad (about 29 min wait), Pirates of the Caribbean (about 32 min wait), Under the Sea - Journey of The Little Mermaid (about 44 min wait), Seven Dwarfs Mine Train",
+   "After lunch, slow down: Swiss Family Treehouse, then a show or a rest",
    "Long break in the afternoon"
   ],
   "xmas": [
@@ -803,10 +809,11 @@ const DAYS=[
   "at": {
    "b2260923-9315-40fd-9c6b-44dd811dbe64": "07:36",
    "72c7343a-f7fb-4f66-95df-c91016de7338": "08:04",
-   "de3309ca-97d5-4211-bffe-739fed47e92f": "08:41",
-   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d": "09:25",
-   "30fe3c64-af71-4c66-a54b-aa61fd7af177": "10:18",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c": "10:54"
+   "de3309ca-97d5-4211-bffe-739fed47e92f": "08:31",
+   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d": "09:12",
+   "3cba0cb4-e2a6-402c-93ee-c11ffcb127ef": "10:07",
+   "9d4d5229-7142-44b6-b4fb-528920969a2c": "11:02",
+   "30fe3c64-af71-4c66-a54b-aa61fd7af177": "13:06"
   }
  },
  {
@@ -855,3 +862,8 @@ const DAYS=[
   }
  }
 ];
+const PLAN_META={
+"at": "2026-12-12 15:14",
+"from": "2026-12-18",
+"notes": []
+};

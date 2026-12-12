@@ -1,0 +1,106 @@
+{
+ "mk": {
+  "id": "75ea578a-adc8-4116-a54d-dccb60765ef9",
+  "name": "Magic Kingdom",
+  "short": "MK",
+  "lat": 28.4182,
+  "lng": -81.5812,
+  "go": "Bus from Caribbean Beach (about 25 min)",
+  "how": [
+   [
+    "Take",
+    "Free Disney bus from the Caribbean Beach bus stop to Magic Kingdom. No Skyliner or monorail needed"
+   ],
+   [
+    "Time",
+    "About 25 min on the bus, about 45 min door to gate"
+   ],
+   [
+    "Leave",
+    "About 1 hour before Early Entry. Buses start about 1 hour before it"
+   ],
+   [
+    "Back",
+    "Buses run until about 1 hour after close. After fireworks the queue is long, so leave early or wait it out"
+   ]
+  ]
+ },
+ "ep": {
+  "id": "47f90d2c-e191-4239-a466-5892ef59a88b",
+  "name": "EPCOT",
+  "short": "EP",
+  "lat": 28.372,
+  "lng": -81.5494,
+  "go": "Skyliner, change at Riviera for the International Gateway (by France)",
+  "how": [
+   [
+    "Take",
+    "Disney Skyliner from the Caribbean Beach station, change gondolas at Riviera. Free. Arrives at the International Gateway, the back door by France"
+   ],
+   [
+    "Time",
+    "About 15 min in the air, about 30 min door to gate. Walk to the front of the park from World Showcase"
+   ],
+   [
+    "Leave",
+    "About 45 min before Early Entry"
+   ],
+   [
+    "Back",
+    "Skyliner runs until 90 min after close (1 hour on late-evening nights). The Epcot bus to the hotel is the backup"
+   ]
+  ]
+ },
+ "hs": {
+  "id": "288747d1-8b4f-4a64-867e-ea7c9b27bad8",
+  "name": "Hollywood Studios",
+  "short": "HS",
+  "lat": 28.3575,
+  "lng": -81.56,
+  "go": "Skyliner, direct line from the resort",
+  "how": [
+   [
+    "Take",
+    "Disney Skyliner, direct from the Caribbean Beach station. Free. Runs from 1 hour before Early Entry until 90 min after close"
+   ],
+   [
+    "Time",
+    "About 6 min in the gondola, about 20 min door to gate with the walk and queue"
+   ],
+   [
+    "Leave",
+    "About 30 min before Early Entry. The queue grows fast after that"
+   ],
+   [
+    "Back",
+    "Skyliner keeps running 90 min after close. Wait out the first rush instead of queuing"
+   ]
+  ]
+ },
+ "ak": {
+  "id": "1c84a229-8862-4648-9c71-378ddd2c7693",
+  "name": "Animal Kingdom",
+  "short": "AK",
+  "lat": 28.358,
+  "lng": -81.5901,
+  "go": "Bus from Caribbean Beach (about 20 min)",
+  "how": [
+   [
+    "Take",
+    "Free Disney bus from the Caribbean Beach bus stop to Animal Kingdom"
+   ],
+   [
+    "Time",
+    "About 20 min on the bus, about 40 min door to gate"
+   ],
+   [
+    "Leave",
+    "About 45 min before Early Entry"
+   ],
+   [
+    "Back",
+    "Buses run until about 1 hour after close"
+   ]
+  ]
+ }
+}

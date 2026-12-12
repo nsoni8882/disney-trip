@@ -1,0 +1,23 @@
+# Every morning at 6:00 Orlando time (11:00 UTC in December): refresh waits, closures, hours, events and weather,
+# replan today and the rest of the trip, and publish. Days already gone stay as they were.
+name: Replan trip
+on:
+  schedule: [{ cron: '0 11 * 12 *' }]
+  workflow_dispatch:
+permissions: { contents: write, pages: write }
+jobs:
+  replan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/plan.py && python3 tools/gen.py
+      - name: Publish if anything changed
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          sed -i -E "s/((app|data|config)\.js|styles\.css)\?v=[0-9]+/\1?v=$(date -u +%Y%m%d%H%M)/g" index.html
+          git config user.name 'trip-replan'; git config user.email 'actions@users.noreply.github.com'
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -m "Morning replan $(TZ=America/New_York date '+%a %d %b')"
+          git push origin HEAD:main
+          gh api -X POST repos/${{ github.repository }}/pages/builds || true

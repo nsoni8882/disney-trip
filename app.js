@@ -266,6 +266,12 @@ function rideRow(r, date) {
 function heightTags(r) {
   return r.h >= 47 ? '<span class="tag">Elysia only just fits, get measured first</span>' : '';
 }
+function planStamp() { // the morning job's last run and what it changed
+  if (!PLAN_META) return '';
+  const [dt, tm] = PLAN_META.at.split(' '), [h, m] = tm.split(':').map(Number);
+  const when = `${new Date(dt + 'T12:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}, ${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
+  return `<p class="foot">Plan refreshed ${when}. ${PLAN_META.notes.length ? esc(PLAN_META.notes.join('. ')) + '.' : 'No changes since the last refresh.'}</p>`;
+}
 function plan(date) {
   const park = parkFor(date), d = DAY[date];
   if (!park) return { park, base: [], carry: [] };
@@ -389,7 +395,7 @@ function vPlan(sel) {
     ${hr.party ? `<p class="warn" style="margin-top:12px">Closes at ${hhmm(hr.open?.closingTime)} for a ticketed event. Plan to leave before then.</p>` : ''}
     ${travelBox(park === d.park || !d.park ? d.travel : null, park)}
     ${d.xmas?.length ? `<div class="xmas"><div class="label">Christmas extras this day</div><ul>${d.xmas.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
-    <ol class="steps" style="margin-top:12px">${(park === d.park || !d.park ? d.steps : [`Plan changed to ${PARKS[park]?.name || 'no park'}. Rides below are the best for the kids at this park.`]).map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>${park || d.food?.length ? foodCard(d, park || d.park) : ''}</div>`;
+    <ol class="steps" style="margin-top:12px">${(park === d.park || !d.park ? d.steps : [`Plan changed to ${PARKS[park]?.name || 'no park'}. Rides below are the best for the kids at this park.`]).map(s => `<li>${esc(s)}</li>`).join('')}</ol>${planStamp()}</div>${park || d.food?.length ? foodCard(d, park || d.park) : ''}</div>`;
 
   if (park) {
     const p = plan(sel), left = [...p.base, ...p.carry].filter(r => !doneOn(r.id, sel) && !skipped(r.id, sel)).length;
