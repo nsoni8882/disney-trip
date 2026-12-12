@@ -254,7 +254,7 @@ function rideRow(r, date) {
   const sk = skipped(r.id, date), tags = (r.h ? `<span class="tag">${r.h}in</span>` : '') + (r.t === 3 ? '<span class="tag big">Big thrill</span>' : '') + heightTags(r);
   const st0 = LIVE[r.park]?.map[r.id]?.status, st = st0 === 'DOWN' && date && date !== orlandoDate() ? null : st0;
   return `<li class="ride rise ${done ? 'done' : ''} ${sk ? 'skipped' : ''} ${st === 'REFURBISHMENT' ? 'refurb' : st === 'DOWN' ? 'down' : ''}" style="--i:${rideRow.i = (rideRow.i || 0) + 1}">
-    <button class="tick" data-tick="${r.id}" data-date="${date || ''}" aria-label="${done ? 'Untick' : 'Mark ridden'} ${esc(r.name)}">${icon('check')}</button>
+    <button class="tick" data-tick="${r.id}" data-date="${date || ''}" ${date > orlandoDate() ? 'disabled' : ''} aria-label="${done ? 'Untick' : 'Mark ridden'} ${esc(r.name)}">${icon('check')}</button>
     <button class="ride-open" data-ride="${r.id}">${pic(r, 'thumb')}
       <span class="ride-txt"><span class="rn">${esc(r.name)}${n ? `<small class="num">x${n}</small>` : ''}</span>
       <span class="rm">${st === 'REFURBISHMENT' ? '<span class="tag off">Closed for repairs, skip</span>' : st === 'DOWN' ? '<span class="tag off">Stopped for now, try later</span>' : ''}${tags}${esc(r.type)}${r.note ? ' · ' + esc(r.note) : ''}</span></span></button>
@@ -827,7 +827,7 @@ document.addEventListener('click', e => {
   if (t.dataset.focus) { FOCUS = t.dataset.focus; $('#ridesheet').close(); if (location.hash === t.getAttribute('href')) vMap(); return; } // same address: no hashchange, so draw now
   if (t.dataset.sort) { DIR.sort = t.dataset.sort; render(); return; }
   if (t.dataset.ride) { openRide(t.dataset.ride); return; }
-  if (t.dataset.tick) { const b = t.getBoundingClientRect(); if (!(t.dataset.date && doneOn(t.dataset.tick, t.dataset.date))) burst(b.left + b.width / 2, b.top + b.height / 2); logRide(t.dataset.tick, t.dataset.date || null); }
+  if (t.dataset.tick) { if (t.disabled) return; const b = t.getBoundingClientRect(); if (!(t.dataset.date && doneOn(t.dataset.tick, t.dataset.date))) burst(b.left + b.width / 2, b.top + b.height / 2); logRide(t.dataset.tick, t.dataset.date || null); }
   else if ('geo' in t.dataset) startGeo();
   else { sheetPark = t.dataset.sheetPark; $('#log-q').value = ''; vSheet(); fetchLive(sheetPark); }
 });

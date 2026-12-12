@@ -167,6 +167,7 @@ select.parksel:focus-visible { outline: 2px solid var(--gold); outline-offset: 2
 .ride:first-child { border-top: 0; }
 .tick { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line2); background: none; display: grid; place-items: center; color: transparent; transition: background-color .15s, border-color .15s, color .15s; }
 .tick .i { width: 16px; height: 16px; stroke-width: 2; }
+.tick:disabled { opacity: .4; pointer-events: none; }
 .ride.done .tick { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); }
 .ride.done .rn { color: var(--t2); }
 .rn { font-weight: 500; line-height: 1.3; }
