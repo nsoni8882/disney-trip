@@ -544,6 +544,15 @@ function vRides(arg) {
 
 // ---------- ride card (sheet) ----------
 let RS = null;
+// Days this ride is on the current plan, with the same "about" time dayList shows (opening + 45 min per ride before it)
+function plannedWhen(r) {
+  const rows = DAYS.filter(d => parkFor(d.date) === r.park).map(d => {
+    const i = plan(d.date).base.findIndex(x => x.id === r.id); if (i < 0) return null;
+    const o = hoursFor(r.park, d.date), op = o.early || o.open, m = (op ? mins(hhmm(op.openingTime)) : 480) + i * 45;
+    return `<dt>${fmtDay(d.date)}</dt><dd>${PARKS[r.park].name}, about ${String(m / 60 | 0).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}</dd>`;
+  }).filter(Boolean);
+  return `<div class="rules"><div class="label">In the plan</div>${rows.length ? `<dl class="kv">${rows.join('')}</dl>` : '<p class="muted rs-note">Not on any day of the current plan</p>'}</div>`;
+}
 function vRide(id) {
   const r = RIDE[id], L = LIVE[r.park]?.map[r.id], a = away(r), n = timesDone(id), today = orlandoDate();
   const when = LOG.filter(l => l.id === id).map(l => new Date(l.t).toLocaleString('en-GB', { timeZone: TZ, weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }));
@@ -561,6 +570,7 @@ function vRide(id) {
       ${a ? `<div><b>${a.txt}</b><small>${a.walk}</small></div>` : ''}
       <div><b>${num('n' + id, n)}</b><small>times ridden</small></div></div>
     ${rideRules(r)}
+    ${plannedWhen(r)}
     <p class="rs-desc">${esc(r.desc)}</p>
     ${when.length ? `<p class="muted rs-note">Ridden ${when.join(', ')}</p>` : ''}
     <div><div class="label" style="margin-bottom:4px">Eat near here</div>${nearestFood(r, ['q', 's'], 3, r.park).map(f => foodRow(f, [r])).join('')}</div>
