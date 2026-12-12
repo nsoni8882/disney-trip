@@ -455,8 +455,10 @@ number-flow { --number-flow-mask-height: .2em; font-variant-numeric: tabular-num
 }
 
 /* live status: green glow when the wait-time feed is live, red when it is not */
-.live { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; white-space: nowrap; padding: 4px 10px 4px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--s2); color: var(--t2); transition: color var(--swap) var(--ease), border-color var(--swap) var(--ease); }
+.live { font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; white-space: nowrap; padding: 4px 10px 4px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--s2); color: var(--t2); transition: color var(--swap) var(--ease), border-color var(--swap) var(--ease); }
 .live-dot { position: relative; width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--t3); transition: background-color var(--swap) var(--ease), box-shadow var(--swap) var(--ease); }
+.live:active { transform: scale(.96); }
+.live.busy .live-dot { animation: breathe .5s ease-in-out infinite alternate; }
 .live.ok { color: var(--g); border-color: rgba(111,207,151,.3); }
 .live.ok .live-dot { background: var(--g); box-shadow: 0 0 8px 1px rgba(111,207,151,.75); }
 .live.bad { color: var(--r); border-color: rgba(236,106,94,.35); }

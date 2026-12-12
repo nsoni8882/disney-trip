@@ -46,7 +46,7 @@ function liveDot(parks) {
   const t = at ? new Date(at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '';
   const waiting = !at && !parks.some(p => FAIL[p]) && navigator.onLine;
   const txt = waiting ? 'Connecting' : ok ? `Live · ${t}` : !navigator.onLine ? (at ? `Offline · from ${t}` : 'Offline') : at ? `Not live · from ${t}` : 'Not live';
-  return `<span class="live ${waiting ? 'wait' : ok ? 'ok' : 'bad'}" role="status" title="${ok ? 'Wait times are live from Disney' : 'Wait times are not live right now'}"><span class="live-dot"></span>${txt}</span>`;
+  return `<button type="button" class="live ${waiting ? 'wait' : ok ? 'ok' : 'bad'}" data-refresh title="${ok ? 'Live from Disney.' : 'Not live right now.'} Tap to clear the cache and reload"><span class="live-dot"></span>${txt}</button>`;
 }
 async function fetchLive(park, force) {
   const c = LIVE[park];
@@ -800,6 +800,17 @@ function reveal() {
 addEventListener('online', () => refresh(true)); addEventListener('offline', render);
 function fresh() { const v = $('#v-' + route().v); v.classList.add('fresh'); clearTimeout(fresh.t); fresh.t = setTimeout(() => v.classList.remove('fresh'), 900); }
 addEventListener('hashchange', () => { document.querySelectorAll('.view.fresh').forEach(x => x.classList.remove('fresh')); scrollTo(0, 0); fresh(); render(); refresh(); scrollTo(0, 0); });
+// Tap the live pill: re-download the app files past the browser cache, then reload (saved rides and settings are kept)
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-refresh]'); if (!b || b.classList.contains('busy')) return;
+  b.classList.add('busy'); toast('Clearing cache and reloading');
+  try {
+    const html = await (await fetch(location.pathname, { cache: 'reload' })).text();
+    await Promise.all([...html.matchAll(/(?:src|href)="((?:app|data|config)\.js[^"]*|styles\.css[^"]*)"/g)].map(m => fetch(m[1], { cache: 'reload' })));
+    if (window.caches) await Promise.all((await caches.keys()).map(k => caches.delete(k)));
+  } catch {}
+  location.reload();
+});
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-tick],[data-geo],[data-sheet-park],[data-ride],[data-sort],[data-focus],[data-trail],[data-trailday],[data-del],[data-maptype],[data-show],[data-skip],[data-rf],[data-cat],[data-goto],[data-pcx],#map-layers,#map-locate,#map-qx');
   if (!t) return;
