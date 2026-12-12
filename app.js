@@ -18,23 +18,25 @@ const logKey = e => `${e.id}|${e.t}`;
 // Shared ticks: every change goes to the trip-ticks Worker, which merges what each phone sends. Offline just retries next time.
 function saveLog() { save('wdw.log', LOG); save('wdw.gone', GONE); syncLog(); }
 let syncing = false, again = false;
-async function syncLog() {
+async function syncLog(pull) { // pull = just look for news (GET); otherwise send ours too (POST)
   if (!window.TICKS_URL) return;
-  if (syncing) { again = true; return; }
-  syncing = true;
+  if (syncing) { if (!pull) again = true; return; }
+  syncing = true; let unsent = false;
   try {
-    const r = await fetch(window.TICKS_URL, { method: 'POST', headers: { 'content-type': 'application/json', 'x-key': window.TICKS_KEY || '' }, body: JSON.stringify({ log: LOG, gone: GONE }) });
+    const r = await fetch(window.TICKS_URL, pull ? {} : { method: 'POST', headers: { 'content-type': 'application/json', 'x-key': window.TICKS_KEY || '' }, body: JSON.stringify({ log: LOG, gone: GONE }) });
     if (!r.ok) throw 0;
-    const m = await r.json(), before = LOG.length + '|' + GONE.length + '|' + LOG.map(logKey).sort().join();
+    const m = await r.json(), onSrv = new Set([...m.log, ...m.gone].map(logKey)), before = LOG.length + '|' + GONE.length + '|' + LOG.map(logKey).sort().join();
     const uni = (x, y) => [...new Map([...x, ...y].map(e => [logKey(e), e])).values()]; // keep ticks made while the request was in flight
+    unsent = !!pull && (LOG.some(e => !onSrv.has(logKey(e))) || GONE.some(e => !onSrv.has(logKey(e)))); // something only this phone knows: send it
     GONE = uni(m.gone, GONE); const g = new Set(GONE.map(logKey)); LOG = uni(m.log, LOG).filter(e => !g.has(logKey(e))); save('wdw.log', LOG); save('wdw.gone', GONE);
     if (before !== LOG.length + '|' + GONE.length + '|' + LOG.map(logKey).sort().join() && typeof render === 'function') render();
   } catch { /* offline or key missing: ticks stay on this phone until the next sync */ }
   syncing = false;
-  if (again) { again = false; syncLog(); }
+  if (again || unsent) { again = false; syncLog(); }
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) syncLog(); });
 setTimeout(syncLog, 300);
+setInterval(() => { if (!document.hidden) syncLog(true); }, 8000); // the other phone's ticks show up on their own
 let OVR = load('wdw.park', {});          // {date: park|'none'}
 let CHECK = load('wdw.check', {});
 let SKIP = load('wdw.skip', []);          // ['date|rideId'] skipped that day, shown struck through

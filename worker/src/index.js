@@ -15,8 +15,9 @@ export default {
     if (req.method === 'POST') {
       if (!env.WRITE_KEY || req.headers.get('x-key') !== env.WRITE_KEY) return new Response('{"error":"bad key"}', { status: 401, headers: h });
       let b; try { b = await req.json(); } catch { return new Response('{"error":"bad json"}', { status: 400, headers: h }); }
-      s = { log: union(s.log, clean(b.log)), gone: union(s.gone, clean(b.gone)) };
-      await env.TICKS.put('state', JSON.stringify(s));
+      const next = { log: union(s.log, clean(b.log)), gone: union(s.gone, clean(b.gone)) };
+      if (next.log.length !== s.log.length || next.gone.length !== s.gone.length) await env.TICKS.put('state', JSON.stringify(next)); // KV free tier allows few writes a day, so only write news
+      s = next;
     } else if (req.method !== 'GET') return new Response('{"error":"method"}', { status: 405, headers: h });
     const gone = new Set(s.gone.map(key));
     return new Response(JSON.stringify({ log: s.log.filter(e => !gone.has(key(e))), gone: s.gone }), { headers: h });
