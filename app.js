@@ -549,7 +549,7 @@ function plannedWhen(r) {
   const rows = DAYS.filter(d => parkFor(d.date) === r.park).map(d => {
     const i = plan(d.date).base.findIndex(x => x.id === r.id); if (i < 0) return null;
     const o = hoursFor(r.park, d.date), op = o.early || o.open, m = (op ? mins(hhmm(op.openingTime)) : 480) + i * 45;
-    return `<dt>${fmtDay(d.date)}</dt><dd>${PARKS[r.park].name}, about ${String(m / 60 | 0).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}</dd>`;
+    return `<dt>${fmtDay(d.date)}</dt><dd>${PARKS[r.park].name}, about ${(m / 60 | 0) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m % 1440 < 720 ? 'am' : 'pm'}</dd>`;
   }).filter(Boolean);
   return `<div class="rules"><div class="label">In the plan</div>${rows.length ? `<dl class="kv">${rows.join('')}</dl>` : '<p class="muted rs-note">Not on any day of the current plan</p>'}</div>`;
 }
