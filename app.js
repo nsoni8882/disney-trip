@@ -130,7 +130,7 @@ const glyphOf = t => /coaster/i.test(t) ? 'coaster' : /boat|flume|raft/i.test(t)
   : /safari|animal/i.test(t) ? 'animal' : /drop/i.test(t) ? 'drop' : /dark/i.test(t) ? 'dark' : 'show';
 // A ride's photo, or a park-coloured tile with its ride-type glyph while no photo exists
 const pic = (r, cls = '') => `<div class="pic ph p-${r.park} ${cls}" data-pic="${r.id}"><svg viewBox="0 0 24 24">${GLYPH[glyphOf(r.type)]}</svg>${r.img
-  ? `<img src="${esc(r.img)}" alt="" loading="lazy" decoding="async" onload="this.classList.add('in')" onerror="this.remove()">` : ''}</div>`;
+  ? `<img src="${esc(/thumb|cover|small/.test(cls) ? r.img.replace('/1/900/506/', '/1/400/225/') : r.img)}" alt="" loading="lazy" decoding="async" onload="this.classList.add('in')" onerror="this.remove()">` : ''}</div>`;
 function away(r) { // distance from us, or null without location
   if (!POS) return null;
   const m = dist(POS, r);
@@ -366,7 +366,8 @@ function vRide(id) {
   const when = LOG.filter(l => l.id === id).map(l => new Date(l.t).toLocaleString('en-GB', { timeZone: TZ, weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }));
   const wait = !L?.status ? '--' : L.status !== 'OPERATING' ? (L.status === 'REFURBISHMENT' ? 'Refurb' : L.status === 'DOWN' ? 'Down' : 'Closed') : L.wait == null ? 'Open' : num('s' + id, L.wait);
   const kid = (name, cm) => `<span class="kid ${r.h * 2.54 <= cm ? 'ok' : 'no'}">${icon(r.h * 2.54 <= cm ? 'check' : 'x')}${name}</span>`;
-  return `<div class="rs-hero">${pic(r, 'fill')}<form method="dialog"><button class="icon-btn rs-x" aria-label="Close">${icon('x')}</button></form></div>
+  const shots = [r.img, ...(r.gal || [])].filter(Boolean);
+  return `<div class="rs-hero">${shots.length > 1 ? `<div class="gallery">${shots.map(u => `<img src="${esc(u)}" alt="" loading="lazy" decoding="async" onload="this.classList.add('in')" onerror="this.remove()">`).join('')}</div><div class="gdots">${shots.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : pic(r, 'fill')}<form method="dialog"><button class="icon-btn rs-x" aria-label="Close">${icon('x')}</button></form></div>
   <div class="rs-body">
     <div class="rs-park"><i class="pdot p-${r.park}"></i>${PARKS[r.park].name} · ${esc(r.type)}</div>
     <h2 class="title">${esc(r.name)}</h2>
@@ -387,10 +388,33 @@ function openRide(id) {
   RS = id; $('#rs').innerHTML = vRide(id);
   const d = $('#ridesheet'); if (!d.open) d.showModal();
   hydrateNums(d); fetchLive(RIDE[id].park);
+  const g = d.querySelector('.gallery'); // dots follow the swipe
+  if (g) g.onscroll = () => { const i = Math.round(g.scrollLeft / g.clientWidth); d.querySelectorAll('.gdots i').forEach((x, j) => x.classList.toggle('on', i === j)); };
 }
 
 // ---------- map ----------
-let MAP, LAYER, ME, mapPark, FOCUS = null;
+let MAP, LAYER, ME, mapPark, FOCUS = null, BASE;
+// Base map: Google Maps (via the official JS API inside Leaflet) when config.js has a key, else OpenStreetMap / Esri imagery
+const GDARK = [{ elementType: 'geometry', stylers: [{ color: '#1b2130' }] }, { elementType: 'labels.text.fill', stylers: [{ color: '#a8b0c0' }] },
+  { elementType: 'labels.text.stroke', stylers: [{ color: '#0d1017' }] }, { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#173450' }] },
+  { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#2a3142' }] }, { featureType: 'poi.park', elementType: 'geometry', stylers: [{ color: '#1c3326' }] },
+  { featureType: 'poi', elementType: 'labels.icon', stylers: [{ saturation: -60 }] }];
+function loadGoogle() {
+  return loadGoogle.p ||= new Promise((ok, no) => {
+    window.__gm = () => { const s2 = document.createElement('script'); s2.src = 'https://unpkg.com/leaflet.gridlayer.googlemutant@0.14.1/dist/Leaflet.GoogleMutant.js'; s2.onload = ok; s2.onerror = no; document.head.append(s2); };
+    const s1 = document.createElement('script'); s1.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(window.MAPS_KEY)}&loading=async&callback=__gm`; s1.onerror = no; document.head.append(s1);
+  });
+}
+async function setMapType(t) {
+  save('wdw.maptype', t);
+  document.querySelectorAll('[data-maptype]').forEach(b => b.classList.toggle('on', b.dataset.maptype === t));
+  let layer;
+  if (window.MAPS_KEY) try { await loadGoogle(); layer = L.gridLayer.googleMutant({ type: t === 'sat' ? 'hybrid' : 'roadmap', styles: t === 'sat' ? [] : GDARK, maxZoom: 21 }); } catch (e) { console.warn('Google Maps failed, using OpenStreetMap', e); }
+  layer ||= t === 'sat'
+    ? L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Imagery &copy; Esri, Maxar' })
+    : L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors', className: 'osm' });
+  BASE?.remove(); BASE = layer.addTo(MAP); BASE.bringToBack?.();
+}
 function vMap(park) {
   mapPark = PARKS[park] ? park : mapPark || activePark();
   $('#map-parks').innerHTML = Object.entries(PARKS).map(([k, p]) => `<a class="chip ${k === mapPark ? 'on' : ''}" href="#map/${k}"><i class="pdot p-${k}"></i>${p.name}</a>`).join('');
@@ -398,10 +422,10 @@ function vMap(park) {
   const first = !MAP;
   if (first) {
     MAP = L.map('map', { zoomControl: false, zoomSnap: .25 });
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors', className: 'osm' }).addTo(MAP);
+    setMapType(load('wdw.maptype', 'map'));
     LAYER = L.layerGroup().addTo(MAP);
   }
-  setTimeout(() => MAP.invalidateSize(), 0);
+  MAP.invalidateSize(); // the view was just shown; size must be right before any fitBounds below
   LAYER.clearLayers();
   const rides = RIDES.filter(r => r.park === mapPark), live = LIVE[mapPark]?.map || {};
   const drop = vMap.last !== mapPark; // pins drop in when a park first shows, not on every refresh
@@ -410,13 +434,59 @@ function vMap(park) {
     const c = !L2 || L2.status !== 'OPERATING' ? 'x' : L2.wait == null || L2.wait < 20 ? 'g' : L2.wait < 45 ? 'a' : 'r';
     const label = L2?.status === 'OPERATING' ? (L2.wait ?? '') : '';
     L.marker([r.lat, r.lng], { title: r.name, riseOnHover: true, icon: L.divIcon({ className: '', iconSize: [40, 40], iconAnchor: [20, 20],
-      html: `<div class="pin w-${c} ${n ? 'done' : ''} ${drop ? 'drop' : ''}" style="--d:${i * 25}ms">${pic(r, 'fill')}${label !== '' ? `<b>${label}</b>` : ''}</div>` }) })
+      html: `<div class="pin w-${c} ${n ? 'done' : ''} ${drop ? 'drop' : ''}" style="--d:${i * 25}ms">${pic(r, 'fill small')}${label !== '' ? `<b>${label}</b>` : ''}</div>` }) })
       .on('click', () => openRide(r.id)).addTo(LAYER);
   });
+  drawTrail(drop);
   if (POS) { if (!ME) ME = L.marker([POS.lat, POS.lng], { icon: L.divIcon({ className: '', html: '<div class="me"></div>', iconSize: [16, 16] }) }).addTo(MAP); else ME.setLatLng([POS.lat, POS.lng]); }
   if (FOCUS && RIDE[FOCUS]?.park === mapPark) { MAP.setView([RIDE[FOCUS].lat, RIDE[FOCUS].lng], 18); FOCUS = null; }
   else if (first || vMap.last !== mapPark) MAP.fitBounds(L.latLngBounds(rides.map(r => [r.lat, r.lng])).pad(.08));
+  if (FIT_TRAIL && TRAIL) { const b = L.latLngBounds([]); TRAIL.eachLayer(m => m.getLatLng && b.extend(m.getLatLng())); if (b.isValid()) MAP.fitBounds(b.pad(.4), { maxZoom: 18 }); FIT_TRAIL = false; }
   vMap.last = mapPark;
+}
+
+// Our trail: the rides we logged at this park on one day, joined in the order we rode them
+let TRAIL_DAY = null, TRAIL, FIT_TRAIL = false;
+function trailDays() { return [...new Set(LOG.filter(l => RIDE[l.id]?.park === mapPark).map(l => orlandoDate(new Date(l.t))))].sort(); }
+function drawTrail(animate) {
+  TRAIL?.remove(); TRAIL = null;
+  const days = trailDays(), bar = $('#map-trail');
+  if (!days.length) { bar.innerHTML = '<span class="muted">Rides you log here draw your route on the map</span>'; return; }
+  if (!days.includes(TRAIL_DAY)) TRAIL_DAY = days.at(-1);
+  bar.innerHTML = `<span class="sec">Our route</span>` + days.map(d => `<button class="chip ${d === TRAIL_DAY ? 'on' : ''}" data-trail="${d}">${fmtDay(d)}</button>`).join('');
+  const steps = LOG.filter(l => RIDE[l.id]?.park === mapPark && orlandoDate(new Date(l.t)) === TRAIL_DAY).sort((a, b) => a.t - b.t);
+  TRAIL = L.layerGroup().addTo(MAP);
+  if (steps.length > 1) L.polyline(steps.map(l => [RIDE[l.id].lat, RIDE[l.id].lng]), { color: '#e8b64c', weight: 3, opacity: .9, dashArray: '2 7', lineCap: 'round', className: animate ? 'trail draw' : 'trail' }).addTo(TRAIL);
+  steps.forEach((l, i) => L.marker([RIDE[l.id].lat, RIDE[l.id].lng], { interactive: false, zIndexOffset: 1000,
+    icon: L.divIcon({ className: '', iconSize: [20, 20], iconAnchor: [-6, 26], html: `<span class="step" style="--d:${300 + i * 80}ms">${i + 1}</span>` }) }).addTo(TRAIL));
+}
+
+// ---------- journal ----------
+function vJournal() {
+  const byDay = {};
+  for (const l of [...LOG].sort((a, b) => b.t - a.t)) (byDay[orlandoDate(new Date(l.t))] ||= []).push(l);
+  const uniq = new Set(LOG.map(l => l.id)), counts = {};
+  LOG.forEach(l => counts[l.id] = (counts[l.id] || 0) + 1);
+  const fav = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+  const parks = new Set(LOG.map(l => RIDE[l.id]?.park));
+  const time = t => new Date(t).toLocaleTimeString('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit' });
+  if (!LOG.length) return `<div class="stack"><h1 class="title">Our ride journal</h1>
+    <div class="card empty"><div class="collage">${RIDES.filter(r => r.k === 5 && r.img).slice(0, 6).map((r, i) => `<span class="rise" style="--i:${i}">${pic(r, 'cover')}</span>`).join('')}</div>
+    <h2 class="title">Nothing ridden yet</h2><p class="sec">Tap Rode it after each ride. Every ride lands here with its photo and time, and draws your route on the map.</p></div></div>`;
+  return `<div class="stack"><h1 class="title">Our ride journal</h1>
+    <div class="card jstats num rise" style="--i:0">
+      <div><b>${num('j1', LOG.length)}</b><small>rides</small></div>
+      <div><b>${num('j2', uniq.size)}</b><small>different rides</small></div>
+      <div><b>${num('j3', parks.size)}</b><small>of 4 parks</small></div>
+      ${fav?.[1] > 1 ? `<button class="jfav" data-ride="${fav[0]}">${pic(RIDE[fav[0]], 'thumb')}<span><small>Favourite so far</small>${esc(RIDE[fav[0]].name)} <span class="muted">x${fav[1]}</span></span></button>` : ''}</div>
+    ${Object.entries(byDay).map(([d, ls], di) => {
+      const pks = [...new Set(ls.map(l => RIDE[l.id].park))];
+      return `<section class="jday rise" style="--i:${di + 1}"><div class="jday-h"><h2 class="title">${fmtDay(d, { weekday: 'long', day: 'numeric', month: 'long' })}</h2>
+        <span class="muted">${pks.map(p => `<i class="pdot p-${p}"></i> ${PARKS[p].name}`).join(' · ')} · ${ls.length} ride${ls.length > 1 ? 's' : ''}</span></div>
+        <div class="jstrip">${ls.map(l => `<div class="jitem"><button class="jpic" data-ride="${l.id}">${pic(RIDE[l.id], 'cover')}<span class="jtime">${time(l.t)}</span></button>
+          <div class="jname">${esc(RIDE[l.id].name)}</div><button class="jdel" data-del="${l.t}" aria-label="Remove ${esc(RIDE[l.id].name)} at ${time(l.t)}">${icon('x')}</button></div>`).join('')}</div>
+        <a class="btn ghost small" href="#map/${pks[0]}" data-trailday="${d}">${icon('map')}See this day's route</a></section>`; }).join('')}
+  </div>`;
 }
 
 // ---------- log sheet ----------
@@ -430,7 +500,7 @@ function vSheet() {
 }
 
 // ---------- router + render ----------
-function route() { const [v, arg] = (location.hash.slice(1) || 'today').split('/'); return { v: ['today', 'plan', 'rides', 'map', 'trip'].includes(v) ? v : 'today', arg }; }
+function route() { const [v, arg] = (location.hash.slice(1) || 'today').split('/'); return { v: ['today', 'plan', 'rides', 'map', 'journal', 'trip'].includes(v) ? v : 'today', arg }; }
 function render() {
   const { v, arg } = route(); rideRow.i = 0;
   document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === v));
@@ -443,6 +513,7 @@ function render() {
   }
   if (v === 'trip') $('#v-trip').innerHTML = vTrip();
   if (v === 'rides') $('#v-rides').innerHTML = vRides(arg);
+  if (v === 'journal') $('#v-journal').innerHTML = vJournal();
   if ($('#ridesheet').open && RS) $('#rs').innerHTML = vRide(RS);
   hydrateNums();
   if (v === 'map') vMap(arg);
@@ -461,8 +532,13 @@ function refresh(force) { for (const p of needed()) { fetchLive(p, force); fetch
 function fresh() { const v = $('#v-' + route().v); v.classList.add('fresh'); clearTimeout(fresh.t); fresh.t = setTimeout(() => v.classList.remove('fresh'), 900); }
 addEventListener('hashchange', () => { document.querySelectorAll('.view.fresh').forEach(x => x.classList.remove('fresh')); render(); fresh(); refresh(); scrollTo(0, 0); });
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-tick],[data-geo],[data-sheet-park],[data-ride],[data-sort],[data-focus]');
+  const t = e.target.closest('[data-tick],[data-geo],[data-sheet-park],[data-ride],[data-sort],[data-focus],[data-trail],[data-trailday],[data-del],[data-maptype]');
   if (!t) return;
+  if (t.dataset.trail) { TRAIL_DAY = t.dataset.trail; FIT_TRAIL = true; vMap(); return; }
+  if (t.dataset.trailday) { TRAIL_DAY = t.dataset.trailday; FIT_TRAIL = true; return; } // the link then opens the map
+  if (t.dataset.maptype) { setMapType(t.dataset.maptype); return; }
+  if (t.dataset.del) { const i = LOG.findIndex(l => l.t === +t.dataset.del), [gone] = LOG.splice(i, 1); save('wdw.log', LOG); render();
+    toast(`Removed ${RIDE[gone.id].name}`, () => { LOG.push(gone); save('wdw.log', LOG); render(); }); return; }
   if (t.dataset.focus) { FOCUS = t.dataset.focus; $('#ridesheet').close(); return; }
   if (t.dataset.sort) { DIR.sort = t.dataset.sort; render(); return; }
   if (t.dataset.ride) { openRide(t.dataset.ride); return; }

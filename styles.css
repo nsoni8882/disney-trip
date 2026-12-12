@@ -46,7 +46,7 @@ h1, h2, h3, p { margin: 0; }
 @media (max-width: 720px) {
   .top { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--bg); } /* a backdrop-filter would trap the fixed tab bar inside the header */
   .tabs { position: fixed; left: 0; right: 0; bottom: 0; justify-content: space-around; background: rgba(13, 16, 23, .96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); }
-  .tabs a { flex-direction: column; gap: 2px; font-size: 12px; padding: 4px 8px; background: none !important; box-shadow: none !important; }
+  .tabs a { flex: 1; flex-direction: column; gap: 2px; font-size: 11px; padding: 4px 0; background: none !important; box-shadow: none !important; }
   .tabs a.on { color: var(--gold); }
   .tabs .i { width: 22px; height: 22px; }
 }
@@ -154,8 +154,8 @@ select.parksel { background: var(--s2); color: var(--t1); border: 1px solid var(
 .carry { margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--line2); }
 
 /* map */
-.map-bar { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-#map { height: calc(100dvh - 260px); min-height: 360px; border-radius: 16px; border: 1px solid var(--line); background: var(--s1); }
+.map-bar { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+#map { height: calc(100dvh - 330px); min-height: 360px; border-radius: 16px; border: 1px solid var(--line); background: var(--s1); }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font-size: 12px; color: var(--t3); margin-top: 12px; }
 .legend .dot { margin-right: -6px; }
 @media (max-width: 720px) { .legend { padding-right: 132px; } } /* clear of the Rode it button */
@@ -337,3 +337,46 @@ number-flow { --number-flow-mask-height: .2em; font-variant-numeric: tabular-num
   .rise, .rs-body > *, .pin.drop, .hero-pic .pic.fill img.in, .rs-hero .pic.fill img.in, dialog[open] { animation: none !important; }
   .pic img { transform: none; }
 }
+
+/* ride card gallery: swipe through Disney's photos */
+.gallery { position: absolute; inset: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.gallery::-webkit-scrollbar { display: none; }
+.gallery img { flex: none; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; opacity: 0; transition: opacity var(--enter) var(--ease); }
+.gallery img.in { opacity: 1; }
+.gallery img:first-child.in { animation: drift 1.2s var(--ease) both; }
+.gdots { position: absolute; left: 0; right: 0; bottom: 20px; display: flex; justify-content: center; gap: 6px; z-index: 2; pointer-events: none; }
+.gdots i { width: 6px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.45); transition: width var(--swap) var(--ease), background-color var(--swap); }
+.gdots i.on { width: 18px; background: #fff; }
+
+/* map: our route */
+.trail-bar { margin-top: 8px; align-items: center; min-height: 32px; font-size: 13px; }
+.trail-bar > span { flex: none; padding-right: 4px; }
+.leaflet-overlay-pane path.trail { filter: drop-shadow(0 0 0 rgba(0,0,0,0)); }
+.leaflet-overlay-pane path.trail.draw { animation: trail-in 1.4s var(--ease) both; }
+@keyframes trail-in { from { stroke-dashoffset: 400; opacity: 0; } to { stroke-dashoffset: 0; opacity: .9; } }
+.step { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--gold); color: var(--gold-ink); font-size: 11px; font-weight: 600; box-shadow: 0 2px 6px rgba(0,0,0,.5); animation: mark-in var(--settle) var(--ease-out) var(--d) both; }
+
+/* journal */
+.jstats { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; }
+.jstats > div b { display: block; font: 400 36px/1 var(--display); }
+.jstats > div small { color: var(--t3); font-size: 13px; }
+.jfav { margin-left: auto; display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); background: var(--s2); border-radius: 14px; padding: 8px 16px 8px 8px; text-align: left; transition: border-color var(--fast); }
+.jfav:hover { border-color: var(--gold); }
+.jfav small { display: block; color: var(--gold); font-size: 12px; }
+@media (max-width: 720px) { .jfav { margin-left: 0; width: 100%; } }
+.jday { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.jday-h { display: flex; flex-direction: column; gap: 2px; }
+.jday-h .muted { font-size: 13px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.jstrip { display: flex; gap: 12px; overflow-x: auto; width: 100%; padding-bottom: 4px; scroll-snap-type: x proximity; scrollbar-width: none; }
+.jstrip::-webkit-scrollbar { display: none; }
+.jitem { flex: none; width: 168px; position: relative; scroll-snap-align: start; }
+.jpic { display: block; width: 100%; border: 0; padding: 0; border-radius: 14px; overflow: hidden; position: relative; transition: transform var(--fast) var(--ease-out); }
+.jpic:active { transform: scale(.97); }
+.jtime { position: absolute; left: 8px; bottom: 8px; padding: 2px 8px; border-radius: 6px; background: rgba(13,16,23,.82); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.jname { font-size: 13px; font-weight: 500; margin-top: 8px; line-height: 1.3; padding-right: 24px; }
+.jdel { position: absolute; right: 0; bottom: 0; width: 24px; height: 24px; border: 0; background: none; color: var(--t3); display: grid; place-items: center; border-radius: 6px; }
+.jdel:hover { color: var(--r); background: var(--s2); }
+.jdel .i { width: 14px; height: 14px; }
+.empty { text-align: left; display: flex; flex-direction: column; gap: 12px; }
+.collage { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+.collage .pic { border-radius: 12px; }
