@@ -45,7 +45,8 @@ const DAYS=[
    "14:30 VS91 departs Heathrow",
    "19:10 Land at Orlando (MCO), then to Disney's Caribbean Beach Resort",
    "Early night. Jet lag will wake everyone around 5am, which is perfect for tomorrow"
-  ]
+  ],
+  "xmas": []
  },
  {
   "date": "2026-12-18",
@@ -67,6 +68,10 @@ const DAYS=[
    "Flight of Passage first, then Na'vi River while Pandora is quiet",
    "Safari before 10am while the animals are active",
    "Afternoon back at the hotel pool, early dinner, early bed"
+  ],
+  "xmas": [
+   "Merry Menagerie: giant puppet animals dressed for winter, near Discovery Island (morning and early afternoon)",
+   "Tree of Life Awakenings after dark, with holiday stories on the tree"
   ]
  },
  {
@@ -93,6 +98,12 @@ const DAYS=[
    "Stay in Fantasyland until late morning",
    "Midday break at the hotel (bus back), return around 4pm",
    "Evening: Pirates, Jingle Cruise, Big Thunder, then fireworks over the castle"
+  ],
+  "xmas": [
+   "Disney Starlight: Dream the Night Away, the night parade",
+   "Frozen Holiday Surprise on the castle stage in the evening",
+   "Happily Ever After fireworks",
+   "Jingle Cruise is best after dark with the lights on"
   ]
  },
  {
@@ -115,6 +126,11 @@ const DAYS=[
    "Early Entry: Rise of the Resistance or Slinky Dog Dash first, whichever is shorter",
    "Toy Story Land then Galaxy's Edge before lunch",
    "Tower of Terror and Rock 'n' Roller Coaster only if the kids want big thrills"
+  ],
+  "xmas": [
+   "Sunset Seasons Greetings: holiday projections on Tower of Terror after dark",
+   "Fantasmic! in the evening",
+   "Hollywood Studios is open to 21:00 tonight (no Jollywood party)"
   ]
  },
  {
@@ -138,6 +154,13 @@ const DAYS=[
    "Guardians of the Galaxy at Early Entry, then Test Track",
    "Seas with Nemo and Turtle Talk make a good calm hour",
    "Festival of the Holidays food stalls around World Showcase for dinner"
+  ],
+  "xmas": [
+   "Candlelight Processional at America Gardens Theatre, 16:45, 18:30 and 20:00",
+   "JOYFUL! A Celebration of the Season, afternoon shows",
+   "Holiday storytellers round World Showcase: Father Christmas (UK), Pere Noel (France), La Befana (Italy)",
+   "Guardians of the Galaxy plays Christmas songs this season",
+   "Luminous fireworks at 21:15"
   ]
  },
  {
@@ -150,6 +173,9 @@ const DAYS=[
    "Pool and play area at Caribbean Beach",
    "Evening at Disney Springs: shops, food, Christmas trees (bus from the resort)",
    "Magic Kingdom closes at 6pm tonight for a ticketed party, so skip it"
+  ],
+  "xmas": [
+   "Disney Springs Christmas tree stroll in the evening"
   ]
  },
  {
@@ -175,6 +201,11 @@ const DAYS=[
    "Buzz Lightyear, PeopleMover and Speedway before lunch",
    "Midday break, back for the evening",
    "Tiana's Bayou Adventure was closed for refurbishment on 12 Dec. The live status will show if it reopened"
+  ],
+  "xmas": [
+   "Mickey's Once Upon a Christmastime Parade usually runs in the daytime from this week to New Year. The live show list confirms times on the day",
+   "Frozen Holiday Surprise on the castle stage",
+   "Happily Ever After fireworks"
   ]
  },
  {
@@ -195,6 +226,12 @@ const DAYS=[
    "Walk World Showcase: holiday storytellers and festive food in each country",
    "Candlelight Processional at America Gardens Theatre. Check times in the Disney app",
    "Fireworks over the lagoon to finish"
+  ],
+  "xmas": [
+   "Candlelight Processional narrated by Jodi Benson, the voice of Ariel, on 24 and 25 Dec. Queues start hours early: go for the 16:45 show",
+   "Meet Santa Claus in CommuniCore Hall (last day 24 Dec)",
+   "Holiday storytellers and JOYFUL! round World Showcase",
+   "Luminous fireworks to finish"
   ]
  },
  {
@@ -216,6 +253,10 @@ const DAYS=[
    "Skyliner over, no buses to queue for",
    "Repeat the favourites from the 20th and catch anything missed",
    "Evening show on Sunset Boulevard. Check times in the Disney app"
+  ],
+  "xmas": [
+   "Sunset Seasons Greetings projections on Tower of Terror after dark",
+   "Fantasmic! in the evening"
   ]
  },
  {
@@ -237,6 +278,11 @@ const DAYS=[
    "Anything not ticked from the 19th and 23rd appears below automatically",
    "Long break in the afternoon",
    "Last Magic Kingdom fireworks of the trip"
+  ],
+  "xmas": [
+   "Mickey's Once Upon a Christmastime Parade in the daytime (check the live show list)",
+   "Frozen Holiday Surprise",
+   "Happily Ever After fireworks"
   ]
  },
  {
@@ -253,6 +299,9 @@ const DAYS=[
    "Optional morning at EPCOT by Skyliner for a last Remy and Frozen",
    "Leave Disney by 16:30. Check-in closes at 19:45, 60 min before the flight",
    "20:45 VS92 to Heathrow, lands 09:50 on Mon 28 Dec"
+  ],
+  "xmas": [
+   "Guardians of the Galaxy: Christmas Rewind with holiday songs"
   ]
  }
 ];

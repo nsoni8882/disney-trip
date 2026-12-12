@@ -38,9 +38,13 @@ async function fetchLive(park, force) {
   if (c && !force && Date.now() - c.at < 120e3) return c;
   try {
     const j = await getJSON(`https://api.themeparks.wiki/v1/entity/${PARKS[park].id}/live`);
-    const map = {};
-    for (const x of j.liveData || []) map[x.id] = { status: x.status, wait: x.queue?.STANDBY?.waitTime ?? null };
-    LIVE[park] = { at: Date.now(), map };
+    const map = {}, shows = [];
+    for (const x of j.liveData || []) {
+      map[x.id] = { status: x.status, wait: x.queue?.STANDBY?.waitTime ?? null };
+      if (x.entityType === 'SHOW' && x.showtimes?.length && !/^meet |pianist|musician|band|drummer|marimba|gazebo|mill stage|sergio|dapper|philharmonic|eco-rhythmics|divine|kora|beats and/i.test(x.name))
+        shows.push({ name: x.name.replace(/™/g, ''), times: x.showtimes.map(t => t.startTime).filter(Boolean).sort() });
+    }
+    LIVE[park] = { at: Date.now(), map, shows };
     render();
   } catch (e) { console.warn(e); }
   return LIVE[park];
@@ -154,6 +158,21 @@ function burst(x, y) { // little gold sparks when a ride is ticked
   document.body.append(b); setTimeout(() => b.remove(), 900);
 }
 
+// Shows with times today (live). Christmas ones get a tag; party-only ones say so.
+const XMAS = /holiday|christmas|santa|candlelight|jingle|joyful|merry|season|no[eë]l|befana|glisten|jollywood|frozen holiday|starlight|winter/i;
+const TICKETED = /jollywood|very merry/i;
+function vShows(park) {
+  const sh = LIVE[park]?.shows; if (!sh) return '<p class="sec">Loading show times</p>';
+  const now = new Date().toISOString();
+  const rows = sh.map(x => ({ ...x, next: x.times.find(t => new Date(t).toISOString() >= now) })).filter(x => x.next)
+    .sort((a, b) => (XMAS.test(b.name) - XMAS.test(a.name)) || a.next.localeCompare(b.next));
+  if (!rows.length) return '<p class="sec">No more shows today.</p>';
+  return `<ul class="shows">${rows.slice(0, 10).map((x, i) => `<li class="rise" style="--i:${i}"><span class="st num">${hhmm(x.next)}</span>
+    <span class="sn">${esc(x.name)}${XMAS.test(x.name) ? ' <span class="tag xm">Christmas</span>' : ''}${TICKETED.test(x.name) ? ' <span class="tag">Party ticket only</span>' : ''}
+    ${x.times.length > 1 ? `<small class="muted num">${x.times.filter(t => new Date(t).toISOString() >= now).slice(1, 4).map(hhmm).join(' · ')}</small>` : ''}</span></li>`).join('')}</ul>`;
+}
+const isClosed = r => ['REFURBISHMENT', 'DOWN'].includes(LIVE[r.park]?.map[r.id]?.status);
+
 // ---------- pieces ----------
 function waitHTML(r) {
   const L = LIVE[r.park]?.map[r.id];
@@ -169,11 +188,12 @@ function waitHTML(r) {
 function rideRow(r, date) {
   const n = timesDone(r.id), done = date ? doneOn(r.id, date) : n > 0;
   const tags = (r.h ? `<span class="tag">${r.h}in</span>` : '') + (r.t === 3 ? '<span class="tag big">Big thrill</span>' : '');
-  return `<li class="ride rise ${done ? 'done' : ''}" style="--i:${rideRow.i = (rideRow.i || 0) + 1}">
+  const st = LIVE[r.park]?.map[r.id]?.status;
+  return `<li class="ride rise ${done ? 'done' : ''} ${st === 'REFURBISHMENT' ? 'refurb' : st === 'DOWN' ? 'down' : ''}" style="--i:${rideRow.i = (rideRow.i || 0) + 1}">
     <button class="tick" data-tick="${r.id}" data-date="${date || ''}" aria-label="${done ? 'Untick' : 'Mark ridden'} ${esc(r.name)}">${icon('check')}</button>
     <button class="ride-open" data-ride="${r.id}">${pic(r, 'thumb')}
       <span class="ride-txt"><span class="rn">${esc(r.name)}${n ? `<small class="num">x${n}</small>` : ''}</span>
-      <span class="rm">${tags}${esc(r.type)}${r.note ? ' · ' + esc(r.note) : ''}</span></span></button>
+      <span class="rm">${st === 'REFURBISHMENT' ? '<span class="tag off">Closed for repairs, skip</span>' : st === 'DOWN' ? '<span class="tag off">Stopped for now, try later</span>' : ''}${tags}${esc(r.type)}${r.note ? ' · ' + esc(r.note) : ''}</span></span></button>
     <div class="wait">${waitHTML(r)}</div></li>`;
 }
 function plan(date) {
@@ -251,8 +271,14 @@ function vToday() {
       <p class="foot" style="margin-top:12px">Orlando time. Percent is chance of rain.</p>`;
   }
   h += '</div></div>';
-  // today's checklist snapshot
+  // heads up: planned rides that are stopped or closed right now, then today's shows
   const pk = parkFor(date);
+  if (pk) {
+    const p0 = plan(date), off = [...p0.base, ...p0.carry].filter(isClosed);
+    if (off.length) h += `<div class="warn">${off.map(r => `<b>${esc(r.name)}</b> ${LIVE[r.park].map[r.id].status === 'DOWN' ? 'has stopped for now' : 'is closed for repairs'}`).join('. ')}. Picks below skip ${off.length > 1 ? 'them' : 'it'} until ${off.length > 1 ? 'they reopen' : 'it reopens'}.</div>`;
+  }
+  h += `<div class="card"><div class="label"><span>Shows and parades at ${PARKS[park].name} today</span><span class="muted">live times</span></div>${vShows(park)}</div>`;
+  // today's checklist snapshot
   if (pk) {
     const p = plan(date), left = p.base.concat(p.carry).filter(r => !doneOn(r.id, date) && !timesDone(r.id));
     h += `<div class="card"><div class="label"><span>${now.phase === 'pre' ? `First park day, ${fmtDay(date)}` : 'Still to ride today'}: ${PARKS[pk].name}</span><a href="#plan/${date}" class="muted">Full plan</a></div>
@@ -286,6 +312,7 @@ function vPlan(sel) {
       ${park ? `<span>${icon('map')}${esc(PARKS[park].go)}</span>` : ''}
     </div>
     ${hr.party ? `<p class="warn" style="margin-top:12px">Closes at ${hhmm(hr.open?.closingTime)} for a ticketed event. Plan to leave before then.</p>` : ''}
+    ${d.xmas?.length ? `<div class="xmas"><div class="label">Christmas extras this day</div><ul>${d.xmas.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
     <ol class="steps" style="margin-top:12px">${(park === d.park || !d.park ? d.steps : [`Plan changed to ${PARKS[park]?.name || 'no park'}. Rides below are the best for the kids at this park.`]).map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>`;
 
   if (park) {
@@ -293,41 +320,96 @@ function vPlan(sel) {
     h += `<div class="card"><div class="label"><span>Rides, in order</span><span class="num">${p.base.length + p.carry.length - left} of ${p.base.length + p.carry.length} done</span></div>
       <ul class="rides">${p.base.map(r => rideRow(r, sel)).join('')}</ul>
       ${p.carry.length ? `<div class="carry"><div class="label">Missed on earlier ${PARKS[park].name} days</div><ul class="rides">${p.carry.map(r => rideRow(r, sel)).join('')}</ul></div>` : ''}
+      ${sel === today ? `<div class="carry"><div class="label">Shows today, live times</div>${vShows(park)}</div>` : ''}
       <p class="foot">Waits are live now${LIVE[park] ? `, updated ${new Date(LIVE[park].at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}` : ''}. Tick a ride to log it for this day.</p></div>`;
   }
   return h + '</div>';
 }
 
+const TODO = [ // [key, text, link, link label, due ISO (UK time) or null]
+  ['esta', 'ESTA travel permit for all four of you: Nik, Sachel, Mason and Elysia, one each. About $40 per person on the official site only (other sites charge extra). Usually approved in minutes, but allow up to 72 hours', 'https://esta.cbp.dhs.gov/', 'Official ESTA site', '2026-12-14T14:30:00Z'],
+  ['passports', 'All four passports in date for the whole trip and in the hand luggage', 'https://www.gov.uk/foreign-travel-advice/usa/entry-requirements', 'UK advice for the USA', null],
+  ['apis', 'Add passport details and your US address to the Virgin booking (Advance Passenger Information). Address: Disney\'s Caribbean Beach Resort, 900 Cayman Way, Lake Buena Vista, FL 32830', 'https://www.virginatlantic.com/my-trips', 'Virgin: My trips', '2026-12-16T14:30:00Z'],
+  ['checkin', 'Online check-in for VS91. Opens 24 hours before, from 14:30 on Wed 16 Dec', 'https://www.virginatlantic.com/check-in', 'Virgin check-in', '2026-12-17T10:00:00Z'],
+  ['cabconfirm', 'Confirm the Village Cars booking. Their email asked you to confirm the details, and the return on Mon 28 Dec is a bank holiday when their office is closed', 'tel:+441844342551', 'Call 01844 342551', '2026-12-16T17:00:00Z'],
+  ['transfer', 'Book transport between Orlando airport and the hotel, there on Thu 17 Dec and back on Sun 27 Dec. Not in your Virgin package', 'https://www.mearsconnect.com/', 'Mears Connect', '2026-12-16T17:00:00Z'],
+  ['mde', 'My Disney Experience app: sign in, link the hotel booking and the four tickets, and add the family', 'https://disneyworld.disney.go.com/plan/my-disney-experience/', 'About the app', null],
+  ['ll', 'Lightning Lane: as Disney hotel guests you can book from 7 days before check-in, so it is open now', 'https://disneyworld.disney.go.com/lightning-lane-passes/', 'Lightning Lane', null],
+  ['insurance', 'Travel insurance documents saved on your phone. The UK GHIC card does not work in the USA', null, null, null],
+  ['money', 'A card with no foreign fees. Tips: 18 to 20% at table-service meals, $1 to $2 a bag for porters', null, null, null],
+  ['phone', 'US data on both phones (roaming or eSIM) for live waits and the map in the parks', null, null, null],
+  ['power', 'US plug adapters and power banks', null, null, null],
+  ['layers', 'Warm layers and ponchos. December evenings in Orlando can drop to single figures', null, null, null],
+  ['mpc', 'Optional: the Mobile Passport Control app can speed up arrival at Orlando if you have been to the USA before on an ESTA', 'https://www.cbp.gov/travel/us-citizens/mobile-passport-control', 'About MPC', null],
+];
+const OUT = [['Thu 17 Dec, UK time'], ['10:15', 'Village Cars picks you up at home', 'About 1 hour 15 to Heathrow'], ['11:30', 'Arrive Heathrow Terminal 3. Check-in desks open', '3 hours before'],
+  ['13:30', 'Check-in and bag drop close', '60 minutes before'], ['14:30', 'VS91 departs for Orlando', 'About 9 hours 40'], ['Orlando time'], ['19:10', 'Land at Orlando (MCO)', 'Passport control, then bags'],
+  ['20:30', 'Transfer to Caribbean Beach Resort', 'About 25 minutes by road'], ['21:00', 'Check in and sleep', 'Jet lag will wake everyone early']];
+const BACK = [['Sun 27 Dec, Orlando time'], ['11:00', 'Check out. Bell Services holds the bags', 'Usual check-out time'], ['16:30', 'Leave Disney for the airport', 'About 25 minutes'],
+  ['17:45', 'Check-in desks open at Orlando', '3 hours before'], ['19:45', 'Check-in closes', '60 minutes before'], ['20:45', 'VS92 departs for London', 'Overnight'],
+  ['Mon 28 Dec, UK time'], ['09:50', 'Land Heathrow Terminal 3', 'Bank holiday'], ['10:30', 'Village Cars driver phones your mobile to meet', '1 hour waiting included']];
+const tl = rows => `<ol class="tl">${rows.map((r, i) => r.length === 1 ? `<li class="tl-h">${r[0]}</li>`
+  : `<li class="rise" style="--i:${i}"><span class="tl-t num">${r[0]}</span><span class="tl-x"><b>${esc(r[1])}</b><small>${esc(r[2])}</small></span></li>`).join('')}</ol>`;
 function vTrip() {
   const parkDays = new Set(LOG.map(l => orlandoDate(new Date(l.t))).filter(d => d >= DAYS[0].date));
-  const byPark = Object.fromEntries(Object.keys(PARKS).map(k => [k, LOG.filter(l => RIDE[l.id]?.park === k).length]));
-  const items = [['esta', 'ESTA approved for all four passports'], ['passports', 'Passports valid and packed'], ['insurance', 'Travel insurance details saved on phone'], ['mde', 'My Disney Experience app: hotel and tickets linked, family added'], ['ll', 'Lightning Lane: Disney hotel guests can book ahead from 7 days before check-in'], ['checkin', 'Online check-in with Virgin Atlantic'], ['transfer', 'Heathrow transfer booked (estate or MPV, 10:15 pickup)'], ['layers', 'Warm layers and ponchos (Orlando evenings in December can be cool)'], ['power', 'Phone power banks and US plug adapters']];
+  const open = TODO.filter(t => !CHECK[t[0]]), next = open.find(t => t[4]) || open[0];
+  const due = iso => { const h = (new Date(iso) - Date.now()) / 36e5; return h < 0 ? 'overdue' : h < 48 ? `due in ${Math.round(h)} hours` : `by ${new Date(iso).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Europe/London' })}`; };
+  const flight = (code, icao, from, ft, to, tt, date) => `<div class="flight"><div><div class="code">${from}</div><div class="muted">${ft}</div></div>
+    <div class="mid">${code}<hr>${date}</div><div class="r"><div class="code">${to}</div><div class="muted">${tt}</div></div></div>
+    <div class="fl-links"><a class="btn ghost small" href="https://www.flightaware.com/live/flight/${icao}" target="_blank" rel="noopener">Live status and delays</a><a class="btn ghost small" href="https://www.virginatlantic.com/flight-status" target="_blank" rel="noopener">Virgin flight status</a></div>`;
   return `<div class="stack">
-  <div class="card"><div class="label">Our rides so far</div><div class="stat num">
-    <div><b>${LOG.length}</b><small>rides logged</small></div>
-    ${Object.entries(byPark).map(([k, n]) => `<div><b>${n}</b><small>${PARKS[k].name}</small></div>`).join('')}
-    <div><b>${parkDays.size}</b><small>of 14 ticket days used</small></div></div></div>
+  <h1 class="title">Travel</h1>
+  ${next ? `<div class="card nextup rise" style="--i:0"><div class="label"><span>Do next</span>${next[4] ? `<span class="due ${new Date(next[4]) - Date.now() < 48 * 36e5 ? 'soon' : ''}">${due(next[4])}</span>` : ''}</div>
+    <p class="nx">${esc(next[1])}</p>${next[2] ? `<a class="btn" href="${next[2]}" target="_blank" rel="noopener">${esc(next[3])}</a>` : ''}
+    <p class="foot">${TODO.length - open.length} of ${TODO.length} done. Full list below.</p></div>` : ''}
   <div class="grid2">
-    <div class="card"><div class="label">Flights, Virgin Atlantic, Economy Classic</div>
-      <div class="flight"><div><div class="code">LHR</div><div class="muted">T3 · 14:30</div></div><div class="mid">VS91<hr>Thu 17 Dec</div><div class="r"><div class="code">MCO</div><div class="muted">19:10</div></div></div>
-      <div class="flight"><div><div class="code">MCO</div><div class="muted">20:45</div></div><div class="mid">VS92<hr>Sun 27 Dec</div><div class="r"><div class="code">LHR</div><div class="muted">09:50 Mon 28</div></div></div>
-      <p class="foot" style="margin-top:8px">Check-in desks open 3 hours before and close 60 minutes before departure. One checked bag per adult.</p></div>
+    <div class="card"><div class="label">Going out</div>${tl(OUT)}</div>
+    <div class="card"><div class="label">Coming home</div>${tl(BACK)}</div>
+  </div>
+  <div class="card"><div class="label">Flights, Virgin Atlantic, Economy Classic</div>
+    ${flight('VS91', 'VIR91', 'LHR', 'T3 · 14:30', 'MCO', '19:10', 'Thu 17 Dec')}
+    ${flight('VS92', 'VIR92', 'MCO', '20:45', 'LHR', '09:50 Mon 28', 'Sun 27 Dec')}
+    <p class="foot">One checked bag per adult. Live status pages show delays and gates on the day.</p></div>
+  <div class="grid2">
+    <div class="card cab"><div class="label"><span>Heathrow cab, booked</span><span class="tag ok">Booked</span></div>
+      <h2 class="title">Village Cars, Princes Risborough</h2>
+      <dl class="kv" style="margin-top:12px">
+        <dt>Out</dt><dd><b>Thu 17 Dec, pickup 10:15</b><br>Home to Heathrow T3 · £65 + £7 drop-off = £72</dd>
+        <dt>Back</dt><dd><b>Mon 28 Dec, after VS92 lands 09:50</b><br>Heathrow T3 to home · £65 + parking (from £8.50) = £73.50</dd>
+        <dt>Total</dt><dd>£145.50, cash or card to the driver</dd>
+        <dt>Car</dt><dd>2 adults, 2 children, 2 large and 2 small bags</dd>
+        <dt>Pickup</dt><dd>The driver phones your mobile on arrival to agree where to meet. One hour of waiting after landing is included; tell them about big delays</dd></dl>
+      <p class="warn" style="margin-top:12px">28 Dec is a bank holiday and their office is not staffed. Call before you fly to confirm the return, and reply to their email confirming the details.</p>
+      <div class="fl-links"><a class="btn small" href="tel:+441844342551">${icon('phone')}01844 342551</a><a class="btn ghost small" href="mailto:villagecarsprincesrisborough@hotmail.com?subject=Booking%2017%20and%2028%20Dec%20Heathrow%20T3">Email</a><a class="btn ghost small" href="https://villagecars.cab" target="_blank" rel="noopener">Website</a></div></div>
+    <div class="card"><div class="label"><span>Orlando airport to the hotel</span><span class="tag off">Not booked</span></div>
+      <h2 class="title">Book this before you fly</h2>
+      <p class="sec" style="margin-top:8px">Your Virgin documents say you made your own transport arrangements in Orlando. Two good options:</p>
+      <dl class="kv" style="margin-top:12px">
+        <dt>Mears Connect</dt><dd>Shared shuttle bus to the resort. About $16 per adult and $13 per child (3 to 9) each way, so roughly $60 each way for four. Book online</dd>
+        <dt>Uber or Lyft</dt><dd>Order an XL for four with bags from the airport ride-share pickup. Roughly 25 minutes. Florida law does not require a car seat at 6 and 9</dd></dl>
+      <div class="fl-links"><a class="btn ghost small" href="https://www.mearsconnect.com/" target="_blank" rel="noopener">Mears Connect</a><a class="btn ghost small" href="https://www.uber.com/global/en/r/routes/mco-to-disneys-caribbean-beach-resort/" target="_blank" rel="noopener">Uber to the resort</a></div></div>
+  </div>
+  <div class="card checklist"><div class="label"><span>Before we fly</span><span class="muted num">${TODO.length - open.length} of ${TODO.length} done</span></div>
+    ${TODO.map(([k, t, url, lbl, d]) => `<label><input type="checkbox" data-check="${k}" ${CHECK[k] ? 'checked' : ''}><span>${esc(t)}${url ? ` <a href="${url}" target="_blank" rel="noopener" class="lnk">${esc(lbl)}</a>` : ''}${d && !CHECK[k] ? ` <span class="due ${new Date(d) - Date.now() < 48 * 36e5 ? 'soon' : ''}">${due(d)}</span>` : ''}</span></label>`).join('')}</div>
+  <div class="card"><div class="label">Arriving at Orlando</div>
+    <ol class="steps">
+      <li>If the crew hands out a blue customs form, fill in one for the whole family</li>
+      <li>Passport control: all four of you go to the desk together. Have the passports, the hotel address and your return flight ready. Fingerprints and a photo are taken</li>
+      <li>Collect bags, then customs: tell them about any food you are carrying</li>
+      <li>Follow signs for your transfer: Mears Connect desk, or Ride Share pickup for Uber</li>
+    </ol></div>
+  <div class="grid2">
     <div class="card"><div class="label">Hotel, 10 nights</div>
       <h2 class="title">Disney's Caribbean Beach Resort</h2>
-      <dl class="kv" style="margin-top:12px"><dt>Address</dt><dd>900 Cayman Way, Lake Buena Vista</dd><dt>Room</dt><dd>Preferred location</dd><dt>Dates</dt><dd>17 to 27 Dec</dd><dt>Getting around</dt><dd>Skyliner to EPCOT and Hollywood Studios, buses to Magic Kingdom and Animal Kingdom</dd></dl></div>
-  </div>
-  <div class="grid2">
-    <div class="card"><div class="label">Tickets and dining</div>
-      <dl class="kv"><dt>Tickets</dt><dd>14-Day Disney Magic Ticket x4, 14 park days within 18 days from 17 Dec</dd><dt>Dining</dt><dd>Free Quick Service Dining Plan, per person per night. Check credits in My Disney Experience</dd><dt>Heights</dt><dd>Elysia 122cm (48in) and Mason 136cm (53.5in) can ride every ride. Elysia only just makes 48in rides, so wear normal shoes</dd></dl></div>
+      <dl class="kv" style="margin-top:12px"><dt>Address</dt><dd>900 Cayman Way, Lake Buena Vista, FL 32830</dd><dt>Room</dt><dd>Preferred location</dd><dt>Dates</dt><dd>17 to 27 Dec</dd><dt>Getting round</dt><dd>Skyliner to EPCOT and Hollywood Studios, buses to Magic Kingdom and Animal Kingdom</dd>
+      <dt>Tickets</dt><dd>14-Day Magic Ticket x4, ${parkDays.size} of 14 days used</dd><dt>Dining</dt><dd>Free Quick Service Dining Plan, per person per night</dd></dl></div>
     <div class="card"><div class="label">Help in Orlando</div>
       <div class="contact"><span>Virgin Holidays resort team<br><span class="muted">8am to 8pm, every day</span></span><a class="btn ghost small" href="tel:+14078561177">${icon('phone')}Call</a></div>
       <div class="contact"><span>Resort team on WhatsApp</span><a class="btn ghost small" href="https://wa.me/447360544350">Message</a></div>
       <div class="contact"><span>24 hour UK emergency line<br><span class="muted">Accident, illness, missed connection</span></span><a class="btn ghost small" href="tel:+443444724920">${icon('phone')}Call</a></div>
       <div class="contact"><span>US emergency services</span><a class="btn ghost small" href="tel:911">${icon('phone')}911</a></div></div>
   </div>
-  <div class="card checklist"><div class="label">Before we fly</div>
-    ${items.map(([k, t]) => `<label><input type="checkbox" data-check="${k}" ${CHECK[k] ? 'checked' : ''}><span>${esc(t)}</span></label>`).join('')}</div>
-  <p class="foot">Live waits and park hours from themeparks.wiki, weather from Open-Meteo. Rides you log are saved on this phone.</p>
+  <p class="foot">Live waits, shows and park hours from themeparks.wiki, weather from Open-Meteo, photos from Disney. Rides you log are saved on this phone.</p>
   </div>`;
 }
 
@@ -550,7 +632,7 @@ document.addEventListener('change', e => {
   const t = e.target;
   if (t.dataset.park) { OVR[t.dataset.park] = t.value; if (t.value === (DAY[t.dataset.park].park || 'none')) delete OVR[t.dataset.park]; save('wdw.park', OVR); render(); refresh(); }
   if ('notyet' in t.dataset) { DIR.notyet = t.checked; render(); }
-  if (t.dataset.check) { CHECK[t.dataset.check] = t.checked; save('wdw.check', CHECK); }
+  if (t.dataset.check) { CHECK[t.dataset.check] = t.checked; save('wdw.check', CHECK); render(); }
 });
 $('#fab').onclick = () => { sheetPark = activePark(); $('#log-q').value = ''; $('#logsheet').showModal(); vSheet(); fetchLive(sheetPark); };
 $('#log-q').oninput = vSheet;
