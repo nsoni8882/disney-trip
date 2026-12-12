@@ -639,17 +639,17 @@ function placeCard(p) {
     <div class="pc-act"><a class="btn blue" href="${dirUrl(p)}" target="_blank" rel="noopener">${icon('directions')}Directions</a>${isR ? `<button class="btn ghost" data-ride="${p.id}">Details</button>` : p.show ? `<button class="btn ghost" data-show="${p.id}">Details</button>` : ''}</div>
     <p class="pc-desc">${esc(p.show ? p.desc : isR ? (p.note || p.desc) : p.menu)}</p>`;
 }
-function showCard(anim = true) {
+function showCard(anim = true, mini) { // mini: just name and wait, tap to open the full card
   const p = PLACE[SEL], c = $('#pcard');
-  c.hidden = !p; document.body.classList.toggle('has-card', !!p);
+  c.hidden = !p; if (mini != null) c.classList.toggle('mini', mini); document.body.classList.toggle('has-card', !!p);
   if (p) { c.innerHTML = placeCard(p); if (anim) { c.classList.remove('in'); void c.offsetWidth; c.classList.add('in'); } }
   ROUTE?.remove(); ROUTE = null;
   if (p && POS && MAP && dist(POS, p) < 3000) ROUTE = L.polyline([[POS.lat, POS.lng], [p.lat, p.lng]], { color: '#4285f4', weight: 4, opacity: .85, dashArray: '1 9', lineCap: 'round', interactive: false }).addTo(MAP);
 }
-function selectPlace(id, fly = true) {
+function selectPlace(id, fly = true, mini = false) {
   const p = PLACE[id]; if (!p || !MAP) return;
   SEL = id; if (!inCat(p)) { CAT = 'all'; drawCats(); }
-  drawPlaces(false); showCard();
+  drawPlaces(false); showCard(true, mini);
   if (fly) { const z = Math.max(MAP.getZoom() || 0, 17.5), pt = MAP.project([p.lat, p.lng], z).add([0, matchMedia('(min-width:721px)').matches ? 0 : 90]); MAP.setView(MAP.unproject(pt, z), z, { animate: true }); }
 }
 const clearSel = () => { if (!SEL) return; SEL = null; showCard(); drawPlaces(false); };
@@ -680,7 +680,7 @@ function vMap(park) {
     if (SEL) showCard(false);
   }
   const rides = RIDES.filter(r => r.park === mapPark);
-  if (FOCUS && PLACE[FOCUS]?.park === mapPark) { const id = FOCUS; FOCUS = null; selectPlace(id); }
+  if (FOCUS && PLACE[FOCUS]?.park === mapPark) { const id = FOCUS; FOCUS = null; selectPlace(id, true, true); } // from Show on map: small card, map stays clear
   else if (first || vMap.last !== mapPark) MAP.fitBounds(L.latLngBounds(rides.map(r => [r.lat, r.lng])).pad(.08));
   if (LOCATE && POS) { LOCATE = false; MAP.flyTo([POS.lat, POS.lng], 18); }
   if (FIT_TRAIL && TRAIL) { const b = L.latLngBounds([]); TRAIL.eachLayer(m => m.getLatLng && b.extend(m.getLatLng())); if (b.isValid()) MAP.fitBounds(b.pad(.4), { maxZoom: 18 }); FIT_TRAIL = false; }
@@ -809,6 +809,7 @@ document.addEventListener('click', async e => {
   location.reload();
 });
 document.addEventListener('click', e => {
+  const mc = e.target.closest('.pcard.mini'); if (mc && !e.target.closest('a,button')) { mc.classList.remove('mini'); return; }
   const t = e.target.closest('[data-tick],[data-geo],[data-sheet-park],[data-ride],[data-sort],[data-focus],[data-trail],[data-trailday],[data-del],[data-maptype],[data-show],[data-skip],[data-rf],[data-cat],[data-goto],[data-pcx],#map-layers,#map-locate,#map-qx');
   if (!t) return;
   if (t.dataset.trail) { TRAIL_DAY = t.dataset.trail; FIT_TRAIL = true; vMap(); return; }

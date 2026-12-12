@@ -619,6 +619,9 @@ body.has-card .fab { display: none; }
 .skip:hover, .ride.skipped .skip { color: var(--t1); }
 .tag.off { color: var(--r); border-color: rgba(236, 106, 94, .35); }
 .pc-tags:empty { display: none; }
+.pcard.mini { cursor: pointer; padding-bottom: 12px; }
+.pcard.mini :is(.pc-desc, .pc-act, .pc-tags, .pc-sub, .pc-row > .pic, .pc-row > .fi) { display: none; }
+.pcard.mini .pc-main h2 { font-size: 16px; }
 .dir-tools[hidden], .rgrid[hidden] { display: none; }
 
 /* shows sit between the rides, styled apart: time on the left, gold rail */
