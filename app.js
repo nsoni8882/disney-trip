@@ -111,6 +111,49 @@ function toast(msg, undo) {
   t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 4000);
 }
 
+// ---------- pictures ----------
+const GLYPH = {
+  coaster: '<path d="M2 18c3-9 6-12 8-6s4 5 6-2 4-6 6-4"/><path d="M2 21h20"/>',
+  boat: '<path d="M3 15h18l-2 4H5z"/><path d="M12 15V4l6 8h-6"/>',
+  spin: '<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/>',
+  show: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  train: '<rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M9 16l-2 5M15 16l2 5"/>',
+  walk: '<circle cx="13" cy="4" r="2"/><path d="M10 22l2-7-3-3 1-5 4 3 3 1M9 12l-3 2"/>',
+  fly: '<path d="M2 12c4-4 8-4 10 0 2-4 6-4 10 0"/><path d="M12 12v6"/>',
+  car: '<path d="M5 17h14v-5l-2-5H7l-2 5z"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/>',
+  animal: '<circle cx="7" cy="9" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="9" r="2"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5-2 3-4 3-4 0-4-3z"/>',
+  drop: '<path d="M12 3v18M6 15l6 6 6-6"/>',
+  dark: '<path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/>',
+};
+const glyphOf = t => /coaster/i.test(t) ? 'coaster' : /boat|flume|raft/i.test(t) ? 'boat' : /spinner|carousel/i.test(t) ? 'spin'
+  : /train|tram/i.test(t) ? 'train' : /walk|play/i.test(t) ? 'walk' : /flying|simulator/i.test(t) ? 'fly' : /car|kart/i.test(t) ? 'car'
+  : /safari|animal/i.test(t) ? 'animal' : /drop/i.test(t) ? 'drop' : /dark/i.test(t) ? 'dark' : 'show';
+// A ride's photo, or a park-coloured tile with its ride-type glyph while no photo exists
+const pic = (r, cls = '') => `<div class="pic ph p-${r.park} ${cls}" data-pic="${r.id}"><svg viewBox="0 0 24 24">${GLYPH[glyphOf(r.type)]}</svg>${r.img
+  ? `<img src="${esc(r.img)}" alt="" loading="lazy" decoding="async" onload="this.classList.add('in')" onerror="this.remove()">` : ''}</div>`;
+function away(r) { // distance from us, or null without location
+  if (!POS) return null;
+  const m = dist(POS, r);
+  return { m, txt: m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1)} km`, walk: m < 2500 ? `${Math.max(1, Math.round(m / 70))} min walk` : 'bus or Skyliner' };
+}
+// Waits roll to their new value: render as <number-flow data-num=key data-v=value>, then hydrate after each render
+const NUMS = {};
+function hydrateNums(root = document) {
+  if (!customElements.get('number-flow')) return;
+  root.querySelectorAll('number-flow[data-num]').forEach(el => {
+    const k = el.dataset.num, v = +el.dataset.v, prev = NUMS[k];
+    if (prev != null && prev !== v) { el.update(prev); requestAnimationFrame(() => el.update(v)); } else el.update(v);
+    NUMS[k] = v;
+  });
+}
+const num = (key, v) => `<number-flow data-num="${key}" data-v="${v}">${v}</number-flow>`;
+function burst(x, y) { // little gold sparks when a ride is ticked
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const b = document.createElement('div'); b.className = 'burst'; b.style.left = x + 'px'; b.style.top = y + 'px';
+  b.innerHTML = Array.from({ length: 12 }, (_, i) => { const a = i / 12 * Math.PI * 2, d = 28 + (i % 3) * 12; return `<i style="--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d}px;--d:${(i % 4) * 20}ms"></i>`; }).join('');
+  document.body.append(b); setTimeout(() => b.remove(), 900);
+}
+
 // ---------- pieces ----------
 function waitHTML(r) {
   const L = LIVE[r.park]?.map[r.id];
@@ -119,17 +162,18 @@ function waitHTML(r) {
   if (L.status === 'OPERATING') {
     if (L.wait == null) return `<b><i class="dot g"></i>Open</b><small>No queue time</small>`;
     const c = L.wait < 20 ? 'g' : L.wait < 45 ? 'a' : 'r';
-    return `<b><i class="dot ${c}"></i>${L.wait}</b><small>min wait</small>`;
+    return `<b><i class="dot ${c}"></i>${num('w' + r.id, L.wait)}</b><small>min wait</small>`;
   }
   return `<b class="muted"><i class="dot x"></i>${L.status === 'REFURBISHMENT' ? 'Refurb' : L.status === 'DOWN' ? 'Down' : 'Closed'}</b>`;
 }
 function rideRow(r, date) {
   const n = timesDone(r.id), done = date ? doneOn(r.id, date) : n > 0;
   const tags = (r.h ? `<span class="tag">${r.h}in</span>` : '') + (r.t === 3 ? '<span class="tag big">Big thrill</span>' : '');
-  return `<li class="ride ${done ? 'done' : ''}">
+  return `<li class="ride rise ${done ? 'done' : ''}" style="--i:${rideRow.i = (rideRow.i || 0) + 1}">
     <button class="tick" data-tick="${r.id}" data-date="${date || ''}" aria-label="${done ? 'Untick' : 'Mark ridden'} ${esc(r.name)}">${icon('check')}</button>
-    <div><div class="rn">${esc(r.name)}${n ? `<small class="num">x${n}</small>` : ''}</div>
-      <div class="rm">${tags}${esc(r.note)}</div></div>
+    <button class="ride-open" data-ride="${r.id}">${pic(r, 'thumb')}
+      <span class="ride-txt"><span class="rn">${esc(r.name)}${n ? `<small class="num">x${n}</small>` : ''}</span>
+      <span class="rm">${tags}${esc(r.type)}${r.note ? ' · ' + esc(r.note) : ''}</span></span></button>
     <div class="wait">${waitHTML(r)}</div></li>`;
 }
 function plan(date) {
@@ -164,6 +208,9 @@ const sky = `<svg class="sky" viewBox="0 0 400 160" preserveAspectRatio="xMidYMa
   <g fill="#e8b64c" opacity=".7"><rect x="203" y="132" width="2" height="4"/><rect x="211" y="132" width="2" height="4"/><rect x="186" y="140" width="2" height="4"/><rect x="230" y="140" width="2" height="4"/><rect x="104" y="128" width="2" height="3"/></g>
 </svg>`;
 
+const heroBg = date => { const id = DAY[date]?.rides?.[0], r = id && parkFor(date) === DAY[date].park ? RIDE[id] : RIDES.find(x => x.park === parkFor(date) && x.k === 5);
+  return r ? `<div class="hero-pic" aria-hidden="true">${pic(r, 'fill')}</div>` : sky; };
+
 // ---------- views ----------
 function vToday() {
   const now = tripNow(), date = now.day, park = activePark(), d = DAY[date];
@@ -171,11 +218,11 @@ function vToday() {
   let h = '<div class="stack">';
   if (now.phase === 'pre') {
     const ms = DEPART - Date.now(), D = Math.floor(ms / 864e5), H = Math.floor(ms / 36e5) % 24, M = Math.floor(ms / 6e4) % 60;
-    h += `<div class="card hero">${sky}<div class="label">Thu 17 Dec, VS91 from Heathrow at 14:30</div>
+    h += `<div class="card hero">${heroBg(date)}<div class="label">Thu 17 Dec, VS91 from Heathrow at 14:30</div>
       <h1 class="title">Until we fly to Orlando</h1>
-      <div class="count num" id="count"><div><b>${D}</b><small>days</small></div><div><b>${H}</b><small>hours</small></div><div><b>${M}</b><small>minutes</small></div></div></div>`;
+      <div class="count num" id="count"><div><b>${num('cd', D)}</b><small>days</small></div><div><b>${num('ch', H)}</b><small>hours</small></div><div><b>${num('cm', M)}</b><small>minutes</small></div></div></div>`;
   } else {
-    h += `<div class="card hero">${sky}<div class="label">${fmtDay(date, { weekday: 'long', day: 'numeric', month: 'long' })}${now.phase === 'post' ? ' (trip finished)' : ''}</div>
+    h += `<div class="card hero">${heroBg(date)}<div class="label">${fmtDay(date, { weekday: 'long', day: 'numeric', month: 'long' })}${now.phase === 'post' ? ' (trip finished)' : ''}</div>
       <h1 class="title">${esc(d?.title || 'Orlando')}</h1>
       <div class="meta"><a href="#plan/${date}">See the full plan for today</a></div></div>`;
   }
@@ -186,11 +233,11 @@ function vToday() {
   const picks = recommend(park, date);
   if (!LIVE[park]) h += '<p class="sec">Loading live wait times</p>';
   else if (!picks.length) h += `<p class="sec">Nothing open at ${PARKS[park].name} right now. Live waits appear when the park opens.</p>`;
-  else h += '<div class="next">' + picks.map((p, i) => `<div class="pick ${i ? '' : 'first'}">
-      <div><h3>${esc(p.r.name)}</h3></div>
-      <div class="big"><b>${p.wait ?? '--'}</b><small>min wait</small></div>
-      <div class="why">${esc(p.why)}</div>
-      ${i ? '' : `<div class="act"><button class="btn small" data-tick="${p.r.id}" data-date="${orlandoDate()}">${icon('check')}We rode it</button></div>`}</div>`).join('') + '</div>';
+  else h += '<div class="next">' + picks.map((p, i) => `<div class="pick rise ${i ? '' : 'first'}" style="--i:${i}">
+      <button class="pick-pic" data-ride="${p.r.id}" aria-label="About ${esc(p.r.name)}">${pic(p.r, i ? 'thumb' : 'cover')}</button>
+      <div class="pick-body"><h3>${esc(p.r.name)}</h3><div class="why">${esc(p.why)}</div>
+      ${i ? '' : `<div class="act"><button class="btn small" data-tick="${p.r.id}" data-date="${orlandoDate()}">${icon('check')}We rode it</button><button class="btn ghost small" data-ride="${p.r.id}">What is it</button></div>`}</div>
+      <div class="big">${p.wait == null ? '<b>Open</b>' : `<b>${num('p' + p.r.id, p.wait)}</b><small>min wait</small>`}</div></div>`).join('') + '</div>';
   h += `<p class="foot">Picks weigh live wait, walking distance${POS ? '' : ' (turn on location)'}, what the kids will like, and what you have not ridden yet. Every ride suits both kids by height (Elysia 122cm, Mason 136cm).</p></div>`;
   // weather
   h += '<div class="card"><div class="label">Weather at Disney</div>';
@@ -227,7 +274,7 @@ function vPlan(sel) {
   }).join('') + '</nav>';
 
   const w = wxDay(sel), hr = park ? hoursFor(park, sel) : {};
-  h += `<div class="card"><div class="dayhead"><div>
+  h += `<div class="card hero dayhero rise" style="--i:0">${heroBg(sel)}<div class="dayhead"><div>
       <div class="label">${fmtDay(sel, { weekday: 'long', day: 'numeric', month: 'long' })} · day ${DAYS.indexOf(d) + 1} of ${DAYS.length}</div>
       <h2 class="title">${esc(park === d.park ? d.title : park ? PARKS[park].name : d.title)}</h2></div>
       <select class="parksel" data-park="${sel}" aria-label="Park for this day">
@@ -284,8 +331,66 @@ function vTrip() {
   </div>`;
 }
 
+// ---------- ride directory ----------
+const DIR = { sort: 'near', notyet: false };
+function badge(r) {
+  const L = LIVE[r.park]?.map[r.id];
+  if (!L?.status) return '';
+  if (L.status !== 'OPERATING') return `<span class="rbadge off">${L.status === 'REFURBISHMENT' ? 'Refurb' : L.status === 'DOWN' ? 'Down' : 'Closed'}</span>`;
+  if (L.wait == null) return '<span class="rbadge"><i class="dot g"></i>Open</span>';
+  return `<span class="rbadge"><i class="dot ${L.wait < 20 ? 'g' : L.wait < 45 ? 'a' : 'r'}"></i>${num('b' + r.id, L.wait)} min</span>`;
+}
+function vRides(arg) {
+  const park = PARKS[arg] ? arg : 'all', sort = DIR.sort === 'near' && !POS ? 'wait' : DIR.sort;
+  const w = r => { const L = LIVE[r.park]?.map[r.id]; return L?.status === 'OPERATING' ? (L.wait ?? 0) : 999; };
+  const list = RIDES.filter(r => (park === 'all' || r.park === park) && (!DIR.notyet || !timesDone(r.id)))
+    .sort(sort === 'near' ? (a, b) => dist(POS, a) - dist(POS, b) : sort === 'wait' ? (a, b) => w(a) - w(b) || b.k - a.k : (a, b) => a.name.localeCompare(b.name));
+  const seg = (k, t) => `<button class="seg-b ${sort === k ? 'on' : ''}" data-sort="${k}" ${k === 'near' && !POS ? 'disabled' : ''}>${t}</button>`;
+  return `<div class="stack">
+    <div class="dir-head"><h1 class="title">Every ride</h1><span class="muted num">${list.length} rides</span></div>
+    <div class="chips">${[['all', 'All parks'], ...Object.entries(PARKS).map(([k, p]) => [k, p.name])].map(([k, n]) => `<a class="chip ${k === park ? 'on' : ''}" href="#rides/${k}">${k === 'all' ? '' : `<i class="pdot p-${k}"></i>`}${n}</a>`).join('')}</div>
+    <div class="dir-tools"><div class="seg">${seg('near', 'Nearest')}${seg('wait', 'Shortest wait')}${seg('name', 'A to Z')}</div>
+      <label class="toggle"><input type="checkbox" data-notyet ${DIR.notyet ? 'checked' : ''}><span>Not ridden yet</span></label>
+      ${POS ? '' : `<button class="btn ghost small" data-geo>${icon('locate')}Show distances</button>`}</div>
+    <div class="rgrid">${list.map((r, i) => { const a = away(r), n = timesDone(r.id); return `<button class="rcard rise" style="--i:${i}" data-ride="${r.id}">
+      ${pic(r, 'cover')}${badge(r)}${n ? `<span class="rdone">${icon('check')}${n}</span>` : ''}
+      <span class="rbody"><span class="rname">${esc(r.name)}</span>
+        <span class="rmeta"><i class="pdot p-${r.park}"></i>${PARKS[r.park].short} · ${esc(r.type)}${r.h ? ` · ${r.h}in` : ''}</span>
+        ${a ? `<span class="raway">${a.txt} · ${a.walk}</span>` : ''}</span></button>`; }).join('') || '<p class="sec">Every ride here is ticked off.</p>'}</div></div>`;
+}
+
+// ---------- ride card (sheet) ----------
+let RS = null;
+function vRide(id) {
+  const r = RIDE[id], L = LIVE[r.park]?.map[r.id], a = away(r), n = timesDone(id), today = orlandoDate();
+  const when = LOG.filter(l => l.id === id).map(l => new Date(l.t).toLocaleString('en-GB', { timeZone: TZ, weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }));
+  const wait = !L?.status ? '--' : L.status !== 'OPERATING' ? (L.status === 'REFURBISHMENT' ? 'Refurb' : L.status === 'DOWN' ? 'Down' : 'Closed') : L.wait == null ? 'Open' : num('s' + id, L.wait);
+  const kid = (name, cm) => `<span class="kid ${r.h * 2.54 <= cm ? 'ok' : 'no'}">${icon(r.h * 2.54 <= cm ? 'check' : 'x')}${name}</span>`;
+  return `<div class="rs-hero">${pic(r, 'fill')}<form method="dialog"><button class="icon-btn rs-x" aria-label="Close">${icon('x')}</button></form></div>
+  <div class="rs-body">
+    <div class="rs-park"><i class="pdot p-${r.park}"></i>${PARKS[r.park].name} · ${esc(r.type)}</div>
+    <h2 class="title">${esc(r.name)}</h2>
+    <div class="rs-stats num">
+      <div><b>${wait}</b><small>${L?.status === 'OPERATING' && L.wait != null ? 'min wait now' : 'right now'}</small></div>
+      <div><b>${r.h ? r.h + 'in' : 'Any'}</b><small>height</small></div>
+      <div><b>${a ? a.txt : '--'}</b><small>${a ? a.walk : 'distance'}</small></div>
+      <div><b>${num('n' + id, n)}</b><small>times ridden</small></div></div>
+    <p class="rs-desc">${esc(r.desc)}</p>
+    <div class="kids">${kid('Mason', 136)}${kid('Elysia', 122)}${r.t === 3 ? '<span class="tag big">Big thrill</span>' : ''}</div>
+    ${r.note ? `<p class="sec rs-note">${esc(r.note)}</p>` : ''}
+    ${when.length ? `<p class="muted rs-note">Ridden ${when.join(', ')}</p>` : ''}
+    <div class="rs-act"><button class="btn" data-tick="${id}" data-date="${today}">${icon(doneOn(id, today) ? 'x' : 'check')}${doneOn(id, today) ? 'Untick today' : 'We rode it'}</button>
+      <a class="btn ghost" href="#map/${r.park}" data-focus="${id}">${icon('map')}Show on map</a></div>
+  </div>`;
+}
+function openRide(id) {
+  RS = id; $('#rs').innerHTML = vRide(id);
+  const d = $('#ridesheet'); if (!d.open) d.showModal();
+  hydrateNums(d); fetchLive(RIDE[id].park);
+}
+
 // ---------- map ----------
-let MAP, LAYER, ME, mapPark;
+let MAP, LAYER, ME, mapPark, FOCUS = null;
 function vMap(park) {
   mapPark = PARKS[park] ? park : mapPark || activePark();
   $('#map-parks').innerHTML = Object.entries(PARKS).map(([k, p]) => `<a class="chip ${k === mapPark ? 'on' : ''}" href="#map/${k}"><i class="pdot p-${k}"></i>${p.name}</a>`).join('');
@@ -299,15 +404,18 @@ function vMap(park) {
   setTimeout(() => MAP.invalidateSize(), 0);
   LAYER.clearLayers();
   const rides = RIDES.filter(r => r.park === mapPark), live = LIVE[mapPark]?.map || {};
-  for (const r of rides) {
+  const drop = vMap.last !== mapPark; // pins drop in when a park first shows, not on every refresh
+  rides.forEach((r, i) => {
     const L2 = live[r.id], n = timesDone(r.id);
-    const c = !L2 || L2.status !== 'OPERATING' ? '#8089a0' : L2.wait == null || L2.wait < 20 ? '#6fcf97' : L2.wait < 45 ? '#e9c15a' : '#ec6a5e';
-    L.circleMarker([r.lat, r.lng], { radius: 8, fillColor: c, fillOpacity: .95, color: n ? '#e8b64c' : '#0d1017', weight: n ? 3 : 2 })
-      .bindPopup(`<div class="pop"><b>${esc(r.name)}</b><span class="muted">${L2?.status === 'OPERATING' ? (L2.wait != null ? `${L2.wait} min wait` : 'Open') : esc((L2?.status || 'No data').toLowerCase())}${r.h ? ` · ${r.h}in` : ''}${n ? ` · ridden ${n}x` : ''}</span><br><button class="btn small" data-tick="${r.id}" data-date="${orlandoDate()}">${icon('check')}We rode it</button></div>`)
-      .addTo(LAYER);
-  }
+    const c = !L2 || L2.status !== 'OPERATING' ? 'x' : L2.wait == null || L2.wait < 20 ? 'g' : L2.wait < 45 ? 'a' : 'r';
+    const label = L2?.status === 'OPERATING' ? (L2.wait ?? '') : '';
+    L.marker([r.lat, r.lng], { title: r.name, riseOnHover: true, icon: L.divIcon({ className: '', iconSize: [40, 40], iconAnchor: [20, 20],
+      html: `<div class="pin w-${c} ${n ? 'done' : ''} ${drop ? 'drop' : ''}" style="--d:${i * 25}ms">${pic(r, 'fill')}${label !== '' ? `<b>${label}</b>` : ''}</div>` }) })
+      .on('click', () => openRide(r.id)).addTo(LAYER);
+  });
   if (POS) { if (!ME) ME = L.marker([POS.lat, POS.lng], { icon: L.divIcon({ className: '', html: '<div class="me"></div>', iconSize: [16, 16] }) }).addTo(MAP); else ME.setLatLng([POS.lat, POS.lng]); }
-  if (first || vMap.last !== mapPark) MAP.fitBounds(L.latLngBounds(rides.map(r => [r.lat, r.lng])).pad(.08));
+  if (FOCUS && RIDE[FOCUS]?.park === mapPark) { MAP.setView([RIDE[FOCUS].lat, RIDE[FOCUS].lng], 18); FOCUS = null; }
+  else if (first || vMap.last !== mapPark) MAP.fitBounds(L.latLngBounds(rides.map(r => [r.lat, r.lng])).pad(.08));
   vMap.last = mapPark;
 }
 
@@ -322,9 +430,9 @@ function vSheet() {
 }
 
 // ---------- router + render ----------
-function route() { const [v, arg] = (location.hash.slice(1) || 'today').split('/'); return { v: ['today', 'plan', 'map', 'trip'].includes(v) ? v : 'today', arg }; }
+function route() { const [v, arg] = (location.hash.slice(1) || 'today').split('/'); return { v: ['today', 'plan', 'rides', 'map', 'trip'].includes(v) ? v : 'today', arg }; }
 function render() {
-  const { v, arg } = route();
+  const { v, arg } = route(); rideRow.i = 0;
   document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === v));
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
   if (v === 'today') $('#v-today').innerHTML = vToday();
@@ -334,6 +442,9 @@ function render() {
     if (x != null) $('#days').scrollLeft = x; else $('#days .on')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   }
   if (v === 'trip') $('#v-trip').innerHTML = vTrip();
+  if (v === 'rides') $('#v-rides').innerHTML = vRides(arg);
+  if ($('#ridesheet').open && RS) $('#rs').innerHTML = vRide(RS);
+  hydrateNums();
   if (v === 'map') vMap(arg);
   if ($('#logsheet').open) vSheet();
 }
@@ -341,31 +452,38 @@ function needed() {
   const { v, arg } = route(), s = new Set([activePark()]);
   if (v === 'plan') { const p = parkFor(DAY[arg] ? arg : tripNow().day); if (p) s.add(p); }
   if (v === 'map') s.add(PARKS[arg] ? arg : mapPark || activePark());
+  if (v === 'rides') (PARKS[arg] ? [arg] : Object.keys(PARKS)).forEach(p => s.add(p));
   if ($('#logsheet').open) s.add(sheetPark);
   return [...s];
 }
 function refresh(force) { for (const p of needed()) { fetchLive(p, force); fetchSched(p); } }
 
-addEventListener('hashchange', () => { render(); refresh(); scrollTo(0, 0); });
+function fresh() { const v = $('#v-' + route().v); v.classList.add('fresh'); clearTimeout(fresh.t); fresh.t = setTimeout(() => v.classList.remove('fresh'), 900); }
+addEventListener('hashchange', () => { document.querySelectorAll('.view.fresh').forEach(x => x.classList.remove('fresh')); render(); fresh(); refresh(); scrollTo(0, 0); });
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-tick],[data-geo],[data-sheet-park]');
+  const t = e.target.closest('[data-tick],[data-geo],[data-sheet-park],[data-ride],[data-sort],[data-focus]');
   if (!t) return;
-  if (t.dataset.tick) logRide(t.dataset.tick, t.dataset.date || null);
+  if (t.dataset.focus) { FOCUS = t.dataset.focus; $('#ridesheet').close(); return; }
+  if (t.dataset.sort) { DIR.sort = t.dataset.sort; render(); return; }
+  if (t.dataset.ride) { openRide(t.dataset.ride); return; }
+  if (t.dataset.tick) { const b = t.getBoundingClientRect(); if (!(t.dataset.date && doneOn(t.dataset.tick, t.dataset.date))) burst(b.left + b.width / 2, b.top + b.height / 2); logRide(t.dataset.tick, t.dataset.date || null); }
   else if ('geo' in t.dataset) startGeo();
   else { sheetPark = t.dataset.sheetPark; $('#log-q').value = ''; vSheet(); fetchLive(sheetPark); }
 });
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.dataset.park) { OVR[t.dataset.park] = t.value; if (t.value === (DAY[t.dataset.park].park || 'none')) delete OVR[t.dataset.park]; save('wdw.park', OVR); render(); refresh(); }
+  if ('notyet' in t.dataset) { DIR.notyet = t.checked; render(); }
   if (t.dataset.check) { CHECK[t.dataset.check] = t.checked; save('wdw.check', CHECK); }
 });
 $('#fab').onclick = () => { sheetPark = activePark(); $('#log-q').value = ''; $('#logsheet').showModal(); vSheet(); fetchLive(sheetPark); };
 $('#log-q').oninput = vSheet;
-$('#logsheet').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+for (const d of ['#logsheet', '#ridesheet']) $(d).addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+$('#ridesheet').addEventListener('close', () => { RS = null; });
 $('#map-locate').onclick = () => { if (POS && MAP) MAP.setView([POS.lat, POS.lng], 18); else startGeo(); };
 
 if (load('wdw.geo', false)) startGeo();
-render(); refresh(); fetchWx();
+render(); fresh(); refresh(); fetchWx();
 setInterval(() => refresh(true), 120e3);
 setInterval(fetchWx, 30 * 60e3);
 setInterval(() => { if (route().v === 'today' && tripNow().phase === 'pre' && !$('#logsheet').open) render(); }, 30e3);
