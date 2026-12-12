@@ -330,9 +330,9 @@ function vToday() {
   h += `<div class="card"><div class="label"><span>Shows and parades today</span><span class="muted">${PARKS[park].short}</span></div>${vShows(park)}</div></div></div>`;
   // today's checklist snapshot
   if (pk) {
-    const p = plan(date), left = p.base.concat(p.carry).filter(r => !timesDone(r.id) && !skipped(r.id, date));
+    const p = plan(date), left = p.base.concat(p.carry).filter(r => !timesDone(r.id)).sort((a, b) => skipped(a.id, date) - skipped(b.id, date)); // skipped rides stay, struck through, at the end
     h += `<div class="card"><div class="label"><span>${now.phase === 'pre' ? `First park day, ${fmtDay(date)}` : 'Still to ride today'}: ${PARKS[pk].name}</span><a href="#plan/${date}" class="muted">Full plan</a></div>
-      <ul class="rides">${left.slice(0, 6).map(r => rideRow(r, date)).join('') || '<li class="sec">Everything on today\'s plan is ticked off.</li>'}</ul></div>`;
+      <ul class="rides">${[...left.filter(r => !skipped(r.id, date)).slice(0, 6), ...left.filter(r => skipped(r.id, date))].map(r => rideRow(r, date)).join('') || '<li class="sec">Everything on today\'s plan is ticked off.</li>'}</ul></div>`;
   }
   return h + '</div>';
 }
