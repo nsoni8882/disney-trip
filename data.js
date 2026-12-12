@@ -165,16 +165,29 @@ const DAYS=[
  },
  {
   "date": "2026-12-22",
-  "park": null,
-  "title": "Rest day, pool and Disney Springs",
-  "rides": [],
+  "park": "ak",
+  "title": "Animal Kingdom, round two",
+  "rides": [
+   "32e01181-9a5f-4936-8a77-0dace1de836c",
+   "24cf863c-b6ba-4826-a056-0b698989cbf7",
+   "64a6915f-a835-4226-ba5c-8389fc4cade3",
+   "7a5af3b7-9bc1-4962-92d0-3ea9c9ce35f0",
+   "1b15c77b-0311-4171-8e59-7f38e6d60754",
+   "d5dfc051-f951-40ac-8774-3e9961331ab9",
+   "4f391f0e-52be-4f9d-99d6-b3ae0373b43c",
+   "1a8ea967-229a-42a0-8290-59b036c84e14",
+   "e7976e25-4322-4587-8ded-fb1d9dcbb83c",
+   "d58d9262-ec95-4161-80a0-07ca43b2f5f3"
+  ],
   "steps": [
-   "Lie in. The parks are busy this week, a slow day keeps everyone going",
-   "Pool and play area at Caribbean Beach",
-   "Evening at Disney Springs: shops, food, Christmas trees (bus from the resort)",
-   "Magic Kingdom closes at 6pm tonight for a ticketed party, so skip it"
+   "Early Entry 7:30. Safari first: the animals are out in the cool morning and you will see different ones from the 18th",
+   "Repeat Flight of Passage and Everest if the kids loved them, then anything missed",
+   "Take the Wildlife Express train to Conservation Station for Bluey's Wild World",
+   "Magic Kingdom closes at 6pm tonight for a ticketed party, so Animal Kingdom is the calmer choice. Evening at Disney Springs if you have energy"
   ],
   "xmas": [
+   "Merry Menagerie: giant puppet animals dressed for winter, near Discovery Island",
+   "Tree of Life Awakenings after dark, with holiday stories on the tree",
    "Disney Springs Christmas tree stroll in the evening"
   ]
  },

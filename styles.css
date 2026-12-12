@@ -57,7 +57,8 @@ h1, h2, h3, p { margin: 0; }
   .tabs .i { width: 22px; height: 22px; }
 }
 
-main { max-width: 960px; margin: 0 auto; padding: 20px; }
+main { max-width: 1280px; margin: 0 auto; padding: 20px; }
+@media (min-width: 1100px) { main { padding: 28px 32px; } }
 .view { display: none; }
 .view.on { display: block; }
 .view.fresh { animation: rise var(--enter) var(--ease); } /* entrances run on navigation only, never on the 2-minute refresh */
@@ -428,3 +429,18 @@ number-flow { --number-flow-mask-height: .2em; font-variant-numeric: tabular-num
 .dayhero .hero-pic { bottom: auto; height: 260px; }
 .dayhero .hero-pic::after { background: linear-gradient(180deg, rgba(13,16,23,.2) 0%, rgba(20,25,36,.6) 55%, var(--s1) 100%); }
 .dayhero .dayhead { padding-top: 168px; }
+
+/* laptop: the day's plan sits beside its ride list */
+.plan-grid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 1100px) {
+  .plan-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; }
+  .days { justify-content: space-between; }
+  .stub { flex: 1; width: auto; min-width: 76px; }
+  .rgrid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  #map { height: calc(100dvh - 250px); }
+  .grid2 { gap: 20px; }
+}
+@media (min-width: 720px) {
+  .grid2 { align-items: start; }
+  .pick.first .pic.cover { aspect-ratio: 21 / 9; }
+}

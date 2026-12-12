@@ -300,6 +300,7 @@ function vPlan(sel) {
   }).join('') + '</nav>';
 
   const w = wxDay(sel), hr = park ? hoursFor(park, sel) : {};
+  h += '<div class="plan-grid">';
   h += `<div class="card hero dayhero rise" style="--i:0">${heroBg(sel)}<div class="dayhead"><div>
       <div class="label">${fmtDay(sel, { weekday: 'long', day: 'numeric', month: 'long' })} · day ${DAYS.indexOf(d) + 1} of ${DAYS.length}</div>
       <h2 class="title">${esc(park === d.park ? d.title : park ? PARKS[park].name : d.title)}</h2></div>
@@ -323,7 +324,7 @@ function vPlan(sel) {
       ${sel === today ? `<div class="carry"><div class="label">Shows today, live times</div>${vShows(park)}</div>` : ''}
       <p class="foot">Waits are live now${LIVE[park] ? `, updated ${new Date(LIVE[park].at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}` : ''}. Tick a ride to log it for this day.</p></div>`;
   }
-  return h + '</div>';
+  return h + '</div></div>';
 }
 
 const TODO = [ // [key, text, link, link label, due ISO (UK time) or null]
