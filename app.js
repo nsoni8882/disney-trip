@@ -15,6 +15,10 @@ const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 let LOG = load('wdw.log', []);          // [{id, t}]
 let OVR = load('wdw.park', {});          // {date: park|'none'}
 let CHECK = load('wdw.check', {});
+let SKIP = load('wdw.skip', []);          // ['date|rideId'] skipped that day, shown struck through
+const skipped = (id, date) => !!date && SKIP.includes(date + '|' + id);
+const CM = { Elysia: 122, Mason: 136 };   // heights in cm
+const hcm = r => r.h * 2.54;
 
 const orlandoDate = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(d);
 const fmtDay = (iso, o = { weekday: 'short', day: 'numeric', month: 'short' }) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' });
@@ -114,6 +118,7 @@ function logRide(id, date) {
     const [gone] = LOG.splice(i, 1); save('wdw.log', LOG); render();
     return toast(`Removed ${RIDE[id].name}`, () => { LOG.push(gone); save('wdw.log', LOG); render(); });
   }
+  if (date && skipped(id, date)) { SKIP.splice(SKIP.indexOf(date + '|' + id), 1); save('wdw.skip', SKIP); }
   // ticking a ride on another day's plan logs it on that day (noon Orlando), so it shows as done there
   const entry = { id, t: !date || date === orlandoDate() ? Date.now() : Date.parse(date + 'T12:00:00-05:00') };
   LOG.push(entry); save('wdw.log', LOG); render();
@@ -196,15 +201,15 @@ function burst(x, y) { // little gold sparks when a ride is ticked
 // Shows with times today (live). Christmas ones get a tag; party-only ones say so.
 const XMAS = /holiday|christmas|santa|candlelight|jingle|joyful|merry|season|no[eë]l|befana|glisten|jollywood|frozen holiday|starlight|winter/i;
 const TICKETED = /jollywood|very merry/i;
-function vShows(park) {
+function vShows(park, max = 10) {
   const sh = LIVE[park]?.shows; if (!sh) return '<p class="sec">Loading show times</p>';
   const now = new Date().toISOString();
   const rows = sh.map(x => ({ ...x, next: x.times.find(t => new Date(t).toISOString() >= now) })).filter(x => x.next)
     .sort((a, b) => a.next.localeCompare(b.next));
   if (!rows.length) return '<p class="sec">No more shows today.</p>';
-  return `<ul class="shows">${rows.slice(0, 10).map((x, i) => `<li class="rise" style="--i:${i}"><span class="st num">${hhmm(x.next)}</span>
+  return `<ul class="shows">${rows.slice(0, max).map((x, i) => `<li class="rise" style="--i:${i}"><span class="st num">${hhmm(x.next)}</span>
     <span class="sn">${esc(x.name)}${XMAS.test(x.name) ? ' <span class="tag xm">Christmas</span>' : ''}${TICKETED.test(x.name) ? ' <span class="tag">Party ticket only</span>' : ''}
-    ${x.times.length > 1 ? `<small class="muted num">${x.times.filter(t => new Date(t).toISOString() >= now).slice(1, 4).map(hhmm).join(' · ')}</small>` : ''}</span></li>`).join('')}</ul>`;
+    ${x.times.length > 1 ? `<small class="muted num">${x.times.filter(t => new Date(t).toISOString() >= now).slice(1, max > 10 ? 12 : 4).map(hhmm).join(' · ')}</small>` : ''}</span></li>`).join('')}</ul>`;
 }
 const isClosed = r => ['REFURBISHMENT', 'DOWN'].includes(LIVE[r.park]?.map[r.id]?.status);
 
@@ -222,14 +227,20 @@ function waitHTML(r) {
 }
 function rideRow(r, date) {
   const n = timesDone(r.id), done = date ? doneOn(r.id, date) : n > 0;
-  const tags = (r.h ? `<span class="tag">${r.h}in</span>` : '') + (r.t === 3 ? '<span class="tag big">Big thrill</span>' : '');
+  const sk = skipped(r.id, date), tags = (r.h ? `<span class="tag">${r.h}in</span>` : '') + (r.t === 3 ? '<span class="tag big">Big thrill</span>' : '') + heightTags(r);
   const st0 = LIVE[r.park]?.map[r.id]?.status, st = st0 === 'DOWN' && date && date !== orlandoDate() ? null : st0;
-  return `<li class="ride rise ${done ? 'done' : ''} ${st === 'REFURBISHMENT' ? 'refurb' : st === 'DOWN' ? 'down' : ''}" style="--i:${rideRow.i = (rideRow.i || 0) + 1}">
+  return `<li class="ride rise ${done ? 'done' : ''} ${sk ? 'skipped' : ''} ${st === 'REFURBISHMENT' ? 'refurb' : st === 'DOWN' ? 'down' : ''}" style="--i:${rideRow.i = (rideRow.i || 0) + 1}">
     <button class="tick" data-tick="${r.id}" data-date="${date || ''}" aria-label="${done ? 'Untick' : 'Mark ridden'} ${esc(r.name)}">${icon('check')}</button>
     <button class="ride-open" data-ride="${r.id}">${pic(r, 'thumb')}
       <span class="ride-txt"><span class="rn">${esc(r.name)}${n ? `<small class="num">x${n}</small>` : ''}</span>
       <span class="rm">${st === 'REFURBISHMENT' ? '<span class="tag off">Closed for repairs, skip</span>' : st === 'DOWN' ? '<span class="tag off">Stopped for now, try later</span>' : ''}${tags}${esc(r.type)}${r.note ? ' · ' + esc(r.note) : ''}</span></span></button>
-    <div class="wait">${waitHTML(r)}</div></li>`;
+    <div class="wait">${waitHTML(r)}</div>
+    ${date ? `<button class="skip" data-skip="${r.id}" data-date="${date}" aria-label="${sk ? 'Unskip' : 'Skip'} ${esc(r.name)}">${sk ? 'Undo skip' : 'Skip'}</button>` : ''}</li>`;
+}
+// Height rules: Elysia 122cm, Mason 136cm. Says so plainly when a ride is out of reach for a child
+function heightTags(r) {
+  const e = hcm(r) <= CM.Elysia, m = hcm(r) <= CM.Mason;
+  return !m ? '<span class="tag off">Neither child can ride, too short</span>' : !e ? '<span class="tag off">Elysia cannot ride, too short. Mason can</span>' : r.h >= 47 ? '<span class="tag">Elysia only just fits, get measured first</span>' : '';
 }
 function plan(date) {
   const park = parkFor(date), d = DAY[date];
@@ -246,7 +257,7 @@ function recommend(park, date) {
   const live = LIVE[park]?.map; if (!live) return [];
   const p = plan(date), planned = new Set([...p.base, ...p.carry].map(r => r.id));
   const here = nearPark() === park ? POS : null;
-  return RIDES.filter(r => r.park === park && r.k >= 2 && r.h <= KID_MIN_IN && live[r.id]?.status === 'OPERATING')
+  return RIDES.filter(r => r.park === park && r.k >= 2 && r.h <= KID_MIN_IN && live[r.id]?.status === 'OPERATING' && !skipped(r.id, date))
     .map(r => {
       const wait = live[r.id].wait ?? 5, walk = here ? Math.round(dist(here, r) / 70) : null, n = timesDone(r.id);
       const cold = /Kali/.test(r.name) && (WX?.current?.temperature_2m ?? 30) < 20; // nobody wants a soaking when it's cold
@@ -319,7 +330,7 @@ function vToday() {
   h += `<div class="card"><div class="label"><span>Shows and parades today</span><span class="muted">${PARKS[park].short}</span></div>${vShows(park)}</div></div></div>`;
   // today's checklist snapshot
   if (pk) {
-    const p = plan(date), left = p.base.concat(p.carry).filter(r => !timesDone(r.id));
+    const p = plan(date), left = p.base.concat(p.carry).filter(r => !timesDone(r.id) && !skipped(r.id, date));
     h += `<div class="card"><div class="label"><span>${now.phase === 'pre' ? `First park day, ${fmtDay(date)}` : 'Still to ride today'}: ${PARKS[pk].name}</span><a href="#plan/${date}" class="muted">Full plan</a></div>
       <ul class="rides">${left.slice(0, 6).map(r => rideRow(r, date)).join('') || '<li class="sec">Everything on today\'s plan is ticked off.</li>'}</ul></div>`;
   }
@@ -356,7 +367,7 @@ function vPlan(sel) {
     <ol class="steps" style="margin-top:12px">${(park === d.park || !d.park ? d.steps : [`Plan changed to ${PARKS[park]?.name || 'no park'}. Rides below are the best for the kids at this park.`]).map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>${park || d.food?.length ? foodCard(d, park || d.park) : ''}</div>`;
 
   if (park) {
-    const p = plan(sel), left = [...p.base, ...p.carry].filter(r => !doneOn(r.id, sel)).length;
+    const p = plan(sel), left = [...p.base, ...p.carry].filter(r => !doneOn(r.id, sel) && !skipped(r.id, sel)).length;
     h += `<div class="card ${sel === today ? '' : 'nowait'}"><div class="label"><span>Rides, in order</span><span class="lbl-r">${sel === today ? liveDot(park) : ''}<span class="num">${p.base.length + p.carry.length - left} of ${p.base.length + p.carry.length} done</span></span></div>
       <ul class="rides">${p.base.map(r => rideRow(r, sel)).join('')}</ul>
       ${p.carry.length ? `<div class="carry"><div class="label">Missed on earlier ${PARKS[park].name} days</div><ul class="rides">${p.carry.map(r => rideRow(r, sel)).join('')}</ul></div>` : ''}
@@ -438,6 +449,16 @@ function vTrip() {
       <li>Collect bags, then customs: tell them about any food you are carrying</li>
       <li>Follow signs for your transfer: Mears Connect desk, or Ride Share pickup for Uber</li>
     </ol></div>
+  <div class="card"><div class="label"><span>Extra costs, all four of you</span><span class="muted">USD</span></div>
+    <dl class="kv" style="margin-top:12px">
+      <dt>Already paid</dt><dd>Hotel, 14-day park tickets, counter-service dining plan. All shows, parades and fireworks are free with your park ticket</dd>
+      <dt>Airport shuttle</dt><dd>Mears Connect: $16 per adult and $13 per child (3 to 9) each way. $58 each way, about $116 return for four. Uber is similar</dd>
+      <dt>Lightning Lane Multi Pass</dt><dd>$17 to $39 per person per day, so $68 to $156 a day for four. For the 3 busiest days (23, 25, 26 Dec) that is $204 to $468</dd>
+      <dt>Single Pass, optional</dt><dd>TRON about $24 and Rise of the Resistance about $25 per person. For four: about $96 and $100</dd>
+      <dt>Party, not planned</dt><dd>Jollywood Nights at Hollywood Studios: $169 to $199 adult, $10 less for ages 3 to 9. For four: $656 to $776 plus tax. Day guests leave at 19:00 on party nights. Mickey's Very Merry Christmas Party is sold out</dd>
+      <dt>Sit-down meals</dt><dd>Not on your dining plan. Pay the menu price in the app plus an 18 to 20% tip</dd>
+      <dt>Likely total</dt><dd><b>$320 to $584</b> for shuttle plus 3 Multi Pass days. Add about $196 for both Single Passes</dd></dl>
+    <p class="foot">Prices come from Disney and ticket-site listings and change by date. Check the Disney app before buying.</p></div>
   <div class="card"><div class="label"><span>Free dining plan, how to use it</span><span class="tag ok">Counter service</span></div>
     <dl class="kv" style="margin-top:12px">
       <dt>Each person</dt><dd>2 counter-service meals and 1 snack for every night. For 10 nights that is 20 meals and 10 snacks each, and 80 and 40 for the four of you. Credits are not shared between people and end at check-out on 27 Dec</dd>
@@ -463,7 +484,12 @@ function vTrip() {
 }
 
 // ---------- ride directory ----------
-const DIR = { sort: 'near', notyet: false };
+const DIR = { sort: 'near', notyet: false, f: 'all' };
+const RF = [['all', 'All rides'], ['shows', 'Shows'], ['elysia', 'Elysia cannot'], ['both', 'Neither can'], ['fits', 'Only just fits'], ['thrill', 'Big thrills']];
+const rfPass = { all: () => true, shows: () => true, elysia: r => hcm(r) > CM.Elysia && hcm(r) <= CM.Mason, both: r => hcm(r) > CM.Mason, fits: r => r.h >= 47 && hcm(r) <= CM.Elysia, thrill: r => r.t === 3 };
+function showsAll(park) { // every park's remaining shows today with all times, so any can be chosen
+  return (park === 'all' ? Object.keys(PARKS) : [park]).map(p => `<div class="card"><div class="label"><span>${PARKS[p].name}</span><span class="muted">Remaining today</span></div>${vShows(p, 40)}</div>`).join('') + '<p class="foot">Shows need no extra ticket unless marked Party ticket only. Arrive 15 to 30 minutes early for a good seat.</p>';
+}
 function badge(r) {
   const L = LIVE[r.park]?.map[r.id];
   if (!L?.status) return '';
@@ -474,16 +500,20 @@ function badge(r) {
 function vRides(arg) {
   const park = PARKS[arg] ? arg : 'all', sort = DIR.sort === 'near' && !POS ? 'wait' : DIR.sort;
   const w = r => { const L = LIVE[r.park]?.map[r.id]; return L?.status === 'OPERATING' ? (L.wait ?? 500) : 999; };
-  const list = RIDES.filter(r => (park === 'all' || r.park === park) && (!DIR.notyet || !timesDone(r.id)))
+  const list = RIDES.filter(r => (park === 'all' || r.park === park) && (!DIR.notyet || !timesDone(r.id)) && rfPass[DIR.f](r))
     .sort(sort === 'near' ? (a, b) => dist(POS, a) - dist(POS, b) : sort === 'wait' ? (a, b) => w(a) - w(b) || b.k - a.k : (a, b) => a.name.localeCompare(b.name));
   const seg = (k, t) => `<button class="seg-b ${sort === k ? 'on' : ''}" data-sort="${k}" ${k === 'near' && !POS ? 'disabled title="Tap Show distances first"' : ''}>${t}</button>`;
   return `<div class="stack">
     <div class="dir-head"><h1 class="title">Every ride</h1><span class="lbl-r">${liveDot(park === 'all' ? Object.keys(PARKS) : park)}<span class="muted num">${list.length} rides</span></span></div>
     <div class="chips">${[['all', 'All parks'], ...Object.entries(PARKS).map(([k, p]) => [k, p.name])].map(([k, n]) => `<a class="chip ${k === park ? 'on' : ''}" href="#rides/${k}">${k === 'all' ? '' : `<i class="pdot p-${k}"></i>`}${n}</a>`).join('')}</div>
-    <div class="dir-tools"><div class="seg">${seg('near', 'Nearest')}${seg('wait', 'Shortest wait')}${seg('name', 'A to Z')}</div>
+    <div class="chips">${RF.map(([k, n]) => `<button class="chip ${DIR.f === k ? 'on' : ''}" data-rf="${k}">${n}</button>`).join('')}</div>
+    ${DIR.f === 'shows' ? showsAll(park) : ''}
+    <div class="dir-tools" ${DIR.f === 'shows' ? 'hidden' : ''}><div class="seg">${seg('near', 'Nearest')}${seg('wait', 'Shortest wait')}${seg('name', 'A to Z')}</div>
       <label class="toggle"><input type="checkbox" data-notyet ${DIR.notyet ? 'checked' : ''}><span>Not ridden yet</span></label>
       ${POS ? '' : `<button class="btn ghost small" data-geo>${icon('locate')}Show distances</button>`}</div>
-    <div class="rgrid">${list.map((r, i) => { const a = away(r), n = timesDone(r.id); return `<button class="rcard rise" style="--i:${i}" data-ride="${r.id}">
+    ${DIR.f === 'elysia' || DIR.f === 'both' ? `<p class="sec">${DIR.f === 'both' ? 'No ride at Disney World needs more than 48in and Mason is 53.5in, so none is out of reach for both children.' : 'No ride at Disney World needs more than 48in and Elysia is 48.03in, so none is out of her reach. If she measures under 48in on the day, the 48in rides become Elysia cannot, Mason can: see Only just fits.'}</p>` : ''}
+    ${DIR.f === 'thrill' ? '<p class="sec">Rider Switch is free: one adult waits with the children, then swaps with the other without queuing again.</p>' : ''}
+    <div class="rgrid" ${DIR.f === 'shows' ? 'hidden' : ''}>${list.map((r, i) => { const a = away(r), n = timesDone(r.id); return `<button class="rcard rise" style="--i:${i}" data-ride="${r.id}">
       ${pic(r, 'cover')}${badge(r)}${n ? `<span class="rdone">${icon('check')}${n}</span>` : ''}
       <span class="rbody"><span class="rname">${esc(r.name)}</span>
         <span class="rmeta"><i class="pdot p-${r.park}"></i>${PARKS[r.park].short} · ${esc(r.type)}${r.h ? ` · ${r.h}in` : ''}</span>
@@ -531,7 +561,7 @@ let MAP, LAYER, ME, MEC, mapPark, FOCUS = null, BASE, SEL = null, ROUTE, CAT = '
 const GDARK = [{ elementType: 'geometry', stylers: [{ color: '#1b2130' }] }, { elementType: 'labels.text.fill', stylers: [{ color: '#a8b0c0' }] },
   { elementType: 'labels.text.stroke', stylers: [{ color: '#0d1017' }] }, { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#173450' }] },
   { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#2a3142' }] }, { featureType: 'poi.park', elementType: 'geometry', stylers: [{ color: '#1c3326' }] }];
-const CATS = [['all', 'All'], ['rides', 'Rides'], ['q', 'Meals'], ['s', 'Snacks'], ['t', 'Sit-down']];
+const CATS = [['all', 'All'], ['rides', 'Rides'], ['q', 'Meals'], ['s', 'Snacks'], ['t', 'Sit-down'], ['thrill', 'Big thrills']];
 const OSM = ['https://tile.openstreetmap.org/{z}/{x}/{y}.png', '&copy; OpenStreetMap contributors'];
 const TILES = { map: OSM, night: OSM, sat: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', 'Imagery &copy; Esri, Maxar'] };
 function loadGoogle() { // Google Maps via the official JS API inside Leaflet, only when config.js has a key
@@ -550,7 +580,7 @@ async function setMapType(t) {
   BASE?.remove(); BASE = layer.addTo(MAP); BASE.bringToBack?.();
 }
 const dirUrl = p => `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=walking`; // opens the Google Maps app on a phone
-const inCat = p => CAT === 'all' || (CAT === 'rides' ? !p.kind : p.kind === CAT);
+const inCat = p => CAT === 'all' || (CAT === 'rides' ? !p.kind : CAT === 'thrill' ? p.t === 3 : p.kind === CAT);
 function pinHTML(p, i, drop, live) {
   const sel = SEL === p.id ? 'sel' : '', lab = `<span class="pl">${esc(p.name)}</span>`;
   if (p.kind) return `<div class="fpin k-${p.kind} ${sel} ${drop ? 'drop' : ''}" style="--d:${i * 25}ms">${foodGlyph(p.kind)}</div>${lab}`;
@@ -569,7 +599,7 @@ function placeCard(p) {
   const a = away(p), isR = !p.kind, L2 = isR ? LIVE[p.park]?.map[p.id] : null;
   const st = !isR ? `<span class="muted">${KIND[p.kind]}</span>` : L2?.status === 'OPERATING' ? `<b class="ok">Open</b>${L2.wait != null ? ` · ${L2.wait} min wait` : ''}` : L2?.status ? `<b class="bad">${L2.status === 'REFURBISHMENT' ? 'Closed for repairs' : L2.status === 'DOWN' ? 'Stopped for now' : 'Closed'}</b>` : '<span class="muted">Waits load when the park opens</span>';
   return `<div class="pc-grab"></div><button class="icon-btn pc-x" data-pcx aria-label="Close">${icon('x')}</button>
-    <div class="pc-row"><div class="pc-main"><h2>${esc(p.name)}</h2><div class="pc-sub">${esc(isR ? p.type : p.land)} · ${PARKS[p.park].name}</div><div class="pc-stat">${st}</div>
+    <div class="pc-row"><div class="pc-main"><h2>${esc(p.name)}</h2><div class="pc-sub">${esc(isR ? p.type : p.land)} · ${PARKS[p.park].name}</div><div class="pc-stat">${st}</div>${isR ? `<div class="pc-tags">${heightTags(p)}</div>` : ''}
     ${a ? `<div class="pc-sub num">${a.txt} · ${a.walk}</div>` : ''}</div>${isR ? pic(p, 'thumb') : `<span class="fi k-${p.kind} big">${foodGlyph(p.kind)}</span>`}</div>
     <div class="pc-act"><a class="btn blue" href="${dirUrl(p)}" target="_blank" rel="noopener">${icon('directions')}Directions</a>${isR ? `<button class="btn ghost" data-ride="${p.id}">Details</button>` : ''}</div>
     <p class="pc-desc">${esc(isR ? (p.note || p.desc) : p.menu)}</p>`;
@@ -733,11 +763,13 @@ addEventListener('online', () => refresh(true)); addEventListener('offline', ren
 function fresh() { const v = $('#v-' + route().v); v.classList.add('fresh'); clearTimeout(fresh.t); fresh.t = setTimeout(() => v.classList.remove('fresh'), 900); }
 addEventListener('hashchange', () => { document.querySelectorAll('.view.fresh').forEach(x => x.classList.remove('fresh')); scrollTo(0, 0); fresh(); render(); refresh(); scrollTo(0, 0); });
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-tick],[data-geo],[data-sheet-park],[data-ride],[data-sort],[data-focus],[data-trail],[data-trailday],[data-del],[data-maptype],[data-cat],[data-goto],[data-pcx],#map-layers,#map-locate,#map-qx');
+  const t = e.target.closest('[data-tick],[data-geo],[data-sheet-park],[data-ride],[data-sort],[data-focus],[data-trail],[data-trailday],[data-del],[data-maptype],[data-skip],[data-rf],[data-cat],[data-goto],[data-pcx],#map-layers,#map-locate,#map-qx');
   if (!t) return;
   if (t.dataset.trail) { TRAIL_DAY = t.dataset.trail; FIT_TRAIL = true; vMap(); return; }
   if (t.dataset.trailday) { TRAIL_DAY = t.dataset.trailday; FIT_TRAIL = true; return; } // the link then opens the map
   if (t.dataset.maptype) { setMapType(t.dataset.maptype); $('#layers').hidden = true; return; }
+  if (t.dataset.skip) { const k = t.dataset.date + '|' + t.dataset.skip, i = SKIP.indexOf(k); i < 0 ? SKIP.push(k) : SKIP.splice(i, 1); save('wdw.skip', SKIP); render(); return; }
+  if (t.dataset.rf) { DIR.f = t.dataset.rf; render(); return; }
   if (t.dataset.cat) { CAT = t.dataset.cat; drawCats(); if (SEL && !inCat(PLACE[SEL])) { SEL = null; showCard(); } drawPlaces(false); return; }
   if (t.dataset.goto) { goPlace(t.dataset.goto); return; }
   if ('pcx' in t.dataset) { clearSel(); return; }

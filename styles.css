@@ -142,7 +142,7 @@ select.parksel { background: var(--s2); color: var(--t1); border: 1px solid var(
 
 /* ride rows */
 .rides { list-style: none; margin: 0; padding: 0; }
-.ride { display: grid; grid-template-columns: 44px 1fr auto; gap: 8px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.ride { display: grid; grid-template-columns: 44px 1fr auto auto; gap: 8px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
 .ride:first-child { border-top: 0; }
 .tick { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line2); background: none; display: grid; place-items: center; color: transparent; transition: background-color .15s, border-color .15s, color .15s; }
 .tick .i { width: 16px; height: 16px; stroke-width: 2; }
@@ -586,3 +586,12 @@ body.has-card .fab { display: none; }
 .leaflet-control-attribution a { color: #1a56c4 !important; }
 .tiles.night { filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6); }
 #map-qx[hidden] { display: none; }
+
+/* skipped rides stay on the list, struck through */
+.ride.skipped .rn, .ride.skipped .rm { text-decoration: line-through; color: var(--t3); }
+.ride.skipped .pic, .ride.skipped .wait { opacity: .4; }
+.skip { flex: none; align-self: center; border: 0; background: none; color: var(--t3); font-size: 13px; padding: 8px; border-radius: 8px; text-decoration: underline; text-underline-offset: 3px; }
+.skip:hover, .ride.skipped .skip { color: var(--t1); }
+.tag.off { color: var(--r); border-color: rgba(236, 106, 94, .35); }
+.pc-tags:empty { display: none; }
+.dir-tools[hidden], .rgrid[hidden] { display: none; }
