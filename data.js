@@ -146,20 +146,21 @@ const DAYS=[
  },
  {
   "date": "2026-12-18",
-  "park": "ak",
-  "title": "Animal Kingdom, visit 1: Avatar Flight of Passage first",
+  "park": "hs",
+  "title": "Hollywood Studios, visit 1: Mickey & Minnie's Runaway Railway first",
   "rides": [
-   "24cf863c-b6ba-4826-a056-0b698989cbf7",
-   "64a6915f-a835-4226-ba5c-8389fc4cade3",
-   "d5dfc051-f951-40ac-8774-3e9961331ab9",
-   "1a8ea967-229a-42a0-8290-59b036c84e14",
-   "e7976e25-4322-4587-8ded-fb1d9dcbb83c",
-   "4f391f0e-52be-4f9d-99d6-b3ae0373b43c",
-   "1b15c77b-0311-4171-8e59-7f38e6d60754"
+   "6e118e37-5002-408d-9d88-0b5d9cdb5d14",
+   "20b5daa8-e1ea-436f-830c-2d7d18d929b5",
+   "34c4916b-989b-4ff1-a7e3-a6a846a3484f",
+   "3b290419-8ca2-44bc-a710-a6c83fca76ec",
+   "1a2e70d9-50d5-4140-b69e-799e950f7d18",
+   "d56506e2-6ad3-443a-8065-fea37987248d",
+   "399aa0a1-98e2-4d2b-b297-2b451e9665e1"
   ],
   "steps": [
-   "Early Entry 7:36 am. Rides in this order: Avatar Flight of Passage (about 32 min wait), Expedition Everest - Legend of the Forbidden Mountain (about 40 min wait), Bluey's Wild World at Conservation Station (about 25 min wait), Maharajah Jungle Trek, Gorilla Falls Exploration Trail",
-   "After lunch, slow down: Wildlife Express Train (about 15 min wait), Zootopia: Better Zoogether!, then a show or a rest",
+   "Early Entry 8:02 am. Rides in this order: Mickey & Minnie's Runaway Railway (about 15 min wait), Toy Story Mania!, Millennium Falcon: Smugglers Run (about 20 min wait), Star Tours – The Adventures Continue (about 19 min wait), Star Wars: Rise of the Resistance (about 65 min wait)",
+   "After lunch, slow down: Alien Swirling Saucers (about 40 min wait), then a show or a rest",
+   "After Fantasmic, the Sunset Boulevard lines are short: Slinky Dog Dash (about 40 min wait)",
    "Afternoon back at the hotel pool, early dinner, early bed"
   ],
   "xmas": [
@@ -200,38 +201,31 @@ const DAYS=[
    "2a55aee6"
   ],
   "at": {
-   "24cf863c-b6ba-4826-a056-0b698989cbf7": "07:36",
-   "64a6915f-a835-4226-ba5c-8389fc4cade3": "08:28",
-   "d5dfc051-f951-40ac-8774-3e9961331ab9": "09:29",
-   "1a8ea967-229a-42a0-8290-59b036c84e14": "10:34",
-   "e7976e25-4322-4587-8ded-fb1d9dcbb83c": "11:13",
-   "4f391f0e-52be-4f9d-99d6-b3ae0373b43c": "13:01",
-   "1b15c77b-0311-4171-8e59-7f38e6d60754": "13:45"
+   "6e118e37-5002-408d-9d88-0b5d9cdb5d14": "08:02",
+   "20b5daa8-e1ea-436f-830c-2d7d18d929b5": "08:29",
+   "34c4916b-989b-4ff1-a7e3-a6a846a3484f": "08:49",
+   "3b290419-8ca2-44bc-a710-a6c83fca76ec": "09:24",
+   "1a2e70d9-50d5-4140-b69e-799e950f7d18": "09:55",
+   "d56506e2-6ad3-443a-8065-fea37987248d": "13:04",
+   "399aa0a1-98e2-4d2b-b297-2b451e9665e1": "19:28"
   }
  },
  {
   "date": "2026-12-19",
-  "park": "mk",
-  "title": "Magic Kingdom, visit 1: TRON Lightcycle / Run first",
+  "park": "hs",
+  "title": "Hollywood Studios, visit 2: Slinky Dog Dash first",
   "rides": [
-   "5a43d1a7-ad53-4d25-abfe-25625f0da304",
-   "72c7343a-f7fb-4f66-95df-c91016de7338",
-   "de3309ca-97d5-4211-bffe-739fed47e92f",
-   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d",
-   "f5aad2d4-a419-4384-bd9a-42f86385c750",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c",
-   "f163ddcd-43e1-488d-8276-2381c1db0a39",
-   "ffcfeaa2-1416-4920-a1ed-543c1a1695c4",
-   "d9d12438-d999-4482-894b-8955fdb20ccf",
-   "0aae716c-af13-4439-b638-d75fb1649df3",
-   "96455de6-f4f1-403c-9391-bf8396979149",
-   "890fa430-89c0-4a3f-96c9-11597888005e",
-   "2551a77d-023f-4ab1-9a19-8afec0190f39"
+   "399aa0a1-98e2-4d2b-b297-2b451e9665e1",
+   "20b5daa8-e1ea-436f-830c-2d7d18d929b5",
+   "34c4916b-989b-4ff1-a7e3-a6a846a3484f",
+   "1a2e70d9-50d5-4140-b69e-799e950f7d18",
+   "d56506e2-6ad3-443a-8065-fea37987248d",
+   "6f6998e8-a629-412c-b964-2cb06af8e26b",
+   "3b290419-8ca2-44bc-a710-a6c83fca76ec"
   ],
   "steps": [
-   "Early Entry 7:37 am. Rides in this order: TRON Lightcycle / Run (about 22 min wait), Buzz Lightyear's Space Ranger Spin, Big Thunder Mountain Railroad (about 25 min wait), Pirates of the Caribbean (about 24 min wait), \"it's a small world\" (about 26 min wait), Seven Dwarfs Mine Train, Tomorrowland Speedway (about 32 min wait)",
-   "After lunch, slow down: Tomorrowland Transit Authority PeopleMover (about 21 min wait), Astro Orbiter (about 33 min wait), Mad Tea Party (about 32 min wait), then a show or a rest",
-   "Evening, before the show: The Magic Carpets of Aladdin (about 32 min wait), Dumbo the Flying Elephant (about 39 min wait), Haunted Mansion (about 37 min wait)",
+   "Early Entry 8:06 am. Rides in this order: Slinky Dog Dash (about 25 min wait), Toy Story Mania!, Millennium Falcon: Smugglers Run (about 22 min wait), Star Wars: Rise of the Resistance (about 66 min wait), Alien Swirling Saucers (about 47 min wait)",
+   "After lunch, slow down: The Twilight Zone Tower of Terror (about 48 min wait), Star Tours – The Adventures Continue (about 20 min wait), then a show or a rest",
    "Midday break at the hotel (bus back), return around 4pm"
   ],
   "xmas": [
@@ -288,39 +282,38 @@ const DAYS=[
    "22b78ed9"
   ],
   "at": {
-   "5a43d1a7-ad53-4d25-abfe-25625f0da304": "07:37",
-   "72c7343a-f7fb-4f66-95df-c91016de7338": "08:09",
-   "de3309ca-97d5-4211-bffe-739fed47e92f": "08:37",
-   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d": "09:13",
-   "f5aad2d4-a419-4384-bd9a-42f86385c750": "09:57",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c": "10:39",
-   "f163ddcd-43e1-488d-8276-2381c1db0a39": "10:59",
-   "ffcfeaa2-1416-4920-a1ed-543c1a1695c4": "13:03",
-   "d9d12438-d999-4482-894b-8955fdb20ccf": "13:37",
-   "0aae716c-af13-4439-b638-d75fb1649df3": "14:20",
-   "96455de6-f4f1-403c-9391-bf8396979149": "16:47",
-   "890fa430-89c0-4a3f-96c9-11597888005e": "17:34",
-   "2551a77d-023f-4ab1-9a19-8afec0190f39": "18:26"
+   "399aa0a1-98e2-4d2b-b297-2b451e9665e1": "08:06",
+   "20b5daa8-e1ea-436f-830c-2d7d18d929b5": "08:40",
+   "34c4916b-989b-4ff1-a7e3-a6a846a3484f": "09:01",
+   "1a2e70d9-50d5-4140-b69e-799e950f7d18": "09:35",
+   "d56506e2-6ad3-443a-8065-fea37987248d": "10:54",
+   "6f6998e8-a629-412c-b964-2cb06af8e26b": "13:10",
+   "3b290419-8ca2-44bc-a710-a6c83fca76ec": "14:13"
   }
  },
  {
   "date": "2026-12-20",
-  "park": "hs",
-  "title": "Hollywood Studios, visit 1: Slinky Dog Dash first",
+  "park": "ep",
+  "title": "EPCOT, visit 1: Remy's Ratatouille Adventure first",
   "rides": [
-   "399aa0a1-98e2-4d2b-b297-2b451e9665e1",
-   "34c4916b-989b-4ff1-a7e3-a6a846a3484f",
-   "d56506e2-6ad3-443a-8065-fea37987248d",
-   "20b5daa8-e1ea-436f-830c-2d7d18d929b5",
-   "6e118e37-5002-408d-9d88-0b5d9cdb5d14",
-   "3b290419-8ca2-44bc-a710-a6c83fca76ec",
-   "1a2e70d9-50d5-4140-b69e-799e950f7d18",
-   "e516f303-e82d-4fd3-8fbf-8e6ab624cf89"
+   "1e735ffb-4868-47f1-b2cd-2ac1156cd5f0",
+   "8d7ccdb1-a22b-4e26-8dc8-65b1938ed5f0",
+   "22f48b73-01df-460e-8969-9eb2b4ae836c",
+   "37ae57c5-feaf-4e47-8f27-4b385be200f0",
+   "75449e85-c410-4cef-a368-9d2ea5d52b58",
+   "57acb522-a6fc-4aa4-a80e-21f21f317250",
+   "fb076275-0570-4d62-b2a9-4d6515130fa3",
+   "35ed719b-f7f0-488f-8346-4fbf8055d373",
+   "61fb49f8-e62f-4e1c-ae0e-8ab9929037bc",
+   "1f542745-cda1-4786-a536-5fff373e5964",
+   "8c8cd77d-97f6-4309-b285-42aad90e9f15",
+   "81b15dfd-cf6a-466f-be59-3dd65d2a2807"
   ],
   "steps": [
-   "Early Entry 8:36 am. Rides in this order: Slinky Dog Dash (about 24 min wait), Millennium Falcon: Smugglers Run (about 27 min wait), Alien Swirling Saucers (about 39 min wait), Toy Story Mania! (about 48 min wait)",
-   "After lunch, slow down: Mickey & Minnie's Runaway Railway (about 55 min wait), Star Tours – The Adventures Continue (about 19 min wait), then a show or a rest",
-   "After Fantasmic, the Sunset Boulevard lines are short: Star Wars: Rise of the Resistance (about 21 min wait), Rock 'n' Roller Coaster Starring The Muppets (about 22 min wait)"
+   "Early Entry 8:40 am. Rides in this order: Remy's Ratatouille Adventure (about 16 min wait), Frozen Ever After (about 60 min wait), Gran Fiesta Tour Starring The Three Caballeros, Test Track",
+   "After lunch, slow down: Journey Into Imagination With Figment (about 20 min wait), Turtle Talk With Crush (about 20 min wait), The Seas with Nemo & Friends (about 20 min wait), then a show or a rest",
+   "Evening, before the show: Disney and Pixar Short Film Festival (about 25 min wait), Canada Far and Wide in Circle-Vision 360 (about 15 min wait), The American Adventure, Beauty and the Beast Sing-Along",
+   "After Fantasmic, the Sunset Boulevard lines are short: Soarin' Across America (about 22 min wait)"
   ],
   "xmas": [
    "Sunset Seasons Greetings: holiday projections on Tower of Terror after dark",
@@ -367,31 +360,36 @@ const DAYS=[
    "42328c39"
   ],
   "at": {
-   "399aa0a1-98e2-4d2b-b297-2b451e9665e1": "08:36",
-   "34c4916b-989b-4ff1-a7e3-a6a846a3484f": "09:12",
-   "d56506e2-6ad3-443a-8065-fea37987248d": "09:51",
-   "20b5daa8-e1ea-436f-830c-2d7d18d929b5": "10:38",
-   "6e118e37-5002-408d-9d88-0b5d9cdb5d14": "13:02",
-   "3b290419-8ca2-44bc-a710-a6c83fca76ec": "14:11",
-   "1a2e70d9-50d5-4140-b69e-799e950f7d18": "19:29",
-   "e516f303-e82d-4fd3-8fbf-8e6ab624cf89": "20:10"
+   "1e735ffb-4868-47f1-b2cd-2ac1156cd5f0": "08:40",
+   "8d7ccdb1-a22b-4e26-8dc8-65b1938ed5f0": "09:21",
+   "22f48b73-01df-460e-8969-9eb2b4ae836c": "10:36",
+   "37ae57c5-feaf-4e47-8f27-4b385be200f0": "11:05",
+   "75449e85-c410-4cef-a368-9d2ea5d52b58": "13:07",
+   "57acb522-a6fc-4aa4-a80e-21f21f317250": "13:42",
+   "fb076275-0570-4d62-b2a9-4d6515130fa3": "14:26",
+   "35ed719b-f7f0-488f-8346-4fbf8055d373": "16:45",
+   "61fb49f8-e62f-4e1c-ae0e-8ab9929037bc": "17:30",
+   "1f542745-cda1-4786-a536-5fff373e5964": "18:13",
+   "8c8cd77d-97f6-4309-b285-42aad90e9f15": "18:50",
+   "81b15dfd-cf6a-466f-be59-3dd65d2a2807": "19:26"
   }
  },
  {
   "date": "2026-12-21",
   "park": "ep",
-  "title": "EPCOT, visit 1: Test Track first",
+  "title": "EPCOT, visit 2: Guardians of the Galaxy: Cosmic Rewind first",
   "rides": [
+   "e3549451-b284-453d-9c31-e3b1207abd79",
+   "fb076275-0570-4d62-b2a9-4d6515130fa3",
+   "480fde8f-fe58-4bfb-b3ab-052a39d4db7c",
    "37ae57c5-feaf-4e47-8f27-4b385be200f0",
-   "8d7ccdb1-a22b-4e26-8dc8-65b1938ed5f0",
-   "22f48b73-01df-460e-8969-9eb2b4ae836c",
-   "81b15dfd-cf6a-466f-be59-3dd65d2a2807",
-   "57acb522-a6fc-4aa4-a80e-21f21f317250",
-   "fb076275-0570-4d62-b2a9-4d6515130fa3"
+   "5b6475ad-4e9a-4793-b841-501aa382c9c0",
+   "dae68dee-dfba-4128-b594-6aa12add1070",
+   "81b15dfd-cf6a-466f-be59-3dd65d2a2807"
   ],
   "steps": [
-   "Early Entry 8:34 am. Rides in this order: Test Track (about 26 min wait), Frozen Ever After (about 66 min wait), Gran Fiesta Tour Starring The Three Caballeros, Soarin' Across America (about 33 min wait)",
-   "After lunch, slow down: Turtle Talk With Crush (about 22 min wait), The Seas with Nemo & Friends (about 23 min wait), then a show or a rest"
+   "Early Entry 8:37 am. Rides in this order: Guardians of the Galaxy: Cosmic Rewind (about 35 min wait), The Seas with Nemo & Friends (about 31 min wait), Spaceship Earth (about 26 min wait), Test Track, Mission: SPACE (about 27 min wait)",
+   "After lunch, slow down: Journey of Water, Inspired by Moana, Soarin' Across America (about 47 min wait), then a show or a rest"
   ],
   "xmas": [
    "Candlelight Processional at America Gardens Theatre, 16:45, 18:30 and 20:00",
@@ -445,26 +443,28 @@ const DAYS=[
    "3dbf1ff2"
   ],
   "at": {
-   "37ae57c5-feaf-4e47-8f27-4b385be200f0": "08:34",
-   "8d7ccdb1-a22b-4e26-8dc8-65b1938ed5f0": "09:15",
-   "22f48b73-01df-460e-8969-9eb2b4ae836c": "10:37",
-   "81b15dfd-cf6a-466f-be59-3dd65d2a2807": "11:14",
-   "57acb522-a6fc-4aa4-a80e-21f21f317250": "13:04",
-   "fb076275-0570-4d62-b2a9-4d6515130fa3": "13:50"
+   "e3549451-b284-453d-9c31-e3b1207abd79": "08:37",
+   "fb076275-0570-4d62-b2a9-4d6515130fa3": "09:24",
+   "480fde8f-fe58-4bfb-b3ab-052a39d4db7c": "10:07",
+   "37ae57c5-feaf-4e47-8f27-4b385be200f0": "10:49",
+   "5b6475ad-4e9a-4793-b841-501aa382c9c0": "11:11",
+   "dae68dee-dfba-4128-b594-6aa12add1070": "13:06",
+   "81b15dfd-cf6a-466f-be59-3dd65d2a2807": "13:44"
   }
  },
  {
   "date": "2026-12-22",
   "park": "ak",
-  "title": "Animal Kingdom, visit 2: Na'vi River Journey first",
+  "title": "Animal Kingdom, visit 1: Na'vi River Journey first",
   "rides": [
    "7a5af3b7-9bc1-4962-92d0-3ea9c9ce35f0",
    "32e01181-9a5f-4936-8a77-0dace1de836c",
    "d5dfc051-f951-40ac-8774-3e9961331ab9",
+   "e7976e25-4322-4587-8ded-fb1d9dcbb83c",
    "64a6915f-a835-4226-ba5c-8389fc4cade3"
   ],
   "steps": [
-   "Early Entry 7:36 am. Rides in this order: Na'vi River Journey (about 18 min wait), Kilimanjaro Safaris (about 70 min wait), Bluey's Wild World at Conservation Station (about 31 min wait)",
+   "Early Entry 7:36 am. Rides in this order: Na'vi River Journey (about 18 min wait), Kilimanjaro Safaris (about 70 min wait), Bluey's Wild World at Conservation Station (about 31 min wait), Gorilla Falls Exploration Trail",
    "After lunch, slow down: Expedition Everest - Legend of the Forbidden Mountain (about 50 min wait), then a show or a rest",
    "Leave by about 1pm for the pool and a rest. This is the easy day, with Christmas Eve and Christmas Day next. Magic Kingdom closes at 6pm tonight for a ticketed party, so it is the one day to skip it"
   ],
@@ -510,30 +510,23 @@ const DAYS=[
    "7a5af3b7-9bc1-4962-92d0-3ea9c9ce35f0": "07:36",
    "32e01181-9a5f-4936-8a77-0dace1de836c": "08:16",
    "d5dfc051-f951-40ac-8774-3e9961331ab9": "10:05",
-   "64a6915f-a835-4226-ba5c-8389fc4cade3": "13:14"
+   "e7976e25-4322-4587-8ded-fb1d9dcbb83c": "11:17",
+   "64a6915f-a835-4226-ba5c-8389fc4cade3": "13:09"
   }
  },
  {
   "date": "2026-12-23",
-  "park": "mk",
-  "title": "Magic Kingdom, visit 2: Jingle Cruise first",
+  "park": "ak",
+  "title": "Animal Kingdom, visit 2: Avatar Flight of Passage first",
   "rides": [
-   "796b0a25-c51e-456e-9bb8-50a324e301b3",
-   "de3309ca-97d5-4211-bffe-739fed47e92f",
-   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d",
-   "86a41273-5f15-4b54-93b6-829f140e5161",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c",
-   "72c7343a-f7fb-4f66-95df-c91016de7338",
-   "f5aad2d4-a419-4384-bd9a-42f86385c750",
-   "f163ddcd-43e1-488d-8276-2381c1db0a39",
-   "7c5e1e02-3a44-4151-9005-44066d5ba1da",
-   "ffcfeaa2-1416-4920-a1ed-543c1a1695c4",
-   "e8f0b426-7645-4ea3-8b41-b94ae7091a41"
+   "24cf863c-b6ba-4826-a056-0b698989cbf7",
+   "d5dfc051-f951-40ac-8774-3e9961331ab9",
+   "1a8ea967-229a-42a0-8290-59b036c84e14",
+   "1b15c77b-0311-4171-8e59-7f38e6d60754"
   ],
   "steps": [
-   "Early Entry 7:34 am. Rides in this order: Jingle Cruise (about 22 min wait), Big Thunder Mountain Railroad (about 16 min wait), Pirates of the Caribbean (about 25 min wait), Peter Pan's Flight (about 59 min wait), Seven Dwarfs Mine Train, Buzz Lightyear's Space Ranger Spin (about 44 min wait)",
-   "After lunch, slow down: \"it's a small world\" (about 44 min wait), Tomorrowland Speedway (about 31 min wait), then a show or a rest",
-   "Evening, before the show: Mickey's PhilharMagic (about 20 min wait), Tomorrowland Transit Authority PeopleMover (about 31 min wait), Monsters, Inc. Laugh Floor",
+   "Early Entry 7:36 am. Rides in this order: Avatar Flight of Passage (about 39 min wait), Bluey's Wild World at Conservation Station (about 21 min wait)",
+   "After lunch, slow down: Maharajah Jungle Trek, Zootopia: Better Zoogether!, then a show or a rest",
    "Midday break, back for the evening"
   ],
   "xmas": [
@@ -587,35 +580,34 @@ const DAYS=[
    "22b78ed9"
   ],
   "at": {
-   "796b0a25-c51e-456e-9bb8-50a324e301b3": "07:34",
-   "de3309ca-97d5-4211-bffe-739fed47e92f": "08:14",
-   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d": "08:41",
-   "86a41273-5f15-4b54-93b6-829f140e5161": "09:25",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c": "10:37",
-   "72c7343a-f7fb-4f66-95df-c91016de7338": "11:01",
-   "f5aad2d4-a419-4384-bd9a-42f86385c750": "13:07",
-   "f163ddcd-43e1-488d-8276-2381c1db0a39": "14:10",
-   "7c5e1e02-3a44-4151-9005-44066d5ba1da": "16:44",
-   "ffcfeaa2-1416-4920-a1ed-543c1a1695c4": "17:28",
-   "e8f0b426-7645-4ea3-8b41-b94ae7091a41": "18:14"
+   "24cf863c-b6ba-4826-a056-0b698989cbf7": "07:36",
+   "d5dfc051-f951-40ac-8774-3e9961331ab9": "08:47",
+   "1a8ea967-229a-42a0-8290-59b036c84e14": "13:12",
+   "1b15c77b-0311-4171-8e59-7f38e6d60754": "13:51"
   }
  },
  {
   "date": "2026-12-24",
-  "park": "ep",
-  "title": "EPCOT, visit 2: Guardians of the Galaxy: Cosmic Rewind first",
+  "park": "mk",
+  "title": "Magic Kingdom, visit 1: Jingle Cruise first",
   "rides": [
-   "e3549451-b284-453d-9c31-e3b1207abd79",
-   "fb076275-0570-4d62-b2a9-4d6515130fa3",
-   "480fde8f-fe58-4bfb-b3ab-052a39d4db7c",
-   "81b15dfd-cf6a-466f-be59-3dd65d2a2807",
-   "75449e85-c410-4cef-a368-9d2ea5d52b58",
-   "dae68dee-dfba-4128-b594-6aa12add1070",
-   "5b6475ad-4e9a-4793-b841-501aa382c9c0"
+   "796b0a25-c51e-456e-9bb8-50a324e301b3",
+   "de3309ca-97d5-4211-bffe-739fed47e92f",
+   "2551a77d-023f-4ab1-9a19-8afec0190f39",
+   "86a41273-5f15-4b54-93b6-829f140e5161",
+   "9d4d5229-7142-44b6-b4fb-528920969a2c",
+   "72c7343a-f7fb-4f66-95df-c91016de7338",
+   "f163ddcd-43e1-488d-8276-2381c1db0a39",
+   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d",
+   "6fd1e225-53a0-4a80-a577-4bbc9a471075",
+   "30fe3c64-af71-4c66-a54b-aa61fd7af177",
+   "7c5e1e02-3a44-4151-9005-44066d5ba1da",
+   "f5aad2d4-a419-4384-bd9a-42f86385c750"
   ],
   "steps": [
-   "Early Entry 8:37 am. Rides in this order: Guardians of the Galaxy: Cosmic Rewind (about 38 min wait), The Seas with Nemo & Friends (about 35 min wait), Spaceship Earth (about 29 min wait), Soarin' Across America (about 36 min wait)",
-   "After lunch, slow down: Journey Into Imagination With Figment (about 24 min wait), Journey of Water, Inspired by Moana, Mission: SPACE (about 18 min wait), then a show or a rest"
+   "Early Entry 7:34 am. Rides in this order: Jingle Cruise (about 22 min wait), Big Thunder Mountain Railroad (about 20 min wait), Haunted Mansion (about 30 min wait), Peter Pan's Flight (about 57 min wait), Seven Dwarfs Mine Train, Buzz Lightyear's Space Ranger Spin (about 42 min wait)",
+   "After lunch, slow down: Tomorrowland Speedway (about 36 min wait), Pirates of the Caribbean (about 48 min wait), then a show or a rest",
+   "Evening, before the show: Walt Disney's Enchanted Tiki Room, Swiss Family Treehouse, Mickey's PhilharMagic (about 23 min wait), \"it's a small world\" (about 26 min wait)"
   ],
   "xmas": [
    "Candlelight Processional narrated by Jodi Benson, the voice of Ariel, on 24 and 25 Dec. Queues start hours early: go for the 16:45 show",
@@ -670,31 +662,42 @@ const DAYS=[
    "3dbf1ff2"
   ],
   "at": {
-   "e3549451-b284-453d-9c31-e3b1207abd79": "08:37",
-   "fb076275-0570-4d62-b2a9-4d6515130fa3": "09:27",
-   "480fde8f-fe58-4bfb-b3ab-052a39d4db7c": "10:15",
-   "81b15dfd-cf6a-466f-be59-3dd65d2a2807": "11:00",
-   "75449e85-c410-4cef-a368-9d2ea5d52b58": "13:02",
-   "dae68dee-dfba-4128-b594-6aa12add1070": "13:40",
-   "5b6475ad-4e9a-4793-b841-501aa382c9c0": "14:21"
+   "796b0a25-c51e-456e-9bb8-50a324e301b3": "07:34",
+   "de3309ca-97d5-4211-bffe-739fed47e92f": "08:13",
+   "2551a77d-023f-4ab1-9a19-8afec0190f39": "08:44",
+   "86a41273-5f15-4b54-93b6-829f140e5161": "09:26",
+   "9d4d5229-7142-44b6-b4fb-528920969a2c": "10:35",
+   "72c7343a-f7fb-4f66-95df-c91016de7338": "10:59",
+   "f163ddcd-43e1-488d-8276-2381c1db0a39": "13:02",
+   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d": "13:56",
+   "6fd1e225-53a0-4a80-a577-4bbc9a471075": "16:41",
+   "30fe3c64-af71-4c66-a54b-aa61fd7af177": "17:18",
+   "7c5e1e02-3a44-4151-9005-44066d5ba1da": "17:51",
+   "f5aad2d4-a419-4384-bd9a-42f86385c750": "18:33"
   }
  },
  {
   "date": "2026-12-25",
-  "park": "hs",
-  "title": "Hollywood Studios, visit 2: Slinky Dog Dash first",
+  "park": "mk",
+  "title": "Magic Kingdom, visit 2: TRON Lightcycle / Run first",
   "rides": [
-   "399aa0a1-98e2-4d2b-b297-2b451e9665e1",
-   "3b290419-8ca2-44bc-a710-a6c83fca76ec",
-   "20b5daa8-e1ea-436f-830c-2d7d18d929b5",
-   "d56506e2-6ad3-443a-8065-fea37987248d",
-   "34c4916b-989b-4ff1-a7e3-a6a846a3484f",
-   "1a2e70d9-50d5-4140-b69e-799e950f7d18"
+   "5a43d1a7-ad53-4d25-abfe-25625f0da304",
+   "72c7343a-f7fb-4f66-95df-c91016de7338",
+   "ffcfeaa2-1416-4920-a1ed-543c1a1695c4",
+   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d",
+   "f5aad2d4-a419-4384-bd9a-42f86385c750",
+   "9d4d5229-7142-44b6-b4fb-528920969a2c",
+   "f163ddcd-43e1-488d-8276-2381c1db0a39",
+   "0aae716c-af13-4439-b638-d75fb1649df3",
+   "d9d12438-d999-4482-894b-8955fdb20ccf",
+   "96455de6-f4f1-403c-9391-bf8396979149",
+   "e8f0b426-7645-4ea3-8b41-b94ae7091a41",
+   "890fa430-89c0-4a3f-96c9-11597888005e"
   ],
   "steps": [
-   "Early Entry 8:36 am. Rides in this order: Slinky Dog Dash (about 30 min wait), Star Tours – The Adventures Continue (about 23 min wait), Toy Story Mania! (about 56 min wait)",
-   "After lunch, slow down: Alien Swirling Saucers (about 50 min wait), then a show or a rest",
-   "After Fantasmic, the Sunset Boulevard lines are short: Millennium Falcon: Smugglers Run (about 15 min wait), Star Wars: Rise of the Resistance",
+   "Early Entry 7:37 am. Rides in this order: TRON Lightcycle / Run (about 26 min wait), Buzz Lightyear's Space Ranger Spin, Tomorrowland Transit Authority PeopleMover, Pirates of the Caribbean (about 28 min wait), \"it's a small world\" (about 31 min wait), Seven Dwarfs Mine Train, Tomorrowland Speedway (about 38 min wait)",
+   "After lunch, slow down: Mad Tea Party (about 38 min wait), Astro Orbiter (about 39 min wait), then a show or a rest",
+   "Evening, before the show: The Magic Carpets of Aladdin (about 38 min wait), Monsters, Inc. Laugh Floor (about 15 min wait), Dumbo the Flying Elephant (about 37 min wait)",
    "Presents at the hotel first. Christmas Day is the busiest day of the year"
   ],
   "xmas": [
@@ -740,12 +743,18 @@ const DAYS=[
    "42328c39"
   ],
   "at": {
-   "399aa0a1-98e2-4d2b-b297-2b451e9665e1": "08:36",
-   "3b290419-8ca2-44bc-a710-a6c83fca76ec": "09:20",
-   "20b5daa8-e1ea-436f-830c-2d7d18d929b5": "09:57",
-   "d56506e2-6ad3-443a-8065-fea37987248d": "13:02",
-   "34c4916b-989b-4ff1-a7e3-a6a846a3484f": "19:31",
-   "1a2e70d9-50d5-4140-b69e-799e950f7d18": "19:58"
+   "5a43d1a7-ad53-4d25-abfe-25625f0da304": "07:37",
+   "72c7343a-f7fb-4f66-95df-c91016de7338": "08:14",
+   "ffcfeaa2-1416-4920-a1ed-543c1a1695c4": "08:35",
+   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d": "09:10",
+   "f5aad2d4-a419-4384-bd9a-42f86385c750": "09:58",
+   "9d4d5229-7142-44b6-b4fb-528920969a2c": "10:45",
+   "f163ddcd-43e1-488d-8276-2381c1db0a39": "11:07",
+   "0aae716c-af13-4439-b638-d75fb1649df3": "13:02",
+   "d9d12438-d999-4482-894b-8955fdb20ccf": "13:49",
+   "96455de6-f4f1-403c-9391-bf8396979149": "16:48",
+   "e8f0b426-7645-4ea3-8b41-b94ae7091a41": "17:38",
+   "890fa430-89c0-4a3f-96c9-11597888005e": "18:21"
   }
  },
  {
@@ -758,12 +767,10 @@ const DAYS=[
    "de3309ca-97d5-4211-bffe-739fed47e92f",
    "352feb94-e52e-45eb-9c92-e4b44c6b1a9d",
    "3cba0cb4-e2a6-402c-93ee-c11ffcb127ef",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c",
-   "30fe3c64-af71-4c66-a54b-aa61fd7af177"
+   "9d4d5229-7142-44b6-b4fb-528920969a2c"
   ],
   "steps": [
-   "Early Entry 7:36 am. Rides in this order: Space Mountain (about 19 min wait), Buzz Lightyear's Space Ranger Spin, Big Thunder Mountain Railroad (about 29 min wait), Pirates of the Caribbean (about 32 min wait), Under the Sea - Journey of The Little Mermaid (about 44 min wait), Seven Dwarfs Mine Train",
-   "After lunch, slow down: Swiss Family Treehouse, then a show or a rest",
+   "Early Entry 7:36 am. Rides in this order: Space Mountain (about 19 min wait), Buzz Lightyear's Space Ranger Spin, Big Thunder Mountain Railroad (about 41 min wait), Pirates of the Caribbean (about 36 min wait), Under the Sea - Journey of The Little Mermaid (about 47 min wait), Seven Dwarfs Mine Train",
    "Long break in the afternoon"
   ],
   "xmas": [
@@ -811,24 +818,23 @@ const DAYS=[
   "at": {
    "b2260923-9315-40fd-9c6b-44dd811dbe64": "07:36",
    "72c7343a-f7fb-4f66-95df-c91016de7338": "08:04",
-   "de3309ca-97d5-4211-bffe-739fed47e92f": "08:31",
-   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d": "09:12",
-   "3cba0cb4-e2a6-402c-93ee-c11ffcb127ef": "10:07",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c": "11:02",
-   "30fe3c64-af71-4c66-a54b-aa61fd7af177": "13:06"
+   "de3309ca-97d5-4211-bffe-739fed47e92f": "08:32",
+   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d": "09:24",
+   "3cba0cb4-e2a6-402c-93ee-c11ffcb127ef": "10:23",
+   "9d4d5229-7142-44b6-b4fb-528920969a2c": "11:23"
   }
  },
  {
   "date": "2026-12-27",
   "park": "ep",
-  "title": "EPCOT, visit 3: Remy's Ratatouille Adventure first",
+  "title": "EPCOT, visit 3: Test Track first",
   "rides": [
-   "1e735ffb-4868-47f1-b2cd-2ac1156cd5f0",
-   "8c8cd77d-97f6-4309-b285-42aad90e9f15"
+   "37ae57c5-feaf-4e47-8f27-4b385be200f0",
+   "8d7ccdb1-a22b-4e26-8dc8-65b1938ed5f0"
   ],
   "steps": [
    "Check out of the hotel. Bell Services can hold the bags",
-   "From 9:40 am. Rides in this order: Remy's Ratatouille Adventure (about 73 min wait), Beauty and the Beast Sing-Along (about 19 min wait)",
+   "From 9:34 am. Rides in this order: Test Track, Frozen Ever After (about 75 min wait)",
    "Leave Disney by 16:30. Check-in closes at 19:45, 60 min before the flight",
    "20:45 VS92 to Heathrow, lands 09:50 on Mon 28 Dec"
   ],
@@ -857,13 +863,13 @@ const DAYS=[
   ],
   "shows": [],
   "at": {
-   "1e735ffb-4868-47f1-b2cd-2ac1156cd5f0": "09:40",
-   "8c8cd77d-97f6-4309-b285-42aad90e9f15": "11:05"
+   "37ae57c5-feaf-4e47-8f27-4b385be200f0": "09:34",
+   "8d7ccdb1-a22b-4e26-8dc8-65b1938ed5f0": "09:59"
   }
  }
 ];
 const PLAN_META={
-"at": "2026-12-12 15:16",
+"at": "2026-12-12 15:38",
 "from": "2026-12-18",
 "notes": []
 };

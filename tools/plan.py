@@ -162,6 +162,28 @@ def steps(date, pk, tl, base):
     if ev: out.append(f"Evening, before the show: {j(ev)}")
     if late: out.append(f"After Fantasmic, the Sunset Boulevard lines are short: {j(late)}")
     return out + base
+# ---- which park on which day: each park twice, the two days side by side, unless that costs us a big event or a short party-night day
+DAY_LIST = [f'2026-12-{d}' for d in range(18, 26)]
+GROUP = 6      # hours-equivalent bonus for each pair of back-to-back days in the same park (the family asked for parks grouped)
+CANDLE = 3     # EPCOT Candlelight Processional nights (21, 24, 25): a visit that lands on one is worth this much
+def day_quality(pk, date):  # useful hours that day, scaled down by the crowd, plus the event bonus
+    ee, op, cl = hours(pk, date)
+    q = (min(cl, 22 * 60) - ee) / 60 / CROWD[date[8:]]
+    if pk == 'ep' and date[8:] in ('21', '24', '25'): q += CANDLE
+    return q
+def park_order(days, frm):
+    D = {d['date']: d for d in days}
+    past = [D[d].get('park') for d in DAY_LIST if d < frm]
+    future = [d for d in DAY_LIST if d >= frm]
+    need = {pk: max(0, 2 - past.count(pk)) for pk in P}
+    best = None
+    for combo in itertools.product(P, repeat=len(future)):
+        if any(combo.count(pk) > need[pk] for pk in P): continue
+        seq = ([past[-1]] if past else []) + list(combo)
+        sc = sum(day_quality(pk, d) for pk, d in zip(combo, future)) + GROUP * sum(a == b for a, b in zip(seq, seq[1:]))
+        if best is None or sc > best[0]: best = (sc, combo)
+    print('park order:', list(zip([d[8:] for d in future], best[1])), round(best[0], 1))
+    return list(zip(future, best[1]))
 def main():
     if FROM > '2026-12-27': print('trip is over, nothing to plan'); return
     days = json.load(open('days.json'))
@@ -179,7 +201,7 @@ def main():
     allp = {pk: [r for r in RIDES if r['park'] == pk and usable(r)] for pk in P}
     pools = {pk: [r for r in allp[pk] if r['id'] not in done] for pk in P}
     reps = lambda pk: [dict(r, rep=True) for r in allp[pk] if r['k'] >= 4 and r['type'] not in SIT]
-    sched = [(d, pk) for d, pk in [('2026-12-18', 'ak'), ('2026-12-19', 'mk'), ('2026-12-20', 'hs'), ('2026-12-21', 'ep'), ('2026-12-22', 'ak'), ('2026-12-23', 'mk'), ('2026-12-24', 'ep'), ('2026-12-25', 'hs')] if d >= FROM]
+    sched = park_order(days, FROM)
     res, byp = {}, {}
     for d, pk in sched: byp.setdefault(pk, []).append(d)
     for pk, ds in byp.items():
