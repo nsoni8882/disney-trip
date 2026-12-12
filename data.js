@@ -380,19 +380,18 @@ const DAYS=[
  {
   "date": "2026-12-21",
   "park": "ep",
-  "title": "EPCOT, visit 1: Guardians of the Galaxy: Cosmic Rewind first",
+  "title": "EPCOT, visit 1: Test Track first",
   "rides": [
-   "e3549451-b284-453d-9c31-e3b1207abd79",
+   "37ae57c5-feaf-4e47-8f27-4b385be200f0",
    "8d7ccdb1-a22b-4e26-8dc8-65b1938ed5f0",
    "22f48b73-01df-460e-8969-9eb2b4ae836c",
-   "75449e85-c410-4cef-a368-9d2ea5d52b58",
    "81b15dfd-cf6a-466f-be59-3dd65d2a2807",
-   "fb076275-0570-4d62-b2a9-4d6515130fa3",
-   "5b6475ad-4e9a-4793-b841-501aa382c9c0"
+   "57acb522-a6fc-4aa4-a80e-21f21f317250",
+   "fb076275-0570-4d62-b2a9-4d6515130fa3"
   ],
   "steps": [
-   "Early Entry 8:37 am. Rides in this order: Guardians of the Galaxy: Cosmic Rewind (about 35 min wait), Frozen Ever After (about 66 min wait), Gran Fiesta Tour Starring The Three Caballeros (about 15 min wait), Journey Into Imagination With Figment (about 22 min wait)",
-   "After lunch, slow down: Soarin' Across America (about 37 min wait), The Seas with Nemo & Friends (about 23 min wait), Mission: SPACE (about 16 min wait), then a show or a rest"
+   "Early Entry 8:34 am. Rides in this order: Test Track (about 26 min wait), Frozen Ever After (about 66 min wait), Gran Fiesta Tour Starring The Three Caballeros, Soarin' Across America (about 33 min wait)",
+   "After lunch, slow down: Turtle Talk With Crush (about 22 min wait), The Seas with Nemo & Friends (about 23 min wait), then a show or a rest"
   ],
   "xmas": [
    "Candlelight Processional at America Gardens Theatre, 16:45, 18:30 and 20:00",
@@ -446,13 +445,12 @@ const DAYS=[
    "3dbf1ff2"
   ],
   "at": {
-   "e3549451-b284-453d-9c31-e3b1207abd79": "08:37",
-   "8d7ccdb1-a22b-4e26-8dc8-65b1938ed5f0": "09:27",
-   "22f48b73-01df-460e-8969-9eb2b4ae836c": "10:49",
-   "75449e85-c410-4cef-a368-9d2ea5d52b58": "11:25",
-   "81b15dfd-cf6a-466f-be59-3dd65d2a2807": "13:02",
-   "fb076275-0570-4d62-b2a9-4d6515130fa3": "13:52",
-   "5b6475ad-4e9a-4793-b841-501aa382c9c0": "14:32"
+   "37ae57c5-feaf-4e47-8f27-4b385be200f0": "08:34",
+   "8d7ccdb1-a22b-4e26-8dc8-65b1938ed5f0": "09:15",
+   "22f48b73-01df-460e-8969-9eb2b4ae836c": "10:37",
+   "81b15dfd-cf6a-466f-be59-3dd65d2a2807": "11:14",
+   "57acb522-a6fc-4aa4-a80e-21f21f317250": "13:04",
+   "fb076275-0570-4d62-b2a9-4d6515130fa3": "13:50"
   }
  },
  {
@@ -605,17 +603,19 @@ const DAYS=[
  {
   "date": "2026-12-24",
   "park": "ep",
-  "title": "EPCOT, visit 2: Test Track first",
+  "title": "EPCOT, visit 2: Guardians of the Galaxy: Cosmic Rewind first",
   "rides": [
-   "37ae57c5-feaf-4e47-8f27-4b385be200f0",
-   "1e735ffb-4868-47f1-b2cd-2ac1156cd5f0",
+   "e3549451-b284-453d-9c31-e3b1207abd79",
+   "fb076275-0570-4d62-b2a9-4d6515130fa3",
    "480fde8f-fe58-4bfb-b3ab-052a39d4db7c",
    "81b15dfd-cf6a-466f-be59-3dd65d2a2807",
-   "fb076275-0570-4d62-b2a9-4d6515130fa3"
+   "75449e85-c410-4cef-a368-9d2ea5d52b58",
+   "dae68dee-dfba-4128-b594-6aa12add1070",
+   "5b6475ad-4e9a-4793-b841-501aa382c9c0"
   ],
   "steps": [
-   "Early Entry 8:34 am. Rides in this order: Test Track (about 29 min wait), Remy's Ratatouille Adventure (about 69 min wait), Spaceship Earth (about 30 min wait)",
-   "After lunch, slow down: Soarin' Across America (about 40 min wait), The Seas with Nemo & Friends (about 24 min wait), then a show or a rest"
+   "Early Entry 8:37 am. Rides in this order: Guardians of the Galaxy: Cosmic Rewind (about 38 min wait), The Seas with Nemo & Friends (about 35 min wait), Spaceship Earth (about 29 min wait), Soarin' Across America (about 36 min wait)",
+   "After lunch, slow down: Journey Into Imagination With Figment (about 24 min wait), Journey of Water, Inspired by Moana, Mission: SPACE (about 18 min wait), then a show or a rest"
   ],
   "xmas": [
    "Candlelight Processional narrated by Jodi Benson, the voice of Ariel, on 24 and 25 Dec. Queues start hours early: go for the 16:45 show",
@@ -670,11 +670,13 @@ const DAYS=[
    "3dbf1ff2"
   ],
   "at": {
-   "37ae57c5-feaf-4e47-8f27-4b385be200f0": "08:34",
-   "1e735ffb-4868-47f1-b2cd-2ac1156cd5f0": "09:27",
-   "480fde8f-fe58-4bfb-b3ab-052a39d4db7c": "11:03",
-   "81b15dfd-cf6a-466f-be59-3dd65d2a2807": "13:07",
-   "fb076275-0570-4d62-b2a9-4d6515130fa3": "14:00"
+   "e3549451-b284-453d-9c31-e3b1207abd79": "08:37",
+   "fb076275-0570-4d62-b2a9-4d6515130fa3": "09:27",
+   "480fde8f-fe58-4bfb-b3ab-052a39d4db7c": "10:15",
+   "81b15dfd-cf6a-466f-be59-3dd65d2a2807": "11:00",
+   "75449e85-c410-4cef-a368-9d2ea5d52b58": "13:02",
+   "dae68dee-dfba-4128-b594-6aa12add1070": "13:40",
+   "5b6475ad-4e9a-4793-b841-501aa382c9c0": "14:21"
   }
  },
  {
@@ -819,15 +821,14 @@ const DAYS=[
  {
   "date": "2026-12-27",
   "park": "ep",
-  "title": "EPCOT, visit 3: Frozen Ever After first",
+  "title": "EPCOT, visit 3: Remy's Ratatouille Adventure first",
   "rides": [
-   "8d7ccdb1-a22b-4e26-8dc8-65b1938ed5f0",
-   "dae68dee-dfba-4128-b594-6aa12add1070",
-   "57acb522-a6fc-4aa4-a80e-21f21f317250"
+   "1e735ffb-4868-47f1-b2cd-2ac1156cd5f0",
+   "8c8cd77d-97f6-4309-b285-42aad90e9f15"
   ],
   "steps": [
    "Check out of the hotel. Bell Services can hold the bags",
-   "From 9:36 am. Rides in this order: Frozen Ever After (about 75 min wait), Journey of Water, Inspired by Moana, Turtle Talk With Crush (about 25 min wait)",
+   "From 9:40 am. Rides in this order: Remy's Ratatouille Adventure (about 73 min wait), Beauty and the Beast Sing-Along (about 19 min wait)",
    "Leave Disney by 16:30. Check-in closes at 19:45, 60 min before the flight",
    "20:45 VS92 to Heathrow, lands 09:50 on Mon 28 Dec"
   ],
@@ -856,14 +857,13 @@ const DAYS=[
   ],
   "shows": [],
   "at": {
-   "8d7ccdb1-a22b-4e26-8dc8-65b1938ed5f0": "09:36",
-   "dae68dee-dfba-4128-b594-6aa12add1070": "11:15",
-   "57acb522-a6fc-4aa4-a80e-21f21f317250": "11:52"
+   "1e735ffb-4868-47f1-b2cd-2ac1156cd5f0": "09:40",
+   "8c8cd77d-97f6-4309-b285-42aad90e9f15": "11:05"
   }
  }
 ];
 const PLAN_META={
-"at": "2026-12-12 15:14",
+"at": "2026-12-12 15:16",
 "from": "2026-12-18",
 "notes": []
 };

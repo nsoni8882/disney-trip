@@ -270,19 +270,18 @@
  {
   "date": "2026-12-21",
   "park": "ep",
-  "title": "EPCOT, visit 1: Guardians of the Galaxy: Cosmic Rewind first",
+  "title": "EPCOT, visit 1: Test Track first",
   "rides": [
-   "e3549451",
+   "37ae57c5",
    "8d7ccdb1",
    "22f48b73",
-   "75449e85",
    "81b15dfd",
-   "fb076275",
-   "5b6475ad"
+   "57acb522",
+   "fb076275"
   ],
   "steps": [
-   "Early Entry 8:37 am. Rides in this order: Guardians of the Galaxy: Cosmic Rewind (about 35 min wait), Frozen Ever After (about 66 min wait), Gran Fiesta Tour Starring The Three Caballeros (about 15 min wait), Journey Into Imagination With Figment (about 22 min wait)",
-   "After lunch, slow down: Soarin' Across America (about 37 min wait), The Seas with Nemo & Friends (about 23 min wait), Mission: SPACE (about 16 min wait), then a show or a rest"
+   "Early Entry 8:34 am. Rides in this order: Test Track (about 26 min wait), Frozen Ever After (about 66 min wait), Gran Fiesta Tour Starring The Three Caballeros, Soarin' Across America (about 33 min wait)",
+   "After lunch, slow down: Turtle Talk With Crush (about 22 min wait), The Seas with Nemo & Friends (about 23 min wait), then a show or a rest"
   ],
   "xmas": [
    "Candlelight Processional at America Gardens Theatre, 16:45, 18:30 and 20:00",
@@ -336,13 +335,12 @@
    "3dbf1ff2"
   ],
   "at": {
-   "e3549451": "08:37",
-   "8d7ccdb1": "09:27",
-   "22f48b73": "10:49",
-   "75449e85": "11:25",
-   "81b15dfd": "13:02",
-   "fb076275": "13:52",
-   "5b6475ad": "14:32"
+   "37ae57c5": "08:34",
+   "8d7ccdb1": "09:15",
+   "22f48b73": "10:37",
+   "81b15dfd": "11:14",
+   "57acb522": "13:04",
+   "fb076275": "13:50"
   }
  },
  {
@@ -495,17 +493,19 @@
  {
   "date": "2026-12-24",
   "park": "ep",
-  "title": "EPCOT, visit 2: Test Track first",
+  "title": "EPCOT, visit 2: Guardians of the Galaxy: Cosmic Rewind first",
   "rides": [
-   "37ae57c5",
-   "1e735ffb",
+   "e3549451",
+   "fb076275",
    "480fde8f",
    "81b15dfd",
-   "fb076275"
+   "75449e85",
+   "dae68dee",
+   "5b6475ad"
   ],
   "steps": [
-   "Early Entry 8:34 am. Rides in this order: Test Track (about 29 min wait), Remy's Ratatouille Adventure (about 69 min wait), Spaceship Earth (about 30 min wait)",
-   "After lunch, slow down: Soarin' Across America (about 40 min wait), The Seas with Nemo & Friends (about 24 min wait), then a show or a rest"
+   "Early Entry 8:37 am. Rides in this order: Guardians of the Galaxy: Cosmic Rewind (about 38 min wait), The Seas with Nemo & Friends (about 35 min wait), Spaceship Earth (about 29 min wait), Soarin' Across America (about 36 min wait)",
+   "After lunch, slow down: Journey Into Imagination With Figment (about 24 min wait), Journey of Water, Inspired by Moana, Mission: SPACE (about 18 min wait), then a show or a rest"
   ],
   "xmas": [
    "Candlelight Processional narrated by Jodi Benson, the voice of Ariel, on 24 and 25 Dec. Queues start hours early: go for the 16:45 show",
@@ -560,11 +560,13 @@
    "3dbf1ff2"
   ],
   "at": {
-   "37ae57c5": "08:34",
-   "1e735ffb": "09:27",
-   "480fde8f": "11:03",
-   "81b15dfd": "13:07",
-   "fb076275": "14:00"
+   "e3549451": "08:37",
+   "fb076275": "09:27",
+   "480fde8f": "10:15",
+   "81b15dfd": "11:00",
+   "75449e85": "13:02",
+   "dae68dee": "13:40",
+   "5b6475ad": "14:21"
   }
  },
  {
@@ -709,15 +711,14 @@
  {
   "date": "2026-12-27",
   "park": "ep",
-  "title": "EPCOT, visit 3: Frozen Ever After first",
+  "title": "EPCOT, visit 3: Remy's Ratatouille Adventure first",
   "rides": [
-   "8d7ccdb1",
-   "dae68dee",
-   "57acb522"
+   "1e735ffb",
+   "8c8cd77d"
   ],
   "steps": [
    "Check out of the hotel. Bell Services can hold the bags",
-   "From 9:36 am. Rides in this order: Frozen Ever After (about 75 min wait), Journey of Water, Inspired by Moana, Turtle Talk With Crush (about 25 min wait)",
+   "From 9:40 am. Rides in this order: Remy's Ratatouille Adventure (about 73 min wait), Beauty and the Beast Sing-Along (about 19 min wait)",
    "Leave Disney by 16:30. Check-in closes at 19:45, 60 min before the flight",
    "20:45 VS92 to Heathrow, lands 09:50 on Mon 28 Dec"
   ],
@@ -746,9 +747,8 @@
   ],
   "shows": [],
   "at": {
-   "8d7ccdb1": "09:36",
-   "dae68dee": "11:15",
-   "57acb522": "11:52"
+   "1e735ffb": "09:40",
+   "8c8cd77d": "11:05"
   }
  }
 ]
