@@ -301,7 +301,7 @@ function vMap(park) {
   const rides = RIDES.filter(r => r.park === mapPark), live = LIVE[mapPark]?.map || {};
   for (const r of rides) {
     const L2 = live[r.id], n = timesDone(r.id);
-    const c = !L2 || L2.status !== 'OPERATING' ? '#6c7588' : L2.wait == null || L2.wait < 20 ? '#6fcf97' : L2.wait < 45 ? '#e9c15a' : '#ec6a5e';
+    const c = !L2 || L2.status !== 'OPERATING' ? '#8089a0' : L2.wait == null || L2.wait < 20 ? '#6fcf97' : L2.wait < 45 ? '#e9c15a' : '#ec6a5e';
     L.circleMarker([r.lat, r.lng], { radius: 8, fillColor: c, fillOpacity: .95, color: n ? '#e8b64c' : '#0d1017', weight: n ? 3 : 2 })
       .bindPopup(`<div class="pop"><b>${esc(r.name)}</b><span class="muted">${L2?.status === 'OPERATING' ? (L2.wait != null ? `${L2.wait} min wait` : 'Open') : esc((L2?.status || 'No data').toLowerCase())}${r.h ? ` · ${r.h}in` : ''}${n ? ` · ridden ${n}x` : ''}</span><br><button class="btn small" data-tick="${r.id}" data-date="${orlandoDate()}">${icon('check')}We rode it</button></div>`)
       .addTo(LAYER);
