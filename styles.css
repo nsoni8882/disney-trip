@@ -588,6 +588,7 @@ body[data-v="trip"] .fab, body[data-v="journal"] .fab { display: none; }
 @media (min-width: 721px) { .pcard { right: auto; width: 380px; left: 12px; bottom: 12px; } .map-top { left: 12px; top: 12px; } }
 .pc-grab { width: 36px; height: 4px; border-radius: 2px; background: var(--line2); margin: 0 auto 4px; }
 .pc-x { position: absolute; top: 12px; right: 12px; }
+.pc-x .i { transition: transform var(--enter) var(--ease); } .pcard.mini .pc-x .i { transform: rotate(180deg); }
 .pc-row { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; padding-right: 28px; }
 .pc-main h2 { font: 500 20px/1.25 var(--sans); }
 .pc-sub { color: var(--t2); font-size: 13px; }

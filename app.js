@@ -633,7 +633,7 @@ function drawPlaces(drop) {
 function placeCard(p) {
   const a = away(p), isR = !p.kind && !p.show, L2 = isR ? LIVE[p.park]?.map[p.id] : null, sh = p.show ? showTimes(p, tripNow().phase === 'on' ? orlandoDate() : '').times : [];
   const st = p.show ? `<b class="ok">Free</b> · ${sh.length ? sh.slice(0, 4).join(' · ') : 'no times today'}` : !isR ? `<span class="muted">${KIND[p.kind]}</span>` : L2?.status === 'OPERATING' ? `<b class="ok">Open</b>${L2.wait != null ? ` · ${L2.wait} min wait` : ''}` : L2?.status ? `<b class="bad">${L2.status === 'REFURBISHMENT' ? 'Closed for repairs' : L2.status === 'DOWN' ? 'Stopped for now' : 'Closed'}</b>` : '<span class="muted">Waits load when the park opens</span>';
-  return `<div class="pc-grab"></div><button class="icon-btn pc-x" data-pcx aria-label="Close">${icon('x')}</button>
+  return `<div class="pc-grab"></div><button class="icon-btn pc-x" data-pcx aria-label="Minimise or expand">${icon('chev')}</button>
     <div class="pc-row"><div class="pc-main"><h2>${esc(p.name)}</h2><div class="pc-sub">${esc(p.show ? p.type : isR ? p.type : p.land)} · ${PARKS[p.park].name}</div><div class="pc-stat">${st}</div>${isR ? `<div class="pc-tags">${heightTags(p)}</div>` : ''}
     ${a ? `<div class="pc-sub num">${a.txt} · ${a.walk}</div>` : ''}</div>${isR ? pic(p, 'thumb') : p.show ? `<span class="fi k-sh big">${showGlyph()}</span>` : `<span class="fi k-${p.kind} big">${foodGlyph(p.kind)}</span>`}</div>
     <div class="pc-act"><a class="btn blue" href="${dirUrl(p)}" target="_blank" rel="noopener">${icon('directions')}Directions</a>${isR ? `<button class="btn ghost" data-ride="${p.id}">Details</button>` : p.show ? `<button class="btn ghost" data-show="${p.id}">Details</button>` : ''}</div>
@@ -652,7 +652,7 @@ function selectPlace(id, fly = true, mini = false) {
   drawPlaces(false); showCard(true, mini);
   if (fly) { const z = Math.max(MAP.getZoom() || 0, 17.5), pt = MAP.project([p.lat, p.lng], z).add([0, matchMedia('(min-width:721px)').matches ? 0 : 90]); MAP.setView(MAP.unproject(pt, z), z, { animate: true }); }
 }
-const clearSel = () => { if (!SEL) return; SEL = null; showCard(); drawPlaces(false); };
+const minCard = (on = true) => $('#pcard').classList.toggle('mini', on); // never closes, so the place is never lost
 function drawCats() { $('#map-cats').innerHTML = CATS.map(([k, n]) => `<button class="gchip ${k === CAT ? 'on' : ''}" data-cat="${k}">${n}</button>`).join(''); }
 function vMap(park) {
   mapPark = PARKS[park] ? park : mapPark || activePark();
@@ -667,7 +667,7 @@ function vMap(park) {
     LAYER = L.layerGroup().addTo(MAP);
     drawCats();
     const lab = () => $('#map').classList.toggle('labels', MAP.getZoom() >= 17); // names show once zoomed in, like Google
-    MAP.on('zoomend', lab); MAP.on('click', clearSel); lab();
+    MAP.on('zoomend', lab); MAP.on('click', () => minCard()); lab();
   }
   if (SEL && PLACE[SEL].park !== mapPark) { SEL = null; showCard(); }
   MAP.invalidateSize(); // the view was just shown; size must be right before any fitBounds below
@@ -809,7 +809,7 @@ document.addEventListener('click', async e => {
   location.reload();
 });
 document.addEventListener('click', e => {
-  const mc = e.target.closest('.pcard.mini'); if (mc && !e.target.closest('a,button')) { mc.classList.remove('mini'); return; }
+  const mc = e.target.closest('.pcard.mini'); if (mc && !e.target.closest('a,button')) { minCard(false); return; }
   const t = e.target.closest('[data-tick],[data-geo],[data-sheet-park],[data-ride],[data-sort],[data-focus],[data-trail],[data-trailday],[data-del],[data-maptype],[data-show],[data-skip],[data-rf],[data-cat],[data-goto],[data-pcx],#map-layers,#map-locate,#map-qx');
   if (!t) return;
   if (t.dataset.trail) { TRAIL_DAY = t.dataset.trail; FIT_TRAIL = true; vMap(); return; }
@@ -820,7 +820,7 @@ document.addEventListener('click', e => {
   if (t.dataset.rf) { DIR.f = t.dataset.rf; render(); return; }
   if (t.dataset.cat) { CAT = t.dataset.cat; drawCats(); if (SEL && !inCat(PLACE[SEL])) { SEL = null; showCard(); } drawPlaces(false); return; }
   if (t.dataset.goto) { goPlace(t.dataset.goto); return; }
-  if ('pcx' in t.dataset) { clearSel(); return; }
+  if ('pcx' in t.dataset) { minCard(!$('#pcard').classList.contains('mini')); return; }
   if (t.id === 'map-layers') { $('#layers').hidden = !$('#layers').hidden; return; }
   if (t.id === 'map-qx') { $('#map-q').value = ''; mapSearch(); return; }
   if (t.id === 'map-locate') { if (POS && MAP) MAP.flyTo([POS.lat, POS.lng], 18); else { LOCATE = true; startGeo(); } return; }
