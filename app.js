@@ -17,8 +17,6 @@ let OVR = load('wdw.park', {});          // {date: park|'none'}
 let CHECK = load('wdw.check', {});
 let SKIP = load('wdw.skip', []);          // ['date|rideId'] skipped that day, shown struck through
 const skipped = (id, date) => !!date && SKIP.includes(date + '|' + id);
-const CM = { Elysia: 122, Mason: 136 };   // heights in cm
-const hcm = r => r.h * 2.54;
 
 const orlandoDate = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(d);
 const fmtDay = (iso, o = { weekday: 'short', day: 'numeric', month: 'short' }) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' });
@@ -230,11 +228,11 @@ const TICKETED = /jollywood|very merry/i;
 function vShows(park, max = 10) {
   const sh = LIVE[park]?.shows; if (!sh) return '<p class="sec">Loading show times</p>';
   const now = new Date().toISOString();
-  const rows = sh.map(x => ({ ...x, next: x.times.find(t => new Date(t).toISOString() >= now) })).filter(x => x.next)
+  const rows = sh.map(x => ({ ...x, next: x.times.find(t => new Date(t).toISOString() >= now) })).filter(x => x.next && !TICKETED.test(x.name))
     .sort((a, b) => a.next.localeCompare(b.next));
   if (!rows.length) return '<p class="sec">No more shows today.</p>';
   return `<ul class="shows">${rows.slice(0, max).map((x, i) => `<li class="rise" style="--i:${i}"><span class="st num">${hhmm(x.next)}</span>
-    <span class="sn">${esc(x.name)}${XMAS.test(x.name) ? ' <span class="tag xm">Christmas</span>' : ''}${TICKETED.test(x.name) ? ' <span class="tag">Party ticket only</span>' : ''}
+    <span class="sn">${esc(x.name)}${XMAS.test(x.name) ? ' <span class="tag xm">Christmas</span>' : ''}
     ${x.times.length > 1 ? `<small class="muted num">${x.times.filter(t => new Date(t).toISOString() >= now).slice(1, max > 10 ? 12 : 4).map(hhmm).join(' · ')}</small>` : ''}</span></li>`).join('')}</ul>`;
 }
 const isClosed = r => ['REFURBISHMENT', 'DOWN'].includes(LIVE[r.park]?.map[r.id]?.status);
@@ -265,8 +263,7 @@ function rideRow(r, date) {
 }
 // Height rules: Elysia 122cm, Mason 136cm. Says so plainly when a ride is out of reach for a child
 function heightTags(r) {
-  const e = hcm(r) <= CM.Elysia, m = hcm(r) <= CM.Mason;
-  return !m ? '<span class="tag off">Neither child can ride, too short</span>' : !e ? '<span class="tag off">Elysia cannot ride, too short. Mason can</span>' : r.h >= 47 ? '<span class="tag">Elysia only just fits, get measured first</span>' : '';
+  return r.h >= 47 ? '<span class="tag">Elysia only just fits, get measured first</span>' : '';
 }
 function plan(date) {
   const park = parkFor(date), d = DAY[date];
@@ -335,7 +332,7 @@ function vToday() {
       <div class="pick-body"><h2>${esc(p.r.name)}</h2><div class="why">${esc(p.why)}</div>
       ${i ? '' : `<div class="act"><button class="btn gold small" data-tick="${p.r.id}" data-date="${orlandoDate()}">${icon('check')}We rode it</button><button class="btn ghost small" data-ride="${p.r.id}">What is it</button></div>`}</div>
       <div class="big">${p.wait == null ? '<b>Open</b>' : `<b>${num('p' + p.r.id, p.wait)}</b><small>min wait</small>`}</div></div>`).join('') + '</div>';
-  h += `<p class="foot">Picks weigh live wait, walking distance${POS ? '' : ' (turn on location)'}, what the kids will like, and what you have not ridden yet. Every ride suits both kids by height (Elysia 122cm, Mason 136cm).</p></div>`;
+  h += `<p class="foot">Picks weigh live wait, walking distance${POS ? '' : ' (turn on location)'}, what the kids will like, and what you have not ridden yet.</p></div>`;
   // weather and shows share the right-hand column
   h += '<div class="stack"><div class="card"><div class="label">Weather at Disney</div>';
   if (!wx) h += '<p class="sec">Loading</p>';
@@ -418,7 +415,6 @@ const TODO = [ // [key, text, link, link label, due ISO (UK time) or null]
   ['phone', 'US data on both phones (roaming or eSIM) for live waits and the map in the parks', null, null, null],
   ['power', 'US plug adapters and power banks', null, null, null],
   ['layers', 'Warm layers and ponchos. December evenings in Orlando can drop to single figures', null, null, null],
-  ['mpc', 'Optional: the Mobile Passport Control app can speed up arrival at Orlando if you have been to the USA before on an ESTA', 'https://www.cbp.gov/travel/us-citizens/mobile-passport-control', 'About MPC', null],
 ];
 const OUT = [['Thu 17 Dec, UK time'], ['10:15', 'Village Cars picks you up at home', 'About 1 hour 15 to Heathrow'], ['11:30', 'Arrive Heathrow Terminal 3. Check-in desks open', '3 hours before'],
   ['13:30', 'Check-in and bag drop close', '60 minutes before'], ['14:30', 'VS91 departs for Orlando', 'About 9 hours 40'], ['Orlando time'], ['19:10', 'Land at Orlando (MCO)', 'Passport control, then bags'],
@@ -482,7 +478,6 @@ function vTrip() {
       <dt>Airport shuttle</dt><dd>Mears Connect: $16 per adult and $13 per child (3 to 9) each way. $58 each way, about $116 return for four. Uber is similar</dd>
       <dt>Lightning Lane Multi Pass</dt><dd>$17 to $39 per person per day, so $68 to $156 a day for four. For the 3 busiest days (23, 25, 26 Dec) that is $204 to $468</dd>
       <dt>Single Pass, optional</dt><dd>TRON about $24 and Rise of the Resistance about $25 per person. For four: about $96 and $100</dd>
-      <dt>Party, not planned</dt><dd>Jollywood Nights at Hollywood Studios: $169 to $199 adult, $10 less for ages 3 to 9. For four: $656 to $776 plus tax. Day guests leave at 19:00 on party nights. Mickey's Very Merry Christmas Party is sold out</dd>
       <dt>Sit-down meals</dt><dd>Not on your dining plan. Pay the menu price in the app plus an 18 to 20% tip</dd>
       <dt>Likely total</dt><dd><b>$320 to $584</b> for shuttle plus 3 Multi Pass days. Add about $196 for both Single Passes</dd></dl>
     <p class="foot">Prices come from Disney and ticket-site listings and change by date. Check the Disney app before buying.</p></div>
@@ -512,10 +507,10 @@ function vTrip() {
 
 // ---------- ride directory ----------
 const DIR = { sort: 'near', notyet: false, f: 'all' };
-const RF = [['all', 'All rides'], ['shows', 'Shows'], ['elysia', 'Elysia cannot'], ['both', 'Neither can'], ['fits', 'Only just fits'], ['thrill', 'Big thrills']];
-const rfPass = { all: () => true, shows: () => true, elysia: r => hcm(r) > CM.Elysia && hcm(r) <= CM.Mason, both: r => hcm(r) > CM.Mason, fits: r => r.h >= 47 && hcm(r) <= CM.Elysia, thrill: r => r.t === 3 };
+const RF = [['all', 'All rides'], ['shows', 'Shows'], ['fits', 'Only just fits'], ['thrill', 'Big thrills']];
+const rfPass = { all: () => true, shows: () => true, fits: r => r.h >= 47, thrill: r => r.t === 3 };
 function showsAll(park) { // every park's remaining shows today with all times, so any can be chosen
-  return (park === 'all' ? Object.keys(PARKS) : [park]).map(p => `<div class="card"><div class="label"><span>${PARKS[p].name}</span><span class="muted">Remaining today</span></div>${vShows(p, 40)}</div>`).join('') + '<p class="foot">Shows need no extra ticket unless marked Party ticket only. Arrive 15 to 30 minutes early for a good seat.</p>';
+  return (park === 'all' ? Object.keys(PARKS) : [park]).map(p => `<div class="card"><div class="label"><span>${PARKS[p].name}</span><span class="muted">Remaining today</span></div>${vShows(p, 40)}</div>`).join('') + '<p class="foot">Shows need no extra ticket. Arrive 15 to 30 minutes early for a good seat.</p>';
 }
 function badge(r) {
   const L = LIVE[r.park]?.map[r.id];
@@ -538,7 +533,6 @@ function vRides(arg) {
     <div class="dir-tools" ${DIR.f === 'shows' ? 'hidden' : ''}><div class="seg">${seg('near', 'Nearest')}${seg('wait', 'Shortest wait')}${seg('name', 'A to Z')}</div>
       <label class="toggle"><input type="checkbox" data-notyet ${DIR.notyet ? 'checked' : ''}><span>Not ridden yet</span></label>
       ${POS ? '' : `<button class="btn ghost small" data-geo>${icon('locate')}Show distances</button>`}</div>
-    ${DIR.f === 'elysia' || DIR.f === 'both' ? `<p class="sec">${DIR.f === 'both' ? 'No ride at Disney World needs more than 48in and Mason is 53.5in, so none is out of reach for both children.' : 'No ride at Disney World needs more than 48in and Elysia is 48.03in, so none is out of her reach. If she measures under 48in on the day, the 48in rides become Elysia cannot, Mason can: see Only just fits.'}</p>` : ''}
     ${DIR.f === 'thrill' ? '<p class="sec">Rider Switch is free: one adult waits with the children, then swaps with the other without queuing again.</p>' : ''}
     <div class="rgrid" ${DIR.f === 'shows' ? 'hidden' : ''}>${list.map((r, i) => { const a = away(r), n = timesDone(r.id); return `<button class="rcard rise" style="--i:${i}" data-ride="${r.id}">
       ${pic(r, 'cover')}${badge(r)}${n ? `<span class="rdone">${icon('check')}${n}</span>` : ''}
@@ -553,13 +547,12 @@ function vRide(id) {
   const r = RIDE[id], L = LIVE[r.park]?.map[r.id], a = away(r), n = timesDone(id), today = orlandoDate();
   const when = LOG.filter(l => l.id === id).map(l => new Date(l.t).toLocaleString('en-GB', { timeZone: TZ, weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }));
   const wait = !L?.status ? '--' : L.status !== 'OPERATING' ? (L.status === 'REFURBISHMENT' ? 'Refurb' : L.status === 'DOWN' ? 'Down' : 'Closed') : L.wait == null ? 'Open' : num('s' + id, L.wait);
-  const kid = (name, cm) => `<span class="kid ${r.h * 2.54 <= cm ? 'ok' : 'no'}">${icon(r.h * 2.54 <= cm ? 'check' : 'x')}${name}</span>`;
   const shots = [r.img, ...(r.gal || [])].filter(Boolean);
   return `<div class="rs-hero">${shots.length > 1 ? `<div class="gallery">${shots.map(u => `<img src="${esc(u)}" alt="" loading="lazy" decoding="async" onload="this.classList.add('in')" onerror="this.remove()">`).join('')}</div><div class="gdots">${shots.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : pic(r, 'fill')}<form method="dialog"><button class="icon-btn rs-x" aria-label="Close">${icon('x')}</button></form></div>
   <div class="rs-body">
     <div class="rs-park"><i class="pdot p-${r.park}"></i>${PARKS[r.park].name} · ${esc(r.type)}</div>
     <h2 class="title">${esc(r.name)}</h2>
-    <div class="kids">${kid('Mason', 136)}${kid('Elysia', 122)}${r.t === 3 ? '<span class="tag big">Big thrill</span>' : ''}</div>
+    ${r.t === 3 ? '<div class="kids"><span class="tag big">Big thrill</span></div>' : ''}
     ${liveDot(r.park)}
     <div class="rs-stats num ${a ? '' : 'three'}">
       <div><b>${wait}</b><small>${L?.status === 'OPERATING' && L.wait != null ? 'min wait now' : 'right now'}</small></div>

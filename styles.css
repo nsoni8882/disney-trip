@@ -316,10 +316,6 @@ dialog#ridesheet[open] { animation: sheet var(--enter) var(--ease); }
 .rs-desc { font-size: 16px; line-height: 1.55; color: var(--t1); max-width: 65ch; }
 .rs-note { font-size: 13px; }
 .kids { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.kid { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 8px; border-radius: 999px; font-size: 13px; font-weight: 500; }
-.kid .i { width: 15px; height: 15px; stroke-width: 2.2; }
-.kid.ok { background: rgba(111,207,151,.12); color: var(--g); }
-.kid.no { background: rgba(236,106,94,.12); color: var(--r); }
 .rs-act { display: flex; gap: 8px; flex-wrap: wrap; }
 .rs-act .btn { flex: 1; justify-content: center; padding: 12px 16px; }
 
