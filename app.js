@@ -238,16 +238,17 @@ function vShows(park, max = 10) {
 const isClosed = r => ['REFURBISHMENT', 'DOWN'].includes(LIVE[r.park]?.map[r.id]?.status);
 
 // ---------- pieces ----------
+const stTxt = s => s === 'REFURBISHMENT' ? 'Refurb' : s === 'DOWN' ? 'Down' : 'Closed';
+const waitCls = w => w < 20 ? 'g' : w < 45 ? 'a' : 'r';
 function waitHTML(r) {
   const L = LIVE[r.park]?.map[r.id];
   if (!LIVE[r.park]) return `<b class="muted">--</b>`;
   if (!L || !L.status) return `<b class="muted">--</b><small>No data</small>`;
   if (L.status === 'OPERATING') {
     if (L.wait == null) return `<b><i class="dot g"></i>Open</b><small>No queue time</small>`;
-    const c = L.wait < 20 ? 'g' : L.wait < 45 ? 'a' : 'r';
-    return `<b><i class="dot ${c}"></i>${num('w' + r.id, L.wait)}</b><small>min wait</small>`;
+    return `<b><i class="dot ${waitCls(L.wait)}"></i>${num('w' + r.id, L.wait)}</b><small>min wait</small>`;
   }
-  return `<b class="muted"><i class="dot x"></i>${L.status === 'REFURBISHMENT' ? 'Refurb' : L.status === 'DOWN' ? 'Down' : 'Closed'}</b>`;
+  return `<b class="muted"><i class="dot x"></i>${stTxt(L.status)}</b>`;
 }
 function rideRow(r, date) {
   const n = timesDone(r.id), done = date ? doneOn(r.id, date) : n > 0;
@@ -515,9 +516,9 @@ function showsAll(park) { // every park's remaining shows today with all times, 
 function badge(r) {
   const L = LIVE[r.park]?.map[r.id];
   if (!L?.status) return '';
-  if (L.status !== 'OPERATING') return `<span class="rbadge off">${L.status === 'REFURBISHMENT' ? 'Refurb' : L.status === 'DOWN' ? 'Down' : 'Closed'}</span>`;
+  if (L.status !== 'OPERATING') return `<span class="rbadge off">${stTxt(L.status)}</span>`;
   if (L.wait == null) return '<span class="rbadge"><i class="dot g"></i>Open</span>';
-  return `<span class="rbadge"><i class="dot ${L.wait < 20 ? 'g' : L.wait < 45 ? 'a' : 'r'}"></i>${num('b' + r.id, L.wait)} min</span>`;
+  return `<span class="rbadge"><i class="dot ${waitCls(L.wait)}"></i>${num('b' + r.id, L.wait)} min</span>`;
 }
 function vRides(arg) {
   const park = PARKS[arg] ? arg : 'all', sort = DIR.sort === 'near' && !POS ? 'wait' : DIR.sort;
@@ -546,7 +547,7 @@ let RS = null;
 function vRide(id) {
   const r = RIDE[id], L = LIVE[r.park]?.map[r.id], a = away(r), n = timesDone(id), today = orlandoDate();
   const when = LOG.filter(l => l.id === id).map(l => new Date(l.t).toLocaleString('en-GB', { timeZone: TZ, weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }));
-  const wait = !L?.status ? '--' : L.status !== 'OPERATING' ? (L.status === 'REFURBISHMENT' ? 'Refurb' : L.status === 'DOWN' ? 'Down' : 'Closed') : L.wait == null ? 'Open' : num('s' + id, L.wait);
+  const wait = !L?.status ? '--' : L.status !== 'OPERATING' ? stTxt(L.status) : L.wait == null ? 'Open' : num('s' + id, L.wait);
   const shots = [r.img, ...(r.gal || [])].filter(Boolean);
   return `<div class="rs-hero">${shots.length > 1 ? `<div class="gallery">${shots.map(u => `<img src="${esc(u)}" alt="" loading="lazy" decoding="async" onload="this.classList.add('in')" onerror="this.remove()">`).join('')}</div><div class="gdots">${shots.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : pic(r, 'fill')}<form method="dialog"><button class="icon-btn rs-x" aria-label="Close">${icon('x')}</button></form></div>
   <div class="rs-body">
@@ -619,7 +620,7 @@ function pinHTML(p, i, drop, live) {
   if (p.show) return `<div class="fpin k-sh ${sel} ${drop ? 'drop' : ''}" style="--d:${i * 25}ms">${showGlyph()}</div>${lab}`;
   if (p.kind) return `<div class="fpin k-${p.kind} ${sel} ${drop ? 'drop' : ''}" style="--d:${i * 25}ms">${foodGlyph(p.kind)}</div>${lab}`;
   const L2 = live[p.id], n = timesDone(p.id);
-  const c = !L2 || L2.status !== 'OPERATING' ? 'x' : L2.wait == null || L2.wait < 20 ? 'g' : L2.wait < 45 ? 'a' : 'r', w = L2?.status === 'OPERATING' ? (L2.wait ?? '') : '';
+  const c = !L2 || L2.status !== 'OPERATING' ? 'x' : L2.wait == null ? 'g' : waitCls(L2.wait), w = L2?.status === 'OPERATING' ? (L2.wait ?? '') : '';
   return `<div class="pin w-${c} ${n ? 'done' : ''} ${sel} ${drop ? 'drop' : ''}" style="--d:${i * 25}ms">${pic(p, 'fill small')}${w !== '' ? `<b>${w}</b>` : ''}</div>${lab}`;
 }
 function drawPlaces(drop) {
