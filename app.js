@@ -18,7 +18,7 @@ let CHECK = load('wdw.check', {});
 
 const orlandoDate = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(d);
 const fmtDay = (iso, o = { weekday: 'short', day: 'numeric', month: 'short' }) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' });
-const hhmm = iso => iso ? iso.slice(11, 16) : '';
+const hhmm = iso => typeof iso === 'string' ? esc(iso.slice(11, 16)) : '';
 function tripNow() {
   const t = orlandoDate();
   if (t < DAYS[0].date) return { phase: 'pre', day: '2026-12-18' };
@@ -51,9 +51,9 @@ async function fetchLive(park, force) {
     const j = await getJSON(`https://api.themeparks.wiki/v1/entity/${PARKS[park].id}/live`);
     const map = {}, shows = [];
     for (const x of j.liveData || []) {
-      map[x.id] = { status: x.status, wait: x.queue?.STANDBY?.waitTime ?? null };
+      const w = x.queue?.STANDBY?.waitTime; map[x.id] = { status: String(x.status || ''), wait: Number.isFinite(w) ? w : null };
       if (x.entityType === 'SHOW' && x.showtimes?.length && !/^meet |pianist|musician|band|drummer|marimba|gazebo|mill stage|sergio|dapper|philharmonic|eco-rhythmics|divine|kora|beats and/i.test(x.name))
-        shows.push({ name: x.name.replace(/™/g, ''), times: x.showtimes.map(t => t.startTime).filter(Boolean).sort() });
+        shows.push({ name: x.name.replace(/™/g, ''), times: x.showtimes.map(t => t.startTime).filter(t => typeof t === 'string' && !isNaN(Date.parse(t))).sort() });
     }
     LIVE[park] = { at: Date.now(), map, shows }; delete FAIL[park];
     render();
@@ -84,7 +84,7 @@ const WMO = c => c <= 1 ? ['Sunny', 'sun'] : c <= 3 ? ['Cloudy spells', 'cloud']
 function wxDay(date) {
   const d = WX?.daily; if (!d) return null;
   const i = d.time.indexOf(date); if (i < 0) return null;
-  return { hi: Math.round(d.temperature_2m_max[i]), lo: Math.round(d.temperature_2m_min[i]), rain: d.precipitation_probability_max[i], code: d.weather_code[i], sunset: hhmm(d.sunset[i]) };
+  return { hi: Math.round(d.temperature_2m_max[i]), lo: Math.round(d.temperature_2m_min[i]), rain: Math.round(d.precipitation_probability_max[i]) || 0, code: d.weather_code[i], sunset: hhmm(d.sunset[i]) };
 }
 
 // ---------- geo ----------
@@ -95,13 +95,14 @@ function dist(a, b) { // metres
 }
 function startGeo() {
   if (!navigator.geolocation) return toast('Location is not available on this device');
+  if (startGeo.id != null) return;
   save('wdw.geo', true);
-  navigator.geolocation.watchPosition(p => {
+  startGeo.id = navigator.geolocation.watchPosition(p => {
     const n = { lat: p.coords.latitude, lng: p.coords.longitude };
     const moved = !POS || dist(POS, n) > 25;
     POS = n;
     if (moved) render();
-  }, e => { toast(e.code === 1 ? 'Location blocked. Allow it in your browser settings' : 'Could not get your location'); save('wdw.geo', false); }, { enableHighAccuracy: true, maximumAge: 15e3 });
+  }, e => { toast(e.code === 1 ? 'Location blocked. Allow it in your browser settings' : 'Could not get your location'); if (e.code === 1) { navigator.geolocation.clearWatch(startGeo.id); startGeo.id = null; save('wdw.geo', false); } }, { enableHighAccuracy: true, maximumAge: 15e3 });
 }
 const nearPark = () => POS && Object.keys(PARKS).find(k => dist(POS, PARKS[k]) < 1500);
 const activePark = () => nearPark() || parkFor(tripNow().day) || 'mk';
@@ -176,7 +177,7 @@ function vShows(park) {
   const sh = LIVE[park]?.shows; if (!sh) return '<p class="sec">Loading show times</p>';
   const now = new Date().toISOString();
   const rows = sh.map(x => ({ ...x, next: x.times.find(t => new Date(t).toISOString() >= now) })).filter(x => x.next)
-    .sort((a, b) => (XMAS.test(b.name) - XMAS.test(a.name)) || a.next.localeCompare(b.next));
+    .sort((a, b) => a.next.localeCompare(b.next));
   if (!rows.length) return '<p class="sec">No more shows today.</p>';
   return `<ul class="shows">${rows.slice(0, 10).map((x, i) => `<li class="rise" style="--i:${i}"><span class="st num">${hhmm(x.next)}</span>
     <span class="sn">${esc(x.name)}${XMAS.test(x.name) ? ' <span class="tag xm">Christmas</span>' : ''}${TICKETED.test(x.name) ? ' <span class="tag">Party ticket only</span>' : ''}
@@ -199,7 +200,7 @@ function waitHTML(r) {
 function rideRow(r, date) {
   const n = timesDone(r.id), done = date ? doneOn(r.id, date) : n > 0;
   const tags = (r.h ? `<span class="tag">${r.h}in</span>` : '') + (r.t === 3 ? '<span class="tag big">Big thrill</span>' : '');
-  const st = LIVE[r.park]?.map[r.id]?.status;
+  const st0 = LIVE[r.park]?.map[r.id]?.status, st = st0 === 'DOWN' && date && date !== orlandoDate() ? null : st0;
   return `<li class="ride rise ${done ? 'done' : ''} ${st === 'REFURBISHMENT' ? 'refurb' : st === 'DOWN' ? 'down' : ''}" style="--i:${rideRow.i = (rideRow.i || 0) + 1}">
     <button class="tick" data-tick="${r.id}" data-date="${date || ''}" aria-label="${done ? 'Untick' : 'Mark ridden'} ${esc(r.name)}">${icon('check')}</button>
     <button class="ride-open" data-ride="${r.id}">${pic(r, 'thumb')}
@@ -220,7 +221,7 @@ function plan(date) {
 }
 function recommend(park, date) {
   const live = LIVE[park]?.map; if (!live) return [];
-  const planned = new Set(plan(date).base.concat(plan(date).carry).map(r => r.id));
+  const p = plan(date), planned = new Set([...p.base, ...p.carry].map(r => r.id));
   const here = nearPark() === park ? POS : null;
   return RIDES.filter(r => r.park === park && r.k >= 2 && r.h <= KID_MIN_IN && live[r.id]?.status === 'OPERATING')
     .map(r => {
@@ -251,11 +252,16 @@ function vToday() {
     const ms = DEPART - Date.now(), D = Math.floor(ms / 864e5), H = Math.floor(ms / 36e5) % 24, M = Math.floor(ms / 6e4) % 60;
     h += `<div class="card hero">${heroBg(date)}<div class="label">Thu 17 Dec, VS91 from Heathrow at 14:30</div>
       <h1 class="title">Until we fly to Orlando</h1>
-      <div class="count num" id="count"><div><b>${num('cd', D)}</b><small>days</small></div><div><b>${num('ch', H)}</b><small>hours</small></div><div><b>${num('cm', M)}</b><small>minutes</small></div></div></div>`;
+      <div class="count num"><div><b>${num('cd', D)}</b><small>days</small></div><div><b>${num('ch', H)}</b><small>hours</small></div><div><b>${num('cm', M)}</b><small>minutes</small></div></div></div>`;
   } else {
     h += `<div class="card hero">${heroBg(date)}<div class="label">${fmtDay(date, { weekday: 'long', day: 'numeric', month: 'long' })}${now.phase === 'post' ? ' (trip finished)' : ''}</div>
       <h1 class="title">${esc(d?.title || 'Orlando')}</h1>
       <div class="meta"><a href="#plan/${date}">See the full plan for today</a></div></div>`;
+  }
+  const pk = parkFor(date);
+  if (pk && now.phase === 'on') { // heads up: planned rides that are stopped or closed right now
+    const p0 = plan(date), off = [...p0.base, ...p0.carry].filter(isClosed);
+    if (off.length) h += `<div class="warn">${off.map(r => `<b>${esc(r.name)}</b> ${LIVE[r.park].map[r.id].status === 'DOWN' ? 'has stopped for now' : 'is closed for repairs'}`).join('. ')}. Picks skip ${off.length > 1 ? 'them' : 'it'} until ${off.length > 1 ? 'they reopen' : 'it reopens'}.</div>`;
   }
   h += '<div class="grid2">';
   // up next
@@ -266,34 +272,28 @@ function vToday() {
   else if (!picks.length) h += `<p class="sec">Nothing open at ${PARKS[park].name} right now. Live waits appear when the park opens.</p>`;
   else h += '<div class="next">' + picks.map((p, i) => `<div class="pick rise ${i ? '' : 'first'}" style="--i:${i}">
       <button class="pick-pic" data-ride="${p.r.id}" aria-label="About ${esc(p.r.name)}">${pic(p.r, i ? 'thumb' : 'cover')}</button>
-      <div class="pick-body"><h3>${esc(p.r.name)}</h3><div class="why">${esc(p.why)}</div>
-      ${i ? '' : `<div class="act"><button class="btn small" data-tick="${p.r.id}" data-date="${orlandoDate()}">${icon('check')}We rode it</button><button class="btn ghost small" data-ride="${p.r.id}">What is it</button></div>`}</div>
+      <div class="pick-body"><h2>${esc(p.r.name)}</h2><div class="why">${esc(p.why)}</div>
+      ${i ? '' : `<div class="act"><button class="btn gold small" data-tick="${p.r.id}" data-date="${orlandoDate()}">${icon('check')}We rode it</button><button class="btn ghost small" data-ride="${p.r.id}">What is it</button></div>`}</div>
       <div class="big">${p.wait == null ? '<b>Open</b>' : `<b>${num('p' + p.r.id, p.wait)}</b><small>min wait</small>`}</div></div>`).join('') + '</div>';
   h += `<p class="foot">Picks weigh live wait, walking distance${POS ? '' : ' (turn on location)'}, what the kids will like, and what you have not ridden yet. Every ride suits both kids by height (Elysia 122cm, Mason 136cm).</p></div>`;
-  // weather
-  h += '<div class="card"><div class="label">Weather at Disney</div>';
+  // weather and shows share the right-hand column
+  h += '<div class="stack"><div class="card"><div class="label">Weather at Disney</div>';
   if (!wx) h += '<p class="sec">Loading</p>';
   else {
     const [txt, ic] = WMO(wx.weather_code), td = wxDay(orlandoDate());
     const nowH = WX.hourly.time.findIndex(t => t >= new Date().toLocaleString('sv', { timeZone: TZ }).slice(0, 13).replace(' ', 'T'));
-    const hrs = nowH < 0 ? [] : WX.hourly.time.slice(nowH, nowH + 10).map((t, j) => ({ t: t.slice(11, 13), temp: Math.round(WX.hourly.temperature_2m[nowH + j]), rain: WX.hourly.precipitation_probability[nowH + j] }));
+    const hrs = nowH < 0 ? [] : WX.hourly.time.slice(nowH, nowH + 10).map((t, j) => ({ t: esc(t.slice(11, 13)), temp: Math.round(WX.hourly.temperature_2m[nowH + j]), rain: Math.round(WX.hourly.precipitation_probability[nowH + j]) || 0 }));
     h += `<div class="wx">${icon(ic)}<div><b>${Math.round(wx.temperature_2m)}°C</b></div><div class="sec">${txt}${td ? `<br><span class="muted num">High ${td.hi}° · low ${td.lo}° · sunset ${td.sunset}</span>` : ''}</div></div>
       <div class="hours num">${hrs.map(x => `<div>${x.t}:00<b>${x.temp}°</b><span class="${x.rain >= 40 ? 'rain' : ''}">${x.rain}%</span></div>`).join('')}</div>
       <p class="foot" style="margin-top:12px">Orlando time. Percent is chance of rain.</p>`;
   }
-  h += '</div></div>';
-  // heads up: planned rides that are stopped or closed right now, then today's shows
-  const pk = parkFor(date);
-  if (pk) {
-    const p0 = plan(date), off = [...p0.base, ...p0.carry].filter(isClosed);
-    if (off.length) h += `<div class="warn">${off.map(r => `<b>${esc(r.name)}</b> ${LIVE[r.park].map[r.id].status === 'DOWN' ? 'has stopped for now' : 'is closed for repairs'}`).join('. ')}. Picks below skip ${off.length > 1 ? 'them' : 'it'} until ${off.length > 1 ? 'they reopen' : 'it reopens'}.</div>`;
-  }
-  h += `<div class="card"><div class="label"><span>Shows and parades at ${PARKS[park].name} today</span><span class="muted">live times</span></div>${vShows(park)}</div>`;
+  h += '</div>';
+  h += `<div class="card"><div class="label"><span>Shows and parades today</span><span class="muted">${PARKS[park].short}</span></div>${vShows(park)}</div></div></div>`;
   // today's checklist snapshot
   if (pk) {
-    const p = plan(date), left = p.base.concat(p.carry).filter(r => !doneOn(r.id, date) && !timesDone(r.id));
+    const p = plan(date), left = p.base.concat(p.carry).filter(r => !timesDone(r.id));
     h += `<div class="card"><div class="label"><span>${now.phase === 'pre' ? `First park day, ${fmtDay(date)}` : 'Still to ride today'}: ${PARKS[pk].name}</span><a href="#plan/${date}" class="muted">Full plan</a></div>
-      <ul class="rides">${left.slice(0, 6).map(r => rideRow(r, orlandoDate())).join('') || '<li class="sec">Everything on today\'s plan is ticked off.</li>'}</ul></div>`;
+      <ul class="rides">${left.slice(0, 6).map(r => rideRow(r, date)).join('') || '<li class="sec">Everything on today\'s plan is ticked off.</li>'}</ul></div>`;
   }
   return h + '</div>';
 }
@@ -329,11 +329,11 @@ function vPlan(sel) {
 
   if (park) {
     const p = plan(sel), left = [...p.base, ...p.carry].filter(r => !doneOn(r.id, sel)).length;
-    h += `<div class="card"><div class="label"><span>Rides, in order</span><span class="lbl-r">${sel >= today ? liveDot(park) : ''}<span class="num">${p.base.length + p.carry.length - left} of ${p.base.length + p.carry.length} done</span></span></div>
+    h += `<div class="card ${sel === today ? '' : 'nowait'}"><div class="label"><span>Rides, in order</span><span class="lbl-r">${sel === today ? liveDot(park) : ''}<span class="num">${p.base.length + p.carry.length - left} of ${p.base.length + p.carry.length} done</span></span></div>
       <ul class="rides">${p.base.map(r => rideRow(r, sel)).join('')}</ul>
       ${p.carry.length ? `<div class="carry"><div class="label">Missed on earlier ${PARKS[park].name} days</div><ul class="rides">${p.carry.map(r => rideRow(r, sel)).join('')}</ul></div>` : ''}
       ${sel === today ? `<div class="carry"><div class="label">Shows today, live times</div>${vShows(park)}</div>` : ''}
-      <p class="foot">Waits are live now${LIVE[park] ? `, updated ${new Date(LIVE[park].at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}` : ''}. Tick a ride to log it for this day.</p></div>`;
+      <p class="foot">${sel === today ? 'Tick a ride to log it for today.' : 'Live waits show on the day. Tick a ride to log it for this day.'}</p></div>`;
   }
   return h + '</div></div>';
 }
@@ -436,10 +436,10 @@ function badge(r) {
 }
 function vRides(arg) {
   const park = PARKS[arg] ? arg : 'all', sort = DIR.sort === 'near' && !POS ? 'wait' : DIR.sort;
-  const w = r => { const L = LIVE[r.park]?.map[r.id]; return L?.status === 'OPERATING' ? (L.wait ?? 0) : 999; };
+  const w = r => { const L = LIVE[r.park]?.map[r.id]; return L?.status === 'OPERATING' ? (L.wait ?? 500) : 999; };
   const list = RIDES.filter(r => (park === 'all' || r.park === park) && (!DIR.notyet || !timesDone(r.id)))
     .sort(sort === 'near' ? (a, b) => dist(POS, a) - dist(POS, b) : sort === 'wait' ? (a, b) => w(a) - w(b) || b.k - a.k : (a, b) => a.name.localeCompare(b.name));
-  const seg = (k, t) => `<button class="seg-b ${sort === k ? 'on' : ''}" data-sort="${k}" ${k === 'near' && !POS ? 'disabled' : ''}>${t}</button>`;
+  const seg = (k, t) => `<button class="seg-b ${sort === k ? 'on' : ''}" data-sort="${k}" ${k === 'near' && !POS ? 'disabled title="Tap Show distances first"' : ''}>${t}</button>`;
   return `<div class="stack">
     <div class="dir-head"><h1 class="title">Every ride</h1><span class="lbl-r">${liveDot(park === 'all' ? Object.keys(PARKS) : park)}<span class="muted num">${list.length} rides</span></span></div>
     <div class="chips">${[['all', 'All parks'], ...Object.entries(PARKS).map(([k, p]) => [k, p.name])].map(([k, n]) => `<a class="chip ${k === park ? 'on' : ''}" href="#rides/${k}">${k === 'all' ? '' : `<i class="pdot p-${k}"></i>`}${n}</a>`).join('')}</div>
@@ -465,17 +465,17 @@ function vRide(id) {
   <div class="rs-body">
     <div class="rs-park"><i class="pdot p-${r.park}"></i>${PARKS[r.park].name} · ${esc(r.type)}</div>
     <h2 class="title">${esc(r.name)}</h2>
+    <div class="kids">${kid('Mason', 136)}${kid('Elysia', 122)}${r.t === 3 ? '<span class="tag big">Big thrill</span>' : ''}</div>
     ${liveDot(r.park)}
-    <div class="rs-stats num">
+    <div class="rs-stats num ${a ? '' : 'three'}">
       <div><b>${wait}</b><small>${L?.status === 'OPERATING' && L.wait != null ? 'min wait now' : 'right now'}</small></div>
       <div><b>${r.h ? r.h + 'in' : 'Any'}</b><small>height</small></div>
-      <div><b>${a ? a.txt : '--'}</b><small>${a ? a.walk : 'distance'}</small></div>
+      ${a ? `<div><b>${a.txt}</b><small>${a.walk}</small></div>` : ''}
       <div><b>${num('n' + id, n)}</b><small>times ridden</small></div></div>
     <p class="rs-desc">${esc(r.desc)}</p>
-    <div class="kids">${kid('Mason', 136)}${kid('Elysia', 122)}${r.t === 3 ? '<span class="tag big">Big thrill</span>' : ''}</div>
     ${r.note ? `<p class="sec rs-note">${esc(r.note)}</p>` : ''}
     ${when.length ? `<p class="muted rs-note">Ridden ${when.join(', ')}</p>` : ''}
-    <div class="rs-act"><button class="btn" data-tick="${id}" data-date="${today}">${icon(doneOn(id, today) ? 'x' : 'check')}${doneOn(id, today) ? 'Untick today' : 'We rode it'}</button>
+    <div class="rs-act"><button class="btn gold" data-tick="${id}" data-date="${today}">${icon(doneOn(id, today) ? 'x' : 'check')}${doneOn(id, today) ? 'Untick today' : 'We rode it'}</button>
       <a class="btn ghost" href="#map/${r.park}" data-focus="${id}">${icon('map')}Show on map</a></div>
   </div>`;
 }
@@ -513,6 +513,7 @@ async function setMapType(t) {
 function vMap(park) {
   mapPark = PARKS[park] ? park : mapPark || activePark();
   $('#map-parks').innerHTML = Object.entries(PARKS).map(([k, p]) => `<a class="chip ${k === mapPark ? 'on' : ''}" href="#map/${k}"><i class="pdot p-${k}"></i>${p.name}</a>`).join('') + liveDot(mapPark);
+  $('#map-parks .on')?.scrollIntoView({ inline: 'nearest', block: 'nearest' });
   if (!window.L) { $('#map').innerHTML = '<p class="sec" style="padding:20px">Map could not load. Check the connection.</p>'; return; }
   const first = !MAP;
   if (first) {
@@ -590,6 +591,7 @@ function vSheet() {
   const q = $('#log-q').value.trim().toLowerCase(), today = orlandoDate();
   $('#log-parks').innerHTML = Object.entries(PARKS).map(([k, p]) => `<button class="chip ${k === sheetPark ? 'on' : ''}" data-sheet-park="${k}"><i class="pdot p-${k}"></i>${p.name}</button>`).join('');
   const list = RIDES.filter(r => (q ? true : r.park === sheetPark) && r.name.toLowerCase().includes(q)).sort((a, b) => b.k - a.k || a.name.localeCompare(b.name));
+  $('#log-parks .on')?.scrollIntoView({ inline: 'nearest', block: 'nearest' });
   $('#log-list').innerHTML = list.map(r => rideRow(r, today)).join('') || '<li class="sec">No ride matches</li>';
   new Set(list.map(r => r.park)).forEach(p => fetchLive(p)); // search spans parks, so load their waits too
 }
@@ -597,7 +599,7 @@ function vSheet() {
 // ---------- router + render ----------
 function route() { const [v, arg] = (location.hash.slice(1) || 'today').split('/'); return { v: ['today', 'plan', 'rides', 'map', 'journal', 'trip'].includes(v) ? v : 'today', arg }; }
 function render() {
-  const { v, arg } = route(); rideRow.i = 0;
+  const { v, arg } = route(); rideRow.i = 0; document.body.dataset.v = v;
   document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === v));
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
   if (v === 'today') $('#v-today').innerHTML = vToday();
@@ -630,20 +632,21 @@ const IO = 'IntersectionObserver' in window && new IntersectionObserver(es => es
 function reveal() {
   if (!IO || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const v = document.querySelector('.view.on.fresh'); if (!v) return;
+  IO.disconnect();
   v.querySelectorAll('.card, .rcard, .jday').forEach(c => { if (c.getBoundingClientRect().top > innerHeight) { c.classList.add('reveal'); IO.observe(c); } });
 }
-addEventListener('online', render); addEventListener('offline', render);
+addEventListener('online', () => refresh(true)); addEventListener('offline', render);
 function fresh() { const v = $('#v-' + route().v); v.classList.add('fresh'); clearTimeout(fresh.t); fresh.t = setTimeout(() => v.classList.remove('fresh'), 900); }
-addEventListener('hashchange', () => { document.querySelectorAll('.view.fresh').forEach(x => x.classList.remove('fresh')); scrollTo(0, 0); fresh(); render(); refresh(); });
+addEventListener('hashchange', () => { document.querySelectorAll('.view.fresh').forEach(x => x.classList.remove('fresh')); scrollTo(0, 0); fresh(); render(); refresh(); scrollTo(0, 0); });
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-tick],[data-geo],[data-sheet-park],[data-ride],[data-sort],[data-focus],[data-trail],[data-trailday],[data-del],[data-maptype]');
   if (!t) return;
   if (t.dataset.trail) { TRAIL_DAY = t.dataset.trail; FIT_TRAIL = true; vMap(); return; }
   if (t.dataset.trailday) { TRAIL_DAY = t.dataset.trailday; FIT_TRAIL = true; return; } // the link then opens the map
   if (t.dataset.maptype) { setMapType(t.dataset.maptype); return; }
-  if (t.dataset.del) { const i = LOG.findIndex(l => l.t === +t.dataset.del), [gone] = LOG.splice(i, 1); save('wdw.log', LOG); render();
+  if (t.dataset.del) { const i = LOG.findIndex(l => l.t === +t.dataset.del); if (i < 0) return; const [gone] = LOG.splice(i, 1); save('wdw.log', LOG); render();
     toast(`Removed ${RIDE[gone.id].name}`, () => { LOG.push(gone); save('wdw.log', LOG); render(); }); return; }
-  if (t.dataset.focus) { FOCUS = t.dataset.focus; $('#ridesheet').close(); return; }
+  if (t.dataset.focus) { FOCUS = t.dataset.focus; $('#ridesheet').close(); if (location.hash === t.getAttribute('href')) vMap(); return; } // same address: no hashchange, so draw now
   if (t.dataset.sort) { DIR.sort = t.dataset.sort; render(); return; }
   if (t.dataset.ride) { openRide(t.dataset.ride); return; }
   if (t.dataset.tick) { const b = t.getBoundingClientRect(); if (!(t.dataset.date && doneOn(t.dataset.tick, t.dataset.date))) burst(b.left + b.width / 2, b.top + b.height / 2); logRide(t.dataset.tick, t.dataset.date || null); }
