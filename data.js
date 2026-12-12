@@ -147,66 +147,77 @@ const DAYS=[
  {
   "date": "2026-12-18",
   "park": "hs",
-  "title": "Hollywood Studios, visit 1: Mickey & Minnie's Runaway Railway first",
+  "title": "Hollywood Studios, visit 1: Star Wars: Rise of the Resistance first",
   "rides": [
-   "6e118e37-5002-408d-9d88-0b5d9cdb5d14",
-   "20b5daa8-e1ea-436f-830c-2d7d18d929b5",
+   "1a2e70d9-50d5-4140-b69e-799e950f7d18",
    "34c4916b-989b-4ff1-a7e3-a6a846a3484f",
    "3b290419-8ca2-44bc-a710-a6c83fca76ec",
-   "1a2e70d9-50d5-4140-b69e-799e950f7d18",
+   "20b5daa8-e1ea-436f-830c-2d7d18d929b5",
+   "6e118e37-5002-408d-9d88-0b5d9cdb5d14",
+   "6f6998e8-a629-412c-b964-2cb06af8e26b",
    "d56506e2-6ad3-443a-8065-fea37987248d",
    "399aa0a1-98e2-4d2b-b297-2b451e9665e1"
   ],
   "steps": [
-   "Early Entry 8:02 am. Rides in this order: Mickey & Minnie's Runaway Railway (about 15 min wait), Toy Story Mania!, Millennium Falcon: Smugglers Run (about 20 min wait), Star Tours – The Adventures Continue (about 19 min wait), Star Wars: Rise of the Resistance (about 65 min wait)",
-   "After lunch, slow down: Alien Swirling Saucers (about 40 min wait), then a show or a rest",
+   "Leave the hotel at 7:40 am: Skyliner, direct line from the resort",
+   "Early Entry 8:05 am. Rides in this order: Star Wars: Rise of the Resistance (about 18 min wait), Millennium Falcon: Smugglers Run (about 20 min wait), Star Tours – The Adventures Continue (about 17 min wait), Toy Story Mania! (about 45 min wait), Mickey & Minnie's Runaway Railway (about 55 min wait)",
+   "After lunch, slow down: The Twilight Zone Tower of Terror (about 46 min wait), Alien Swirling Saucers (about 38 min wait), then a show or a rest",
    "After Fantasmic, the Sunset Boulevard lines are short: Slinky Dog Dash (about 40 min wait)",
-   "Afternoon back at the hotel pool, early dinner, early bed"
+   "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
+   "Fantasmic! at 6:30 pm: be in place about 45 min early"
   ],
   "xmas": [
-   "Merry Menagerie: giant puppet animals dressed for winter, near Discovery Island (morning and early afternoon)",
-   "Tree of Life Awakenings after dark, with holiday stories on the tree"
+   "Sunset Seasons Greetings: holiday projections on Tower of Terror after dark",
+   "Fantasmic! in the evening",
+   "Hollywood Studios is open to 9:00 pm tonight (no Jollywood party)"
   ],
   "food": [
    [
-    "Breakfast, 6:45",
-    "Hotel food court (Centertown Market) or groceries from the room. Eat before the 7:30 Early Entry",
+    "Breakfast, 7:10",
+    "Hotel food court (Centertown Market) or groceries from the room. Leave the hotel at 7:40 for Early Entry at 8:00",
     []
    ],
    [
     "Snack, about 10am",
-    "After the Safari, on the way out of Africa",
+    "Near Toy Story Mania!",
     [
-     "859a02c9"
+     "43891eb1",
+     "6a696644"
     ]
    ],
    [
     "Lunch, 11:30",
-    "Eat before the noon rush, then head to the pool",
+    "Eat before the noon rush. Near Mickey & Minnie's Runaway Railway",
     [
-     "7aa4f221",
-     "665cc4c1",
-     "6730b8bb"
+     "1ae86482",
+     "07b8c193",
+     "83edcec8"
     ]
    ],
    [
-    "Dinner, 5:30",
-    "Back at the hotel, early night. Centertown Market uses a meal credit",
-    []
+    "Dinner, 5:00",
+    "Before Fantasmic!. Counter service takes a meal credit",
+    [
+     "a595b641",
+     "a8804f66"
+    ]
    ]
   ],
   "shows": [
-   "3a4e0f49",
-   "54bacde1",
-   "2a55aee6"
+   "d91a0e9a",
+   "a7763ca6",
+   "375197ac",
+   "7357772c",
+   "42328c39"
   ],
   "at": {
-   "6e118e37-5002-408d-9d88-0b5d9cdb5d14": "08:02",
-   "20b5daa8-e1ea-436f-830c-2d7d18d929b5": "08:29",
-   "34c4916b-989b-4ff1-a7e3-a6a846a3484f": "08:49",
-   "3b290419-8ca2-44bc-a710-a6c83fca76ec": "09:24",
-   "1a2e70d9-50d5-4140-b69e-799e950f7d18": "09:55",
-   "d56506e2-6ad3-443a-8065-fea37987248d": "13:04",
+   "1a2e70d9-50d5-4140-b69e-799e950f7d18": "08:05",
+   "34c4916b-989b-4ff1-a7e3-a6a846a3484f": "08:36",
+   "3b290419-8ca2-44bc-a710-a6c83fca76ec": "09:12",
+   "20b5daa8-e1ea-436f-830c-2d7d18d929b5": "09:43",
+   "6e118e37-5002-408d-9d88-0b5d9cdb5d14": "10:42",
+   "6f6998e8-a629-412c-b964-2cb06af8e26b": "13:06",
+   "d56506e2-6ad3-443a-8065-fea37987248d": "14:08",
    "399aa0a1-98e2-4d2b-b297-2b451e9665e1": "19:28"
   }
  },
@@ -216,91 +227,82 @@ const DAYS=[
   "title": "Hollywood Studios, visit 2: Slinky Dog Dash first",
   "rides": [
    "399aa0a1-98e2-4d2b-b297-2b451e9665e1",
-   "20b5daa8-e1ea-436f-830c-2d7d18d929b5",
    "34c4916b-989b-4ff1-a7e3-a6a846a3484f",
-   "1a2e70d9-50d5-4140-b69e-799e950f7d18",
+   "3b290419-8ca2-44bc-a710-a6c83fca76ec",
+   "6e118e37-5002-408d-9d88-0b5d9cdb5d14",
    "d56506e2-6ad3-443a-8065-fea37987248d",
-   "6f6998e8-a629-412c-b964-2cb06af8e26b",
-   "3b290419-8ca2-44bc-a710-a6c83fca76ec"
+   "20b5daa8-e1ea-436f-830c-2d7d18d929b5"
   ],
   "steps": [
-   "Early Entry 8:06 am. Rides in this order: Slinky Dog Dash (about 25 min wait), Toy Story Mania!, Millennium Falcon: Smugglers Run (about 22 min wait), Star Wars: Rise of the Resistance (about 66 min wait), Alien Swirling Saucers (about 47 min wait)",
-   "After lunch, slow down: The Twilight Zone Tower of Terror (about 48 min wait), Star Tours – The Adventures Continue (about 20 min wait), then a show or a rest",
-   "Midday break at the hotel (bus back), return around 4pm"
+   "Leave the hotel at 7:40 am: Skyliner, direct line from the resort",
+   "Early Entry 8:06 am. Rides in this order: Slinky Dog Dash (about 25 min wait), Millennium Falcon: Smugglers Run (about 21 min wait), Star Tours – The Adventures Continue (about 19 min wait), Mickey & Minnie's Runaway Railway (about 57 min wait), Alien Swirling Saucers (about 47 min wait)",
+   "After lunch, slow down: Toy Story Mania! (about 52 min wait), then a show or a rest",
+   "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
+   "Fantasmic! at 6:30 pm: be in place about 45 min early"
   ],
   "xmas": [
-   "Disney Starlight: Dream the Night Away, the night parade",
-   "Frozen Holiday Surprise on the castle stage in the evening",
-   "Happily Ever After fireworks",
-   "Jingle Cruise is best after dark with the lights on"
+   "Sunset Seasons Greetings: holiday projections on Tower of Terror after dark",
+   "Fantasmic! in the evening",
+   "Hollywood Studios is open to 7:00 pm tonight, it closes early for the Jollywood Nights party"
   ],
   "food": [
    [
-    "Breakfast, 6:45",
-    "Hotel food court (Centertown Market) or groceries from the room. The bus to Magic Kingdom leaves from the hotel stop",
+    "Breakfast, 7:10",
+    "Hotel food court (Centertown Market) or groceries from the room. Leave the hotel at 7:40 for Early Entry at 8:00",
     []
    ],
    [
-    "Snack, about 9:30",
-    "In Fantasyland after the first rides",
+    "Snack, about 10am",
+    "Near Mickey & Minnie's Runaway Railway",
     [
-     "ab89d1f3"
+     "43891eb1",
+     "6a696644"
     ]
    ],
    [
     "Lunch, 11:30",
-    "You are in Fantasyland, so eat there before the break",
+    "Eat before the noon rush. Near Alien Swirling Saucers",
     [
-     "4bbaa21d",
-     "4c1ccb9e",
-     "5af2c3a9"
+     "07b8c193",
+     "4ea1129c",
+     "451855cc"
     ]
    ],
    [
-    "Dinner, 5:30",
-    "Before Pirates, Jingle Cruise and Big Thunder",
+    "Dinner, 5:00",
+    "Before Fantasmic!. Counter service takes a meal credit",
     [
-     "ab1b9ce7",
-     "48d0c81e"
-    ]
-   ],
-   [
-    "Treat before the fireworks",
-    "Sit down with it on the Main Street side",
-    [
-     "a5098eb1",
-     "5f42b43a",
-     "819fd147"
+     "a595b641",
+     "a8804f66"
     ]
    ]
   ],
   "shows": [
-   "4c31b3ad",
-   "ee56b2f3",
-   "46a67154",
-   "d69261dc",
-   "22b78ed9"
+   "d91a0e9a",
+   "a7763ca6",
+   "375197ac",
+   "7357772c",
+   "42328c39"
   ],
   "at": {
    "399aa0a1-98e2-4d2b-b297-2b451e9665e1": "08:06",
-   "20b5daa8-e1ea-436f-830c-2d7d18d929b5": "08:40",
-   "34c4916b-989b-4ff1-a7e3-a6a846a3484f": "09:01",
-   "1a2e70d9-50d5-4140-b69e-799e950f7d18": "09:35",
-   "d56506e2-6ad3-443a-8065-fea37987248d": "10:54",
-   "6f6998e8-a629-412c-b964-2cb06af8e26b": "13:10",
-   "3b290419-8ca2-44bc-a710-a6c83fca76ec": "14:13"
+   "34c4916b-989b-4ff1-a7e3-a6a846a3484f": "08:43",
+   "3b290419-8ca2-44bc-a710-a6c83fca76ec": "09:19",
+   "6e118e37-5002-408d-9d88-0b5d9cdb5d14": "09:51",
+   "d56506e2-6ad3-443a-8065-fea37987248d": "11:03",
+   "20b5daa8-e1ea-436f-830c-2d7d18d929b5": "13:02"
   }
  },
  {
   "date": "2026-12-20",
   "park": "ep",
-  "title": "EPCOT, visit 1: Remy's Ratatouille Adventure first",
+  "title": "EPCOT, visit 1: Test Track first",
   "rides": [
-   "1e735ffb-4868-47f1-b2cd-2ac1156cd5f0",
-   "8d7ccdb1-a22b-4e26-8dc8-65b1938ed5f0",
-   "22f48b73-01df-460e-8969-9eb2b4ae836c",
    "37ae57c5-feaf-4e47-8f27-4b385be200f0",
-   "75449e85-c410-4cef-a368-9d2ea5d52b58",
+   "1e735ffb-4868-47f1-b2cd-2ac1156cd5f0",
+   "480fde8f-fe58-4bfb-b3ab-052a39d4db7c",
+   "5b6475ad-4e9a-4793-b841-501aa382c9c0",
+   "dae68dee-dfba-4128-b594-6aa12add1070",
    "57acb522-a6fc-4aa4-a80e-21f21f317250",
    "fb076275-0570-4d62-b2a9-4d6515130fa3",
    "35ed719b-f7f0-488f-8346-4fbf8055d373",
@@ -310,63 +312,75 @@ const DAYS=[
    "81b15dfd-cf6a-466f-be59-3dd65d2a2807"
   ],
   "steps": [
-   "Early Entry 8:40 am. Rides in this order: Remy's Ratatouille Adventure (about 16 min wait), Frozen Ever After (about 60 min wait), Gran Fiesta Tour Starring The Three Caballeros, Test Track",
-   "After lunch, slow down: Journey Into Imagination With Figment (about 20 min wait), Turtle Talk With Crush (about 20 min wait), The Seas with Nemo & Friends (about 20 min wait), then a show or a rest",
+   "Leave the hotel at 8:00 am: Skyliner, change at Riviera for the International Gateway (by France)",
+   "Early Entry 8:34 am. Rides in this order: Test Track (about 24 min wait), Remy's Ratatouille Adventure (about 57 min wait), Spaceship Earth (about 25 min wait), Mission: SPACE (about 23 min wait)",
+   "After lunch, slow down: Journey of Water, Inspired by Moana, Turtle Talk With Crush (about 20 min wait), The Seas with Nemo & Friends (about 20 min wait), then a show or a rest",
    "Evening, before the show: Disney and Pixar Short Film Festival (about 25 min wait), Canada Far and Wide in Circle-Vision 360 (about 15 min wait), The American Adventure, Beauty and the Beast Sing-Along",
-   "After Fantasmic, the Sunset Boulevard lines are short: Soarin' Across America (about 22 min wait)"
+   "Late evening, after the show: Soarin' Across America (about 22 min wait)",
+   "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
+   "Luminous The Symphony of Us at 9:15 pm: be in place about 45 min early"
   ],
   "xmas": [
-   "Sunset Seasons Greetings: holiday projections on Tower of Terror after dark",
-   "Fantasmic! in the evening",
-   "Hollywood Studios is open to 21:00 tonight (no Jollywood party)"
+   "JOYFUL! A Celebration of the Season, afternoon shows",
+   "Holiday storytellers round World Showcase: Father Christmas (UK), Pere Noel (France), La Befana (Italy)",
+   "Meet Santa Claus in CommuniCore Hall (last day 24 Dec)",
+   "Guardians of the Galaxy plays Christmas songs this season",
+   "Luminous fireworks at 21:15"
   ],
   "food": [
    [
     "Breakfast, 7:30",
-    "Hotel food court (Centertown Market) or groceries from the room. Early Entry is later today, 8:30",
+    "Hotel food court (Centertown Market) or groceries from the room. Leave the hotel at 8:00 for Early Entry at 8:30",
     []
    ],
    [
-    "Snack, about 10:30",
-    "Galaxy's Edge, after Rise of the Resistance",
+    "Snack, about 10am",
+    "Near Remy's Ratatouille Adventure",
     [
-     "6a696644",
-     "43891eb1"
+     "0b543ab9",
+     "0e673d4b"
     ]
    ],
    [
-    "Lunch, 11:45",
-    "Toy Story Land and Galaxy's Edge are right beside each other",
+    "Lunch, 11:30",
+    "Eat before the noon rush. Near Mission: SPACE",
     [
-     "07b8c193",
-     "451855cc",
-     "4ea1129c"
+     "c7444c22",
+     "67186665"
     ]
    ],
    [
-    "Dinner, 5:30",
-    "Sunset Boulevard, near Tower of Terror, before Fantasmic",
+    "Dinner, 5:00",
+    "Before Luminous The Symphony of Us. Counter service takes a meal credit",
     [
-     "a595b641",
-     "a8804f66",
-     "83edcec8"
+     "3f3ef6db",
+     "d3461b18",
+     "ce284609"
+    ]
+   ],
+   [
+    "Treat before the fireworks",
+    "Eat it on the way to the viewing spot",
+    [
+     "85352291"
     ]
    ]
   ],
   "shows": [
-   "d91a0e9a",
-   "375197ac",
-   "7357772c",
-   "42328c39"
+   "016df02f",
+   "dec242f1",
+   "59077748",
+   "f8dfc8f9",
+   "60cd5f33"
   ],
   "at": {
-   "1e735ffb-4868-47f1-b2cd-2ac1156cd5f0": "08:40",
-   "8d7ccdb1-a22b-4e26-8dc8-65b1938ed5f0": "09:21",
-   "22f48b73-01df-460e-8969-9eb2b4ae836c": "10:36",
-   "37ae57c5-feaf-4e47-8f27-4b385be200f0": "11:05",
-   "75449e85-c410-4cef-a368-9d2ea5d52b58": "13:07",
-   "57acb522-a6fc-4aa4-a80e-21f21f317250": "13:42",
-   "fb076275-0570-4d62-b2a9-4d6515130fa3": "14:26",
+   "37ae57c5-feaf-4e47-8f27-4b385be200f0": "08:34",
+   "1e735ffb-4868-47f1-b2cd-2ac1156cd5f0": "09:22",
+   "480fde8f-fe58-4bfb-b3ab-052a39d4db7c": "10:46",
+   "5b6475ad-4e9a-4793-b841-501aa382c9c0": "11:26",
+   "dae68dee-dfba-4128-b594-6aa12add1070": "13:06",
+   "57acb522-a6fc-4aa4-a80e-21f21f317250": "13:41",
+   "fb076275-0570-4d62-b2a9-4d6515130fa3": "14:25",
    "35ed719b-f7f0-488f-8346-4fbf8055d373": "16:45",
    "61fb49f8-e62f-4e1c-ae0e-8ab9929037bc": "17:30",
    "1f542745-cda1-4786-a536-5fff373e5964": "18:13",
@@ -380,461 +394,456 @@ const DAYS=[
   "title": "EPCOT, visit 2: Guardians of the Galaxy: Cosmic Rewind first",
   "rides": [
    "e3549451-b284-453d-9c31-e3b1207abd79",
-   "fb076275-0570-4d62-b2a9-4d6515130fa3",
-   "480fde8f-fe58-4bfb-b3ab-052a39d4db7c",
-   "37ae57c5-feaf-4e47-8f27-4b385be200f0",
-   "5b6475ad-4e9a-4793-b841-501aa382c9c0",
-   "dae68dee-dfba-4128-b594-6aa12add1070",
-   "81b15dfd-cf6a-466f-be59-3dd65d2a2807"
+   "8d7ccdb1-a22b-4e26-8dc8-65b1938ed5f0",
+   "22f48b73-01df-460e-8969-9eb2b4ae836c",
+   "75449e85-c410-4cef-a368-9d2ea5d52b58",
+   "81b15dfd-cf6a-466f-be59-3dd65d2a2807",
+   "fb076275-0570-4d62-b2a9-4d6515130fa3"
   ],
   "steps": [
-   "Early Entry 8:37 am. Rides in this order: Guardians of the Galaxy: Cosmic Rewind (about 35 min wait), The Seas with Nemo & Friends (about 31 min wait), Spaceship Earth (about 26 min wait), Test Track, Mission: SPACE (about 27 min wait)",
-   "After lunch, slow down: Journey of Water, Inspired by Moana, Soarin' Across America (about 47 min wait), then a show or a rest"
+   "Leave the hotel at 8:00 am: Skyliner, change at Riviera for the International Gateway (by France)",
+   "Early Entry 8:37 am. Rides in this order: Guardians of the Galaxy: Cosmic Rewind (about 35 min wait), Frozen Ever After (about 66 min wait), Gran Fiesta Tour Starring The Three Caballeros (about 15 min wait), Journey Into Imagination With Figment (about 22 min wait)",
+   "After lunch, slow down: Soarin' Across America (about 47 min wait), The Seas with Nemo & Friends (about 22 min wait), then a show or a rest",
+   "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
+   "Candlelight Processional at 4:45 pm: join the queue about an hour before",
+   "Luminous The Symphony of Us at 9:15 pm: be in place about 45 min early"
   ],
   "xmas": [
    "Candlelight Processional at America Gardens Theatre, 16:45, 18:30 and 20:00",
    "JOYFUL! A Celebration of the Season, afternoon shows",
    "Holiday storytellers round World Showcase: Father Christmas (UK), Pere Noel (France), La Befana (Italy)",
+   "Meet Santa Claus in CommuniCore Hall (last day 24 Dec)",
    "Guardians of the Galaxy plays Christmas songs this season",
    "Luminous fireworks at 21:15"
   ],
   "food": [
    [
-    "Breakfast, 7:45",
-    "Hotel food court (Centertown Market) or groceries from the room. Early Entry is 8:30 today",
+    "Breakfast, 7:30",
+    "Hotel food court (Centertown Market) or groceries from the room. Leave the hotel at 8:00 for Early Entry at 8:30",
     []
    ],
    [
     "Snack, about 10am",
-    "France, where the Skyliner lands",
+    "Near Frozen Ever After",
     [
-     "0b543ab9"
+     "85352291",
+     "0e673d4b"
     ]
    ],
    [
-    "Lunch, 11:45",
-    "Front of the park, near Test Track and Nemo",
+    "Lunch, 11:30",
+    "Eat before the noon rush. Near Journey Into Imagination With Figment",
     [
-     "c7444c22",
-     "d3461b18"
+     "67186665",
+     "c7444c22"
     ]
    ],
    [
-    "Dinner, 5:00",
-    "World Showcase, before Candlelight at 18:30. Festival of the Holidays stalls also take snack credits",
+    "Dinner, 5:45",
+    "After Candlelight, which ends about 5:30. Counter service takes a meal credit",
     [
-     "ce284609",
      "3f3ef6db",
-     "74f13ee5"
-    ]
-   ],
-   [
-    "Sweet treat",
-    "Walk and eat on the way to Luminous",
-    [
-     "85352291"
-    ]
-   ]
-  ],
-  "shows": [
-   "f8dfc8f9",
-   "60cd5f33",
-   "15041177",
-   "3dbf1ff2"
-  ],
-  "at": {
-   "e3549451-b284-453d-9c31-e3b1207abd79": "08:37",
-   "fb076275-0570-4d62-b2a9-4d6515130fa3": "09:24",
-   "480fde8f-fe58-4bfb-b3ab-052a39d4db7c": "10:07",
-   "37ae57c5-feaf-4e47-8f27-4b385be200f0": "10:49",
-   "5b6475ad-4e9a-4793-b841-501aa382c9c0": "11:11",
-   "dae68dee-dfba-4128-b594-6aa12add1070": "13:06",
-   "81b15dfd-cf6a-466f-be59-3dd65d2a2807": "13:44"
-  }
- },
- {
-  "date": "2026-12-22",
-  "park": "ak",
-  "title": "Animal Kingdom, visit 1: Na'vi River Journey first",
-  "rides": [
-   "7a5af3b7-9bc1-4962-92d0-3ea9c9ce35f0",
-   "32e01181-9a5f-4936-8a77-0dace1de836c",
-   "d5dfc051-f951-40ac-8774-3e9961331ab9",
-   "e7976e25-4322-4587-8ded-fb1d9dcbb83c",
-   "64a6915f-a835-4226-ba5c-8389fc4cade3"
-  ],
-  "steps": [
-   "Early Entry 7:36 am. Rides in this order: Na'vi River Journey (about 18 min wait), Kilimanjaro Safaris (about 70 min wait), Bluey's Wild World at Conservation Station (about 31 min wait), Gorilla Falls Exploration Trail",
-   "After lunch, slow down: Expedition Everest - Legend of the Forbidden Mountain (about 50 min wait), then a show or a rest",
-   "Leave by about 1pm for the pool and a rest. This is the easy day, with Christmas Eve and Christmas Day next. Magic Kingdom closes at 6pm tonight for a ticketed party, so it is the one day to skip it"
-  ],
-  "xmas": [
-   "Merry Menagerie: giant puppet animals dressed for winter, near Discovery Island",
-   "Tree of Life Awakenings after dark, with holiday stories on the tree",
-   "Disney Springs Christmas tree stroll in the evening"
-  ],
-  "food": [
-   [
-    "Breakfast, 6:45",
-    "Hotel food court (Centertown Market) or groceries from the room",
-    []
-   ],
-   [
-    "Snack, about 10am",
-    "After the Safari",
-    [
-     "859a02c9"
-    ]
-   ],
-   [
-    "Lunch, 11:30",
-    "Eat in the cool before leaving at about 1pm",
-    [
-     "625821c3",
-     "6730b8bb",
-     "7aa4f221"
-    ]
-   ],
-   [
-    "Dinner, 5:30",
-    "Rest first. Hotel food court, or a counter-service place at Disney Springs (the app marks ones that take the plan)",
-    []
-   ]
-  ],
-  "shows": [
-   "3a4e0f49",
-   "95712b31",
-   "54bacde1"
-  ],
-  "at": {
-   "7a5af3b7-9bc1-4962-92d0-3ea9c9ce35f0": "07:36",
-   "32e01181-9a5f-4936-8a77-0dace1de836c": "08:16",
-   "d5dfc051-f951-40ac-8774-3e9961331ab9": "10:05",
-   "e7976e25-4322-4587-8ded-fb1d9dcbb83c": "11:17",
-   "64a6915f-a835-4226-ba5c-8389fc4cade3": "13:09"
-  }
- },
- {
-  "date": "2026-12-23",
-  "park": "ak",
-  "title": "Animal Kingdom, visit 2: Avatar Flight of Passage first",
-  "rides": [
-   "24cf863c-b6ba-4826-a056-0b698989cbf7",
-   "d5dfc051-f951-40ac-8774-3e9961331ab9",
-   "1a8ea967-229a-42a0-8290-59b036c84e14",
-   "1b15c77b-0311-4171-8e59-7f38e6d60754"
-  ],
-  "steps": [
-   "Early Entry 7:36 am. Rides in this order: Avatar Flight of Passage (about 39 min wait), Bluey's Wild World at Conservation Station (about 21 min wait)",
-   "After lunch, slow down: Maharajah Jungle Trek, Zootopia: Better Zoogether!, then a show or a rest",
-   "Midday break, back for the evening"
-  ],
-  "xmas": [
-   "Mickey's Once Upon a Christmastime Parade is part of the paid Christmas party, so skip it. The free Disney Festival of Fantasy Parade runs in the afternoon",
-   "Frozen Holiday Surprise on the castle stage",
-   "Happily Ever After fireworks"
-  ],
-  "food": [
-   [
-    "Breakfast, 6:45",
-    "Hotel food court (Centertown Market) or groceries from the room",
-    []
-   ],
-   [
-    "Snack, about 9:30",
-    "After TRON and Space Mountain",
-    [
-     "1b9a6231"
-    ]
-   ],
-   [
-    "Lunch, 11:30",
-    "Right where the morning rides end",
-    [
-     "5135ff2e",
-     "5af2c3a9"
-    ]
-   ],
-   [
-    "Dinner, 5:30",
-    "After the break, before the evening rides",
-    [
-     "ab1b9ce7",
-     "48d0c81e"
+     "d3461b18",
+     "ce284609"
     ]
    ],
    [
     "Treat before the fireworks",
-    "",
-    [
-     "5f42b43a",
-     "a5098eb1"
-    ]
-   ]
-  ],
-  "shows": [
-   "f819079e",
-   "ee56b2f3",
-   "46a67154",
-   "d69261dc",
-   "22b78ed9"
-  ],
-  "at": {
-   "24cf863c-b6ba-4826-a056-0b698989cbf7": "07:36",
-   "d5dfc051-f951-40ac-8774-3e9961331ab9": "08:47",
-   "1a8ea967-229a-42a0-8290-59b036c84e14": "13:12",
-   "1b15c77b-0311-4171-8e59-7f38e6d60754": "13:51"
-  }
- },
- {
-  "date": "2026-12-24",
-  "park": "mk",
-  "title": "Magic Kingdom, visit 1: Jingle Cruise first",
-  "rides": [
-   "796b0a25-c51e-456e-9bb8-50a324e301b3",
-   "de3309ca-97d5-4211-bffe-739fed47e92f",
-   "2551a77d-023f-4ab1-9a19-8afec0190f39",
-   "86a41273-5f15-4b54-93b6-829f140e5161",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c",
-   "72c7343a-f7fb-4f66-95df-c91016de7338",
-   "f163ddcd-43e1-488d-8276-2381c1db0a39",
-   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d",
-   "6fd1e225-53a0-4a80-a577-4bbc9a471075",
-   "30fe3c64-af71-4c66-a54b-aa61fd7af177",
-   "7c5e1e02-3a44-4151-9005-44066d5ba1da",
-   "f5aad2d4-a419-4384-bd9a-42f86385c750"
-  ],
-  "steps": [
-   "Early Entry 7:34 am. Rides in this order: Jingle Cruise (about 22 min wait), Big Thunder Mountain Railroad (about 20 min wait), Haunted Mansion (about 30 min wait), Peter Pan's Flight (about 57 min wait), Seven Dwarfs Mine Train, Buzz Lightyear's Space Ranger Spin (about 42 min wait)",
-   "After lunch, slow down: Tomorrowland Speedway (about 36 min wait), Pirates of the Caribbean (about 48 min wait), then a show or a rest",
-   "Evening, before the show: Walt Disney's Enchanted Tiki Room, Swiss Family Treehouse, Mickey's PhilharMagic (about 23 min wait), \"it's a small world\" (about 26 min wait)"
-  ],
-  "xmas": [
-   "Candlelight Processional narrated by Jodi Benson, the voice of Ariel, on 24 and 25 Dec. Queues start hours early: go for the 16:45 show",
-   "Meet Santa Claus in CommuniCore Hall (last day 24 Dec)",
-   "Holiday storytellers and JOYFUL! round World Showcase",
-   "Luminous fireworks to finish"
-  ],
-  "food": [
-   [
-    "Breakfast, 7:45",
-    "Hotel food court (Centertown Market) or groceries from the room. Early Entry is 8:30",
-    []
-   ],
-   [
-    "Snack, about 10am",
-    "France, after Remy",
+    "Eat it on the way to the viewing spot",
     [
      "0b543ab9"
-    ]
-   ],
-   [
-    "Lunch, 11:45",
-    "Round the lagoon: France, UK and Morocco are next to each other",
-    [
-     "67186665",
-     "74f13ee5",
-     "d3461b18"
-    ]
-   ],
-   [
-    "Dinner, 4:30",
-    "Eat before Candlelight so you get a good seat",
-    [
-     "ce284609",
-     "0e673d4b",
-     "3f3ef6db"
-    ]
-   ],
-   [
-    "Treat",
-    "Karamell-Küche and the crêpe stand are on the way to the fireworks",
-    [
-     "85352291"
     ]
    ]
   ],
   "shows": [
    "016df02f",
    "dec242f1",
+   "59077748",
+   "f8dfc8f9",
    "60cd5f33",
-   "15041177",
-   "3dbf1ff2"
+   "15041177"
   ],
   "at": {
-   "796b0a25-c51e-456e-9bb8-50a324e301b3": "07:34",
-   "de3309ca-97d5-4211-bffe-739fed47e92f": "08:13",
-   "2551a77d-023f-4ab1-9a19-8afec0190f39": "08:44",
-   "86a41273-5f15-4b54-93b6-829f140e5161": "09:26",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c": "10:35",
-   "72c7343a-f7fb-4f66-95df-c91016de7338": "10:59",
-   "f163ddcd-43e1-488d-8276-2381c1db0a39": "13:02",
-   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d": "13:56",
-   "6fd1e225-53a0-4a80-a577-4bbc9a471075": "16:41",
-   "30fe3c64-af71-4c66-a54b-aa61fd7af177": "17:18",
-   "7c5e1e02-3a44-4151-9005-44066d5ba1da": "17:51",
-   "f5aad2d4-a419-4384-bd9a-42f86385c750": "18:33"
+   "e3549451-b284-453d-9c31-e3b1207abd79": "08:37",
+   "8d7ccdb1-a22b-4e26-8dc8-65b1938ed5f0": "09:27",
+   "22f48b73-01df-460e-8969-9eb2b4ae836c": "10:49",
+   "75449e85-c410-4cef-a368-9d2ea5d52b58": "11:25",
+   "81b15dfd-cf6a-466f-be59-3dd65d2a2807": "13:02",
+   "fb076275-0570-4d62-b2a9-4d6515130fa3": "14:03"
+  }
+ },
+ {
+  "date": "2026-12-22",
+  "park": "ak",
+  "title": "Animal Kingdom, visit 1: Avatar Flight of Passage first",
+  "rides": [
+   "24cf863c-b6ba-4826-a056-0b698989cbf7",
+   "64a6915f-a835-4226-ba5c-8389fc4cade3",
+   "1b15c77b-0311-4171-8e59-7f38e6d60754"
+  ],
+  "steps": [
+   "Leave the hotel at 6:50 am: Bus from Caribbean Beach (about 20 min)",
+   "Early Entry 7:36 am. Rides in this order: Avatar Flight of Passage (about 35 min wait), Expedition Everest - Legend of the Forbidden Mountain (about 44 min wait)",
+   "After lunch, slow down: Zootopia: Better Zoogether! (about 16 min wait), then a show or a rest",
+   "Leave by about 1:29 pm for the pool and a rest, early dinner at the hotel",
+   "Magic Kingdom closes at 6pm tonight for a ticketed party, so today is the right day to skip it"
+  ],
+  "xmas": [
+   "Merry Menagerie: giant puppet animals dressed for winter, near Discovery Island (morning and early afternoon)",
+   "Tree of Life Awakenings after dark, with holiday stories on the tree"
+  ],
+  "food": [
+   [
+    "Breakfast, 6:20",
+    "Hotel food court (Centertown Market) or groceries from the room. Leave the hotel at 6:50 for Early Entry at 7:30",
+    []
+   ],
+   [
+    "Snack, about 10am",
+    "Near Expedition Everest",
+    [
+     "859a02c9"
+    ]
+   ],
+   [
+    "Lunch, 11:30",
+    "Eat before the noon rush. Near Expedition Everest",
+    [
+     "6730b8bb",
+     "665cc4c1"
+    ]
+   ],
+   [
+    "Dinner, 5:30",
+    "Rest first. Hotel food court, or a counter-service place at Disney Springs. Centertown Market uses a meal credit",
+    []
+   ]
+  ],
+  "shows": [
+   "54bacde1",
+   "3a4e0f49",
+   "95712b31",
+   "2a55aee6"
+  ],
+  "at": {
+   "24cf863c-b6ba-4826-a056-0b698989cbf7": "07:36",
+   "64a6915f-a835-4226-ba5c-8389fc4cade3": "08:32",
+   "1b15c77b-0311-4171-8e59-7f38e6d60754": "13:05"
+  }
+ },
+ {
+  "date": "2026-12-23",
+  "park": "ak",
+  "title": "Animal Kingdom, visit 2: Na'vi River Journey first",
+  "rides": [
+   "7a5af3b7-9bc1-4962-92d0-3ea9c9ce35f0",
+   "64a6915f-a835-4226-ba5c-8389fc4cade3"
+  ],
+  "steps": [
+   "Leave the hotel at 6:50 am: Bus from Caribbean Beach (about 20 min)",
+   "Early Entry 7:36 am. Rides in this order: Na'vi River Journey (about 21 min wait), Expedition Everest - Legend of the Forbidden Mountain (about 48 min wait)",
+   "Leave by about 1:00 pm for the pool and a rest, early dinner at the hotel"
+  ],
+  "xmas": [
+   "Merry Menagerie: giant puppet animals dressed for winter, near Discovery Island (morning and early afternoon)",
+   "Tree of Life Awakenings after dark, with holiday stories on the tree"
+  ],
+  "food": [
+   [
+    "Breakfast, 6:20",
+    "Hotel food court (Centertown Market) or groceries from the room. Leave the hotel at 6:50 for Early Entry at 7:30",
+    []
+   ],
+   [
+    "Snack, about 10am",
+    "Near Expedition Everest",
+    [
+     "859a02c9"
+    ]
+   ],
+   [
+    "Lunch, 11:30",
+    "Eat before the noon rush. Near Expedition Everest",
+    [
+     "6730b8bb",
+     "665cc4c1"
+    ]
+   ],
+   [
+    "Dinner, 5:30",
+    "Rest first. Hotel food court, or a counter-service place at Disney Springs. Centertown Market uses a meal credit",
+    []
+   ]
+  ],
+  "shows": [
+   "54bacde1",
+   "3a4e0f49",
+   "95712b31",
+   "2a55aee6"
+  ],
+  "at": {
+   "7a5af3b7-9bc1-4962-92d0-3ea9c9ce35f0": "07:36",
+   "64a6915f-a835-4226-ba5c-8389fc4cade3": "08:20"
+  }
+ },
+ {
+  "date": "2026-12-24",
+  "park": "mk",
+  "title": "Magic Kingdom, visit 1: TRON Lightcycle / Run first",
+  "rides": [
+   "5a43d1a7-ad53-4d25-abfe-25625f0da304",
+   "72c7343a-f7fb-4f66-95df-c91016de7338",
+   "ffcfeaa2-1416-4920-a1ed-543c1a1695c4",
+   "9d4d5229-7142-44b6-b4fb-528920969a2c",
+   "0aae716c-af13-4439-b638-d75fb1649df3",
+   "f163ddcd-43e1-488d-8276-2381c1db0a39",
+   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d",
+   "96455de6-f4f1-403c-9391-bf8396979149",
+   "7c5e1e02-3a44-4151-9005-44066d5ba1da",
+   "f5aad2d4-a419-4384-bd9a-42f86385c750",
+   "890fa430-89c0-4a3f-96c9-11597888005e"
+  ],
+  "steps": [
+   "Leave the hotel at 6:45 am: Bus from Caribbean Beach (about 25 min)",
+   "Early Entry 7:37 am. Rides in this order: TRON Lightcycle / Run (about 25 min wait), Buzz Lightyear's Space Ranger Spin, Tomorrowland Transit Authority PeopleMover, Seven Dwarfs Mine Train (about 74 min wait), Mad Tea Party (about 33 min wait), Tomorrowland Speedway (about 36 min wait)",
+   "After lunch, slow down: Pirates of the Caribbean (about 48 min wait), The Magic Carpets of Aladdin (about 31 min wait), then a show or a rest",
+   "Evening, before the show: Mickey's PhilharMagic (about 20 min wait), \"it's a small world\" (about 40 min wait), Dumbo the Flying Elephant (about 35 min wait)",
+   "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
+   "Happily Ever After at 8:00 pm: be in place about 45 min early"
+  ],
+  "xmas": [
+   "Disney Starlight: Dream the Night Away, the night parade",
+   "Frozen Holiday Surprise on the castle stage in the evening",
+   "Happily Ever After fireworks",
+   "Mickey's Once Upon a Christmastime Parade is part of the paid Christmas party, so skip it. The free Disney Festival of Fantasy Parade runs in the afternoon",
+   "Jingle Cruise is best after dark with the lights on"
+  ],
+  "food": [
+   [
+    "Breakfast, 6:15",
+    "Hotel food court (Centertown Market) or groceries from the room. Leave the hotel at 6:45 for Early Entry at 7:30",
+    []
+   ],
+   [
+    "Snack, about 10am",
+    "Near Seven Dwarfs Mine Train",
+    [
+     "ab89d1f3",
+     "5f42b43a"
+    ]
+   ],
+   [
+    "Lunch, 11:30",
+    "Eat before the noon rush. Near Tomorrowland Speedway",
+    [
+     "5135ff2e",
+     "4c1ccb9e",
+     "4bbaa21d"
+    ]
+   ],
+   [
+    "Dinner, 5:00",
+    "Before Happily Ever After. Counter service takes a meal credit",
+    [
+     "48d0c81e",
+     "5af2c3a9",
+     "ab1b9ce7"
+    ]
+   ],
+   [
+    "Treat before the fireworks",
+    "Eat it on the way to the viewing spot",
+    [
+     "a5098eb1",
+     "1b9a6231"
+    ]
+   ]
+  ],
+  "shows": [
+   "f819079e",
+   "4c31b3ad",
+   "ee56b2f3",
+   "46a67154",
+   "d69261dc",
+   "22b78ed9"
+  ],
+  "at": {
+   "5a43d1a7-ad53-4d25-abfe-25625f0da304": "07:37",
+   "72c7343a-f7fb-4f66-95df-c91016de7338": "08:13",
+   "ffcfeaa2-1416-4920-a1ed-543c1a1695c4": "08:36",
+   "9d4d5229-7142-44b6-b4fb-528920969a2c": "09:06",
+   "0aae716c-af13-4439-b638-d75fb1649df3": "10:28",
+   "f163ddcd-43e1-488d-8276-2381c1db0a39": "11:08",
+   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d": "13:09",
+   "96455de6-f4f1-403c-9391-bf8396979149": "14:12",
+   "7c5e1e02-3a44-4151-9005-44066d5ba1da": "16:45",
+   "f5aad2d4-a419-4384-bd9a-42f86385c750": "17:24",
+   "890fa430-89c0-4a3f-96c9-11597888005e": "18:22"
   }
  },
  {
   "date": "2026-12-25",
   "park": "mk",
-  "title": "Magic Kingdom, visit 2: TRON Lightcycle / Run first",
+  "title": "Magic Kingdom, visit 2: Jingle Cruise first",
   "rides": [
-   "5a43d1a7-ad53-4d25-abfe-25625f0da304",
-   "72c7343a-f7fb-4f66-95df-c91016de7338",
-   "ffcfeaa2-1416-4920-a1ed-543c1a1695c4",
-   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d",
-   "f5aad2d4-a419-4384-bd9a-42f86385c750",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c",
-   "f163ddcd-43e1-488d-8276-2381c1db0a39",
-   "0aae716c-af13-4439-b638-d75fb1649df3",
-   "d9d12438-d999-4482-894b-8955fdb20ccf",
-   "96455de6-f4f1-403c-9391-bf8396979149",
-   "e8f0b426-7645-4ea3-8b41-b94ae7091a41",
-   "890fa430-89c0-4a3f-96c9-11597888005e"
-  ],
-  "steps": [
-   "Early Entry 7:37 am. Rides in this order: TRON Lightcycle / Run (about 26 min wait), Buzz Lightyear's Space Ranger Spin, Tomorrowland Transit Authority PeopleMover, Pirates of the Caribbean (about 28 min wait), \"it's a small world\" (about 31 min wait), Seven Dwarfs Mine Train, Tomorrowland Speedway (about 38 min wait)",
-   "After lunch, slow down: Mad Tea Party (about 38 min wait), Astro Orbiter (about 39 min wait), then a show or a rest",
-   "Evening, before the show: The Magic Carpets of Aladdin (about 38 min wait), Monsters, Inc. Laugh Floor (about 15 min wait), Dumbo the Flying Elephant (about 37 min wait)",
-   "Presents at the hotel first. Christmas Day is the busiest day of the year"
-  ],
-  "xmas": [
-   "Sunset Seasons Greetings projections on Tower of Terror after dark",
-   "Fantasmic! in the evening"
-  ],
-  "food": [
-   [
-    "Breakfast, 7:45",
-    "Hotel food court (Centertown Market) or groceries from the room. Open presents first, Early Entry is 8:30",
-    []
-   ],
-   [
-    "Snack, about 10:30",
-    "Galaxy's Edge",
-    [
-     "6a696644",
-     "43891eb1"
-    ]
-   ],
-   [
-    "Lunch, 11:00",
-    "Christmas Day is the busiest of the year, so eat early or after 1:30pm",
-    [
-     "83edcec8",
-     "07b8c193",
-     "451855cc"
-    ]
-   ],
-   [
-    "Dinner, 5:00",
-    "Early, before Fantasmic. For a sit-down Christmas dinner check the app for cancellations (not on your plan)",
-    [
-     "a595b641",
-     "a8804f66",
-     "d9dbd260"
-    ]
-   ]
-  ],
-  "shows": [
-   "375197ac",
-   "d91a0e9a",
-   "42328c39"
-  ],
-  "at": {
-   "5a43d1a7-ad53-4d25-abfe-25625f0da304": "07:37",
-   "72c7343a-f7fb-4f66-95df-c91016de7338": "08:14",
-   "ffcfeaa2-1416-4920-a1ed-543c1a1695c4": "08:35",
-   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d": "09:10",
-   "f5aad2d4-a419-4384-bd9a-42f86385c750": "09:58",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c": "10:45",
-   "f163ddcd-43e1-488d-8276-2381c1db0a39": "11:07",
-   "0aae716c-af13-4439-b638-d75fb1649df3": "13:02",
-   "d9d12438-d999-4482-894b-8955fdb20ccf": "13:49",
-   "96455de6-f4f1-403c-9391-bf8396979149": "16:48",
-   "e8f0b426-7645-4ea3-8b41-b94ae7091a41": "17:38",
-   "890fa430-89c0-4a3f-96c9-11597888005e": "18:21"
-  }
- },
- {
-  "date": "2026-12-26",
-  "park": "mk",
-  "title": "Magic Kingdom, visit 3: Space Mountain first",
-  "rides": [
-   "b2260923-9315-40fd-9c6b-44dd811dbe64",
-   "72c7343a-f7fb-4f66-95df-c91016de7338",
+   "796b0a25-c51e-456e-9bb8-50a324e301b3",
    "de3309ca-97d5-4211-bffe-739fed47e92f",
+   "2551a77d-023f-4ab1-9a19-8afec0190f39",
+   "86a41273-5f15-4b54-93b6-829f140e5161",
    "352feb94-e52e-45eb-9c92-e4b44c6b1a9d",
-   "3cba0cb4-e2a6-402c-93ee-c11ffcb127ef",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c"
+   "72c7343a-f7fb-4f66-95df-c91016de7338",
+   "f163ddcd-43e1-488d-8276-2381c1db0a39",
+   "ffcfeaa2-1416-4920-a1ed-543c1a1695c4",
+   "e8f0b426-7645-4ea3-8b41-b94ae7091a41",
+   "f5aad2d4-a419-4384-bd9a-42f86385c750"
   ],
   "steps": [
-   "Early Entry 7:36 am. Rides in this order: Space Mountain (about 19 min wait), Buzz Lightyear's Space Ranger Spin, Big Thunder Mountain Railroad (about 41 min wait), Pirates of the Caribbean (about 36 min wait), Under the Sea - Journey of The Little Mermaid (about 47 min wait), Seven Dwarfs Mine Train",
-   "Long break in the afternoon"
+   "Leave the hotel at 6:45 am: Bus from Caribbean Beach (about 25 min)",
+   "Early Entry 7:34 am. Rides in this order: Jingle Cruise (about 22 min wait), Big Thunder Mountain Railroad (about 20 min wait), Haunted Mansion (about 31 min wait), Peter Pan's Flight (about 59 min wait), Pirates of the Caribbean (about 48 min wait)",
+   "After lunch, slow down: Buzz Lightyear's Space Ranger Spin (about 54 min wait), Tomorrowland Speedway (about 31 min wait), then a show or a rest",
+   "Evening, before the show: Tomorrowland Transit Authority PeopleMover (about 31 min wait), Monsters, Inc. Laugh Floor (about 16 min wait), \"it's a small world\" (about 33 min wait)",
+   "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
+   "Happily Ever After at 8:00 pm: be in place about 45 min early",
+   "Presents at the hotel first. Christmas Day is the busiest day of the year, so eat early"
   ],
   "xmas": [
+   "Disney Starlight: Dream the Night Away, the night parade",
+   "Frozen Holiday Surprise on the castle stage in the evening",
+   "Happily Ever After fireworks",
    "Mickey's Once Upon a Christmastime Parade is part of the paid Christmas party, so skip it. The free Disney Festival of Fantasy Parade runs in the afternoon",
-   "Frozen Holiday Surprise",
-   "Happily Ever After fireworks"
+   "Jingle Cruise is best after dark with the lights on"
   ],
   "food": [
    [
-    "Breakfast, 6:45",
-    "Hotel food court (Centertown Market) or groceries from the room",
+    "Breakfast, 6:15",
+    "Hotel food court (Centertown Market) or groceries from the room. Leave the hotel at 6:45 for Early Entry at 7:30",
     []
    ],
    [
-    "Snack, about 9:30",
-    "Fantasyland",
+    "Snack, about 10am",
+    "Near Peter Pan's Flight",
     [
+     "5f42b43a",
      "ab89d1f3"
     ]
    ],
    [
     "Lunch, 11:00",
-    "Eat early. Counters are packed by noon on the busiest week of the year",
+    "Busiest week of the year, so eat early or after 1:30pm. Near Pirates of the Caribbean",
     [
-     "4bbaa21d",
-     "5135ff2e",
-     "5af2c3a9"
+     "ab1b9ce7",
+     "5af2c3a9",
+     "48d0c81e"
     ]
    ],
    [
     "Dinner, 5:00",
-    "Before the evening rides and fireworks",
+    "Before Happily Ever After. Counter service takes a meal credit",
     [
-     "ab1b9ce7",
-     "48d0c81e"
+     "4c1ccb9e",
+     "5135ff2e",
+     "4bbaa21d"
+    ]
+   ],
+   [
+    "Treat before the fireworks",
+    "Eat it on the way to the viewing spot",
+    [
+     "a5098eb1",
+     "1b9a6231"
     ]
    ]
   ],
   "shows": [
+   "f819079e",
    "4c31b3ad",
    "ee56b2f3",
+   "46a67154",
    "d69261dc",
    "22b78ed9"
   ],
   "at": {
-   "b2260923-9315-40fd-9c6b-44dd811dbe64": "07:36",
-   "72c7343a-f7fb-4f66-95df-c91016de7338": "08:04",
-   "de3309ca-97d5-4211-bffe-739fed47e92f": "08:32",
-   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d": "09:24",
-   "3cba0cb4-e2a6-402c-93ee-c11ffcb127ef": "10:23",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c": "11:23"
+   "796b0a25-c51e-456e-9bb8-50a324e301b3": "07:34",
+   "de3309ca-97d5-4211-bffe-739fed47e92f": "08:14",
+   "2551a77d-023f-4ab1-9a19-8afec0190f39": "08:45",
+   "86a41273-5f15-4b54-93b6-829f140e5161": "09:28",
+   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d": "10:43",
+   "72c7343a-f7fb-4f66-95df-c91016de7338": "13:09",
+   "f163ddcd-43e1-488d-8276-2381c1db0a39": "14:15",
+   "ffcfeaa2-1416-4920-a1ed-543c1a1695c4": "16:43",
+   "e8f0b426-7645-4ea3-8b41-b94ae7091a41": "17:28",
+   "f5aad2d4-a419-4384-bd9a-42f86385c750": "18:13"
+  }
+ },
+ {
+  "date": "2026-12-26",
+  "park": "hs",
+  "title": "Hollywood Studios, visit 3: Slinky Dog Dash first",
+  "rides": [
+   "399aa0a1-98e2-4d2b-b297-2b451e9665e1",
+   "20b5daa8-e1ea-436f-830c-2d7d18d929b5"
+  ],
+  "steps": [
+   "Leave the hotel at 8:10 am: Skyliner, direct line from the resort",
+   "Early Entry 8:36 am. Rides in this order: Slinky Dog Dash (about 34 min wait), Toy Story Mania! (about 63 min wait)",
+   "Leave by about 1:00 pm for the pool and a rest, early dinner at the hotel"
+  ],
+  "xmas": [
+   "Sunset Seasons Greetings: holiday projections on Tower of Terror after dark",
+   "Fantasmic! in the evening",
+   "Hollywood Studios is open to 9:00 pm tonight (no Jollywood party)"
+  ],
+  "food": [
+   [
+    "Breakfast, 7:40",
+    "Hotel food court (Centertown Market) or groceries from the room. Leave the hotel at 8:10 for Early Entry at 8:30",
+    []
+   ],
+   [
+    "Snack, about 10am",
+    "Near Toy Story Mania!",
+    [
+     "43891eb1",
+     "6a696644"
+    ]
+   ],
+   [
+    "Lunch, 11:00",
+    "Busiest week of the year, so eat early or after 1:30pm. Near Toy Story Mania!",
+    [
+     "07b8c193",
+     "1ae86482",
+     "4ea1129c"
+    ]
+   ],
+   [
+    "Dinner, 5:30",
+    "Rest first. Hotel food court, or a counter-service place at Disney Springs. Centertown Market uses a meal credit",
+    []
+   ]
+  ],
+  "shows": [
+   "d91a0e9a",
+   "a7763ca6",
+   "375197ac",
+   "7357772c",
+   "42328c39"
+  ],
+  "at": {
+   "399aa0a1-98e2-4d2b-b297-2b451e9665e1": "08:36",
+   "20b5daa8-e1ea-436f-830c-2d7d18d929b5": "09:18"
   }
  },
  {
   "date": "2026-12-27",
   "park": "ep",
-  "title": "EPCOT, visit 3: Test Track first",
+  "title": "EPCOT, visit 3: Remy's Ratatouille Adventure first",
   "rides": [
-   "37ae57c5-feaf-4e47-8f27-4b385be200f0",
-   "8d7ccdb1-a22b-4e26-8dc8-65b1938ed5f0"
+   "1e735ffb-4868-47f1-b2cd-2ac1156cd5f0"
   ],
   "steps": [
    "Check out of the hotel. Bell Services can hold the bags",
-   "From 9:34 am. Rides in this order: Test Track, Frozen Ever After (about 75 min wait)",
+   "From 9:40 am. Rides in this order: Remy's Ratatouille Adventure (about 73 min wait)",
    "Leave Disney by 16:30. Check-in closes at 19:45, 60 min before the flight",
    "20:45 VS92 to Heathrow, lands 09:50 on Mon 28 Dec"
   ],
@@ -863,13 +872,12 @@ const DAYS=[
   ],
   "shows": [],
   "at": {
-   "37ae57c5-feaf-4e47-8f27-4b385be200f0": "09:34",
-   "8d7ccdb1-a22b-4e26-8dc8-65b1938ed5f0": "09:59"
+   "1e735ffb-4868-47f1-b2cd-2ac1156cd5f0": "09:40"
   }
  }
 ];
 const PLAN_META={
-"at": "2026-12-12 15:38",
+"at": "2026-12-12 16:53",
 "from": "2026-12-18",
 "notes": []
 };

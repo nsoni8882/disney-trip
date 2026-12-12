@@ -1,0 +1,24 @@
+{
+ "ak": {"xmas": [
+   {"t": "Merry Menagerie: giant puppet animals dressed for winter, near Discovery Island (morning and early afternoon)"},
+   {"t": "Tree of Life Awakenings after dark, with holiday stories on the tree"}]},
+ "mk": {"xmas": [
+   {"t": "Disney Starlight: Dream the Night Away, the night parade"},
+   {"t": "Frozen Holiday Surprise on the castle stage in the evening"},
+   {"t": "Happily Ever After fireworks"},
+   {"t": "Mickey's Once Upon a Christmastime Parade is part of the paid Christmas party, so skip it. The free Disney Festival of Fantasy Parade runs in the afternoon"},
+   {"t": "Jingle Cruise is best after dark with the lights on"}]},
+ "hs": {"xmas": [
+   {"t": "Sunset Seasons Greetings: holiday projections on Tower of Terror after dark"},
+   {"t": "Fantasmic! in the evening"}]},
+ "ep": {"xmas": [
+   {"t": "Candlelight Processional at America Gardens Theatre, 16:45, 18:30 and 20:00", "days": [21]},
+   {"t": "Candlelight Processional narrated by Jodi Benson, the voice of Ariel, on 24 and 25 Dec. Queues start hours early: go for the 16:45 show", "days": [24, 25]},
+   {"t": "JOYFUL! A Celebration of the Season, afternoon shows"},
+   {"t": "Holiday storytellers round World Showcase: Father Christmas (UK), Pere Noel (France), La Befana (Italy)"},
+   {"t": "Meet Santa Claus in CommuniCore Hall (last day 24 Dec)", "days": [18, 19, 20, 21, 22, 23, 24]},
+   {"t": "Guardians of the Galaxy plays Christmas songs this season"},
+   {"t": "Luminous fireworks at 21:15"}]},
+ "showDays": {"016df02f": [18, 19, 20, 21, 22, 23, 24], "15041177": [21, 24, 25]},
+ "dateNotes": {"2026-12-22": ["Magic Kingdom closes at 6pm tonight for a ticketed party, so today is the right day to skip it"], "2026-12-25": ["Presents at the hotel first. Christmas Day is the busiest day of the year, so eat early"]}
+}

@@ -3,6 +3,7 @@ Run: python3 plan.py && python3 gen.py (the GitHub Action .github/workflows/repl
 Model: value of a ride = kid priority^1.6 x type weight; cost = walking + forecast wait at the moment we would arrive.
 A beam search picks the best ride sequence per time block (morning rides, slower afternoon, evening before the show)."""
 import json, re, math, urllib.request, itertools, os, datetime, zoneinfo
+import extras
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 NOW = datetime.datetime.now(zoneinfo.ZoneInfo('America/New_York'))
 TODAY = os.environ.get('PLAN_TODAY') or NOW.strftime('%Y-%m-%d')
@@ -11,7 +12,7 @@ P = {'mk': '75ea578a-adc8-4116-a54d-dccb60765ef9', 'ep': '47f90d2c-e191-4239-a46
 NAME = {'mk': 'Magic Kingdom', 'ep': 'EPCOT', 'hs': 'Hollywood Studios', 'ak': 'Animal Kingdom'}
 src = open('../data.js').read()
 J = lambda n, nxt: json.loads(re.search(rf'const {n}=(.*?);\n(?:const {nxt}|$)', src, re.S).group(1))
-RIDES, SHOWS, PARKS = J('RIDES', 'FOOD'), J('SHOWS', 'DAYS'), json.loads(re.search(r'const PARKS=(.*?);\nconst RIDES', src, re.S).group(1))
+RIDES, SHOWS, FOOD, PARKS = J('RIDES', 'FOOD'), J('SHOWS', 'DAYS'), J('FOOD', 'SHOWS'), json.loads(re.search(r'const PARKS=(.*?);\nconst RIDES', src, re.S).group(1))
 get = lambda u: json.load(urllib.request.urlopen(u))
 ELYSIA_MAX_IN = 48
 # how crowded each trip day is vs the Saturday the forecast was taken on (my estimates: Christmas week is busier)
@@ -160,7 +161,7 @@ def steps(date, pk, tl, base):
     if am: out.append(f"{'Early Entry ' if ee < hours(pk, date)[1] and am[0][1] < hours(pk, date)[1] else 'From '}{fmt(am[0][1])}. Rides in this order: {j(am)}")
     if pm: out.append(f"After lunch, slow down: {j(pm)}, then a show or a rest")
     if ev: out.append(f"Evening, before the show: {j(ev)}")
-    if late: out.append(f"After Fantasmic, the Sunset Boulevard lines are short: {j(late)}")
+    if late: out.append((f"After Fantasmic, the Sunset Boulevard lines are short: " if pk == 'hs' else "Late evening, after the show: ") + j(late))
     return out + base
 # ---- which park on which day: each park twice, the two days side by side, unless that costs us a big event or a short party-night day
 DAY_LIST = [f'2026-12-{d}' for d in range(18, 26)]
@@ -227,9 +228,14 @@ def main():
     # 26 Dec catch-up: the park with the most unridden value (the app also carries anything we actually miss)
     if '2026-12-26' >= FROM:
         left = {pk: [r for r in pools[pk] if r['id'] not in done] for pk in P}
-        score = {pk: sum(val(r) for r in left[pk] if r['type'] not in SIT) for pk in P}
-        c = max(score, key=score.get)
-        res['2026-12-26'] = plan_day('2026-12-26', c, left[c] + [dict(r, rep=True) for r in allp[c] if r['id'] in done and r['k'] == 5], evening=False, end_rides=15 * 60)
+        prev = dict(sched).get('2026-12-25') or D['2026-12-25'].get('park')  # not the park we were in the day before
+        opts = {}
+        for pk in P:  # plan the day in each park and keep the one with the most worth riding
+            if pk == prev: continue
+            tl = plan_day('2026-12-26', pk, left[pk] + [dict(r, rep=True) for r in allp[pk] if r['id'] in done and r['k'] == 5], evening=False, end_rides=15 * 60)
+            opts[pk] = (sum(val(r) * (.55 if r.get('rep') else 1) for r, _, _ in tl), tl)
+        c = max(opts, key=lambda pk: opts[pk][0])
+        res['2026-12-26'] = opts[c][1]
         sched.append(('2026-12-26', c)); done |= {r['id'] for r, _, _ in res['2026-12-26']}
     # 27 Dec: leave Disney by 16:30; EPCOT morning only
     if '2026-12-27' >= FROM:
@@ -247,7 +253,11 @@ def main():
         d['title'] = f"{NAME[pk]}, visit {len(n)}: {tl[0][0]['name'].split(' - ')[0]} first" if tl else NAME[pk]
         base = [x for x in d['steps'] if re.search(r'Leave|leave|Check out|VS92|Midday|break|pool|bags|hotel', x)] if date != '2026-12-27' else d['steps']
         g = steps(date, pk, tl, [])
-        d['steps'] = (g + [x for x in base if not re.match(r'Early Entry|Flight|Safari', x)]) if date != '2026-12-27' else base[:1] + g + base[1:]
+        if date != '2026-12-27':  # commute, meals, shows and Christmas extras all follow from this park and ride order
+            ee_, op_, cl_ = hours(pk, date)
+            x = extras.build(date, pk, tl, ee_, op_, cl_, PARKS, FOOD, SHOWS, dist, fmt)
+            d['steps'] = x['head'] + g + x['tail']; d['food'], d['shows'], d['xmas'] = x['food'], x['shows'], x['xmas']
+        else: d['steps'] = base[:1] + g + base[1:]
         print(date, pk, [(r['name'][:22], fmt(a), w) for r, a, w in tl])
     json.dump(days, open('days.json', 'w'), indent=1, ensure_ascii=False)
     notes(sched)

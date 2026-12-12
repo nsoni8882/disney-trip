@@ -19,3 +19,6 @@ Static phone-first site for the family Orlando trip (17-27 Dec 2026), served by 
 
 ## Shared ride ticks
 Ticks sync through the Cloudflare Worker `trip-ticks` (`worker/`, KV store, `wrangler deploy`). The app merges its local list with the Worker's (`syncLog` in app.js); `tools/plan.py` reads them each morning so missed rides go back into the plan. `TICKS_KEY` in config.js is public by design and only lets this site write.
+
+## Plan checks
+`python3 tools/test_trip.py` fails if a day's park, rides, food, shows, Christmas lines, commute or times disagree, or data.js is stale. `plan.py` rebuilds all of those (via `extras.py` and `parkfacts.json`) every run, so after any plan change run: `cd tools && python3 plan.py && python3 gen.py && python3 test_trip.py`. The morning job runs the same and does not publish on failure.
