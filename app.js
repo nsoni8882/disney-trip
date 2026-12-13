@@ -5,6 +5,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const icon = n => `<svg class="i"><use href="#i-${n}"/></svg>`;
 const TZ = 'America/New_York';
 const DEPART = new Date('2026-12-17T14:30:00Z'); // 14:30 London (GMT)
+const untilFlight = () => { const ms = Math.max(0, DEPART - Date.now()); return [Math.floor(ms / 864e5), Math.floor(ms / 36e5) % 24, Math.floor(ms / 6e4) % 60, Math.floor(ms / 1e3) % 60]; }; // days, hours, minutes, seconds
 const RIDE = Object.fromEntries(RIDES.map(r => [r.id, r]));
 const DAY = Object.fromEntries(DAYS.map(d => [d.date, d]));
 const KID_MIN_IN = 48; // Elysia 122cm = 48.0in, Mason 136cm = 53.5in
@@ -364,10 +365,10 @@ function vToday() {
   const wx = WX?.current, near = nearPark();
   let h = '<div class="stack">';
   if (now.phase === 'pre') {
-    const ms = DEPART - Date.now(), D = Math.floor(ms / 864e5), H = Math.floor(ms / 36e5) % 24, M = Math.floor(ms / 6e4) % 60;
+    const [D, H, M, S] = untilFlight();
     h += `<div class="card hero">${heroBg(date)}<div class="label">Thu 17 Dec, VS91 from Heathrow at 14:30</div>
       <h1 class="title">Until we fly to Orlando</h1>
-      <div class="count num"><div><b>${num('cd', D)}</b><small>days</small></div><div><b>${num('ch', H)}</b><small>hours</small></div><div><b>${num('cm', M)}</b><small>minutes</small></div></div></div>`;
+      <div class="count num"><div><b>${num('cd', D)}</b><small>days</small></div><div><b>${num('ch', H)}</b><small>hours</small></div><div><b>${num('cm', M)}</b><small>minutes</small></div><div><b>${num('cs', S)}</b><small>seconds</small></div></div></div>`;
   } else {
     h += `<div class="card hero">${heroBg(date)}<div class="label">${fmtDay(date, { weekday: 'long', day: 'numeric', month: 'long' })}${now.phase === 'post' ? ' (trip finished)' : ''}</div>
       <h1 class="title">${esc(d?.title || 'Orlando')}</h1>
@@ -957,5 +958,11 @@ fresh(); render(); refresh(); fetchWx();
 setInterval(() => refresh(true), 120e3);
 setInterval(fetchWx, 30 * 60e3);
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {})); // works offline, see sw.js
-setInterval(() => { if (route().v === 'today' && tripNow().phase === 'pre' && !$('#logsheet').open) render(); }, 30e3);
+// countdown ticks every second: only its four numbers change (same rolling digits), the page is not redrawn
+setInterval(() => {
+  const c = $('#v-today .count'); if (!c || route().v !== 'today') return;
+  if (tripNow().phase !== 'pre') return render(); // flight day arrived: swap the countdown for the day view
+  untilFlight().forEach((v, i) => { const el = c.querySelector(`[data-num="c${'dhms'[i]}"]`); if (el) el.dataset.v = v; });
+  hydrateNums(c);
+}, 1e3);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { refresh(true); render(); } });
