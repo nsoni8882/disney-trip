@@ -63,7 +63,27 @@ C={
 'e7976e25':(0,1,3,'Gorillas, walk at your own pace'),
 '1a8ea967':(0,1,3,'Tigers, walk at your own pace'),
 '4f391f0e':(0,1,2,'Train to Conservation Station'),
+# added so the Rides list has every ride; those not in the plan are listed in NOPLAN
+'924a3b2c':(35,2,4,'Small coaster, only 35in. A good first coaster for Elysia'),
+'890fa430':(0,1,2,'Flying ride, the queue gets long'),
+'96455de6':(0,1,2,'Flying ride'),
+'273ddb8d':(0,1,1,''),
+'0aae716c':(0,1,2,''),
+'3cba0cb4':(0,1,2,''),
+'e76c93df':(0,1,2,''),
+'de737ffc':(0,1,2,''),
+'f010bc01':(0,1,1,'Splash play area, you will get wet'),
+'22f48b73':(0,1,2,''),
+'dae68dee':(0,1,2,'Water you can touch and walk through'),
+'57acb522':(0,1,2,''),
+'8c8cd77d':(0,1,1,''),
+'482169b9':(0,1,1,''),
+'d7669edc':(0,1,1,''),
+'d5dfc051':(0,1,2,''),
+'91237556':(0,1,1,''),
 }
+# NOPLAN: rides shown in the Rides list but never put on a day. To drop a ride from the plan, add its id here (do NOT delete it from C)
+NOPLAN={'0aae716c', '22f48b73', '273ddb8d', '3cba0cb4', '482169b9', '57acb522', '890fa430', '8c8cd77d', '91237556', '96455de6', 'd5dfc051', 'd7669edc', 'dae68dee', 'de737ffc', 'e76c93df', 'f010bc01'}
 D=json.load(open('descs.json'))
 import os
 IMG=json.load(open('images.json')) if os.path.exists('images.json') else {}
@@ -75,7 +95,7 @@ for park,pid in P.items():
     if x['entityType']!='ATTRACTION' or k not in C: continue
     h,t,kp,note=C[k]; L=x['location']
     name=x['name'].replace('’',"'").replace('™','')
-    rides.append(dict(id=x['id'],park=park,name=name,lat=round(L['latitude'],5),lng=round(L['longitude'],5),h=h,t=t,k=kp,note=note,type=D[k][0],desc=D[k][1],img=IMG.get(k),gal=GAL.get(k,[])[1:5]))
+    rides.append(dict(id=x['id'],park=park,name=name,lat=round(L['latitude'],5),lng=round(L['longitude'],5),h=h,t=t,k=kp,note=note,type=D[k][0],desc=D[k][1],img=IMG.get(k),gal=GAL.get(k,[])[1:5],**({'np':1} if k in NOPLAN else {})))
 assert len(rides)==len(C), (len(rides),len(C))
 full={r['id'][:8]:r['id'] for r in rides}
 days=json.load(open('days.json'))
@@ -100,6 +120,9 @@ for k,pk,kind,mins,pref,desc,note in json.load(open('shows.json')):
       sh.append(dict(id=k,park=pk,name=x['name'].replace('’',"'").replace('™','').split(' at ')[0],lat=round(L['latitude'],5),lng=round(L['longitude'],5),show=True,type=kind,mins=mins,pref=pref,desc=desc,note=note,t=t,img=IMG.get(k)))
 assert len(sh)==len(json.load(open('shows.json')))
 out='// Generated from api.themeparks.wiki on '+datetime.date.today().strftime('%d %b %Y')+' by tools/gen.py, rebuilt each morning by .github/workflows/replan.yml. h = min height in inches, t = thrill 1-3, k = kid priority 1-5\n'
+import showpics
+SP,PP=showpics.urls()
+out+='const SHOWPIC='+json.dumps(SP)+';\nconst PARKPIC='+json.dumps(PP)+';\n'
 out+='const PARKS='+json.dumps(json.load(open('parks.json')),indent=1)+';\n'
 out+='const RIDES='+json.dumps(rides,ensure_ascii=False)+';\n'
 out+='const FOOD='+json.dumps(fd,ensure_ascii=False)+';\n'

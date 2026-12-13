@@ -1,0 +1,57 @@
+"""Photos for the live show list (names come from themeparks.wiki, so match by name). First match wins; PARKPIC is the fallback. Photos are Disney's own, from disneyworld.disney.go.com/entertainment/<park>/."""
+G = 'vision-dam/digital/parks-platform/parks-global-assets/disney-world/'
+W = 'dam/wdpro-assets/parks-and-tickets/'
+SHOWPIC = [
+ ('Dapper Dans', G+'entertainment/dapper-dans/DapperDans-16x9.jpg'),
+ ("Casey's Corner", W+'entertainment/magic-kingdom/caseys-corner-pianist/caseys-corner-pianist-00.jpg'),
+ ('Ariel at Her Grotto', W+'entertainment/character-experience/magic-kingdom/character-meet-ariel-grotto-fantasyland/meet-ariel-character-grotto-16x9.jpg'),
+ ('Daring Disney Pals', W+'entertainment/character-experience/magic-kingdom/character-meet-minnie-daisy-donald-goofy/character-meet-and-greet-minnie-daisy-petes-silly-slideshow-00.jpg'),
+ ('Dashing Disney Pals', W+'entertainment/character-experience/magic-kingdom/character-meet-goofy-donald/character-meet-and-greet-goofy-donald-petes-silly-slideshow-00.jpg'),
+ ('Cinderella and Princess Tiana', G+'entertainment/meet/Cinderella_Tiana_PFTH_2026-16x9.jpg'),
+ ('Princess Fairytale Hall', G+'entertainment/meet/PFTH_Marquee-16x9.jpg'),
+ ('Santa Claus in Storybook', G+'events/mickeys-very-merry-christmas-party/MK16-MMMC1105-398-Edit_1-16x9.jpg'),
+ ('Mickey at Town Square', G+'entertainment/meet-greet/Meet-Mickey-at-Town-Square-16x9.jpg'),
+ ('Flag Retreat', G+'attractions/cinderella-castle/0506ZK_0106MS-16x9.jpg'),
+ ('Pluto', G+'entertainment/meet-greet/Pluto_02-16x9.jpg'),
+ ('Anna and Elsa', G+'entertainment/meet-greet/Anna-and-Elsa-New-Look-02-full-outside-16x9.jpg'),
+ ('JAMMitors', G+'entertainment/jammin-gardeners/2025_JAMMitors_MDX_Final-16x9.jpg'),
+ ('Rose & Crown', G+'dining/rose-crown/2022_Rose_Crown_Kelly_Richards_MDX_FINAL-16x9.jpg'),
+ ('Matsuriza|Daruma', W+'entertainment/epcot/matsuriza/matsuriza-00.jpg'),
+ ('Voices of Liberty', G+'entertainment/voices-of-liberty/VoicesofLiberty-Amy-011725-8-16x9.jpg'),
+ ('Canad', G+'events/holiday/entertainment/2019-Canadian-Holiday-Voyageurs-16x9.jpg'),
+ ('Legendary Warrior', W+'entertainment/character-experience/epcot/character-meet-mulan/character-meet-mulan-02.jpg'),
+ ('Figment', G+'entertainment/imageworks/Figment-16x9.jpg'),
+ ('Princess Aurora', W+'entertainment/character-experience/epcot/character-meet-aurora-france/character-meet-aurora-france-00.jpg'),
+ ('Three Caballeros', W+'entertainment/character-experience/epcot/character-meet-donald-duck-mexico/character-meet-donald-duck-mexico-00.jpg'),
+ ('Mexico|Mariachi|Encanto', G+'attractions/gran-fiesta-tour/240824WS-_5880-1-1-16x9.jpg'),
+ ('Acrobatico', G+'entertainment/live-performances/2025-Acrobatico-Final-MDX.jpg'),
+ ('Joy at Pixar', G+'events/summer/2024-activations-announcement/Joy_at_Pixar_Plaza-16x9.jpg'),
+ ('Clubhouse', G+'entertainment/disney-jr-mickey-mouse-clubhouse-live/Clubhouse-Live-8-L-16x9.jpg'),
+ ('Olaf', W+'entertainment/character-experience/hollywood-studios/character-meet-olaf-frozen/character-meet-olaf-frozen-03.jpg'),
+ ('First Order', G+'mdx/tiles/First-Order-Searches-for-the-Resistance-Media-16x9.jpg'),
+ ('Villains', G+'entertainment/disney-villains-unfairly-ever/0616ZL_4209OK_mm_R2-16x9.jpg'),
+ ('Edna', G+'campaign/pixar/DHS19-Edna0117-1031-16x9.jpg'),
+ ('Record Setters', G+'entertainment/live-performances/Record-Setters-final-16x9.jpg'),
+ ('Movie Magic', W+'entertainment/hollywood-studios/disney-movie-magic/new-disney-movie-magic-chinese-theater-16x9.jpg'),
+ ('Wonderful World of Animation', 'dam/disney-world/entertainment/hollywood-studios/wonderful-world-of-animation/wonderful-world-of-animation-16x9_1.jpg'),
+ ('Green Army', 'dam/disney-world/entertainment/hollywood-studios/green-army-drum-corps/green-army-men-drum-corps-16x9.jpg'),
+ ('Hollygroove', G+'entertainment/live-performances/Hollygroove-Swingin-final-16x9.jpg'),
+ ('Walt Disney Presents', G+'attractions/walt-disney-presents/240824WS-_4269-1-16x9.jpg'),
+ ('Toys in Toy Story', G+'events/holiday/entertainment/toystory-holiday-16x9.jpg'),
+ ('Adventurers Outpost', G+'entertainment/meet-greet/MM-AO-Updated-Feb-2026-16x9.jpg'),
+ ('Viva Gaia', G+'entertainment/performers/Viva-Gaia-16x9.jpg'),
+ ('Burudika', W+'entertainment/animal-kingdom/burudika/burudika-03.jpg'),
+ ('Winged Encounters', W+'entertainment/animal-kingdom/winged-encounters/wdw-kingdom-flight-00.jpg'),
+ ('Feathered Friends', G+'attractions/feathered-friends-in-flight/DSC_1721_Hero-16x9.jpg'),
+ ('Tam Tam', 'dam/wdpro-assets/gallery/entertainment/animal-kingdom/tam-tam-congo/tam-tam-congo-gallery01.jpg'),
+ ('Eco-Rhythmics', G+'entertainment/live-performances/Eco-Rythmics-Updated-Feb-2026-1x1.jpg'),
+ ('Moana', G+'entertainment/meet-greet/Moana-at-DAK-16x9.jpg'),
+ ('Zoogether', G+'attractions/zootopia-better-zoogether/DAK-Zootopia-Nick-Judy-11.12.25-19-1-16x9.jpg'),
+ ('Santa|Christmas|Hanukkah|Holiday|Noel|Père', G+'events/holiday/entertainment/1215ZP_6505MS_JRoh-16x9.jpg'),
+]
+# one photo per park for any show above does not match
+PARKPIC = {'mk': G+'attractions/cinderella-castle/0506ZK_0106MS-16x9.jpg', 'ep': G+'attractions/spaceship-earth/Spaceship-Earth-16x9.jpg',
+           'hs': G+'attractions/fantasmic/1024ZO_3792AFN_xak-16x9.jpg', 'ak': G+'attractions/tree-of-life/0926ZP_2586DR_xak-16x9.jpg'}
+B = 'https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/'
+def urls():
+    return [[p, B + u] for p, u in SHOWPIC], {k: B + u for k, u in PARKPIC.items()}

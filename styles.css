@@ -403,7 +403,7 @@ number-flow { --number-flow-mask-height: .2em; font-variant-numeric: tabular-num
 
 /* shows */
 .shows { list-style: none; margin: 0; padding: 0; }
-.shows li { display: grid; grid-template-columns: 52px 1fr; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); align-items: baseline; }
+.shows li { display: grid; grid-template-columns: 52px 56px 1fr; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); align-items: center; }
 .shows li:first-child { border-top: 0; }
 .shows .st { font-weight: 600; color: var(--gold); }
 .shows .sn small { display: block; font-size: 12px; margin-top: 2px; }

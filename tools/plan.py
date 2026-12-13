@@ -79,7 +79,7 @@ def hours(pk, date):
     ee = next((e for e in es if 'Early' in (e.get('description') or '')), None)
     return (mm(ee['openingTime'][11:16]) if ee else mm(op['openingTime'][11:16])), mm(op['openingTime'][11:16]), mm(op['closingTime'][11:16])
 def usable(r):
-    return ST.get(r['id'][:8], 'OK') == 'OK' and r['h'] <= ELYSIA_MAX_IN  # DOWN = a breakdown right now, normally back within hours
+    return ST.get(r['id'][:8], 'OK') == 'OK' and r['h'] <= ELYSIA_MAX_IN and not r.get('np')  # np = in the Rides list but kept off the plan (gen.py NOPLAN)  # DOWN = a breakdown right now, normally back within hours
 # ---- one block of rides
 LAMBDA = .12
 RATE = .2  # value points a spare minute is worth, so a beam does not drop the states that still have time  # one minute of walking or waiting costs this many value points

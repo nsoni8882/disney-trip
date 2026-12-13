@@ -249,13 +249,15 @@ function burst(x, y) { // little gold sparks when a ride is ticked
 // Shows with times today (live). Christmas ones get a tag; party-only ones say so.
 const XMAS = /holiday|christmas|santa|candlelight|jingle|joyful|merry|season|no[eë]l|befana|glisten|jollywood|frozen holiday|starlight|winter/i;
 const TICKETED = /jollywood|very merry/i;
+// photo for a live show: the planned show's own, else a name match from showpics.py, else the park's
+const showImg = (name, park) => (SHOWPIC.find(([p]) => new RegExp(p, 'i').test(name)) || [])[1] || PARKPIC[park];
 function vShows(park, max = 10) {
   const sh = LIVE[park]?.shows; if (!sh) return '<p class="sec">Loading show times</p>';
   const now = new Date().toISOString();
   const rows = sh.map(x => ({ ...x, next: x.times.find(t => new Date(t).toISOString() >= now) })).filter(x => x.next && !TICKETED.test(x.name))
     .sort((a, b) => a.next.localeCompare(b.next));
   if (!rows.length) return '<p class="sec">No more shows today.</p>';
-  return `<ul class="shows">${rows.slice(0, max).map((x, i) => { const k = SHOWS.find(s => s.park === park && x.name.startsWith(s.name)); return `<li class="rise" style="--i:${i}"${k ? ` data-show="${k.id}" role="button"` : ''}><span class="st num">${hhmm(x.next)}</span>
+  return `<ul class="shows">${rows.slice(0, max).map((x, i) => { const k = SHOWS.find(s => s.park === park && x.name.startsWith(s.name)); return `<li class="rise" style="--i:${i}"${k ? ` data-show="${k.id}" role="button"` : ''}><span class="st num">${hhmm(x.next)}</span>${pic({ park, type: 'Show', id: k?.id || '', img: k?.img || showImg(x.name, park) }, 'thumb')}
     <span class="sn">${esc(x.name)}${XMAS.test(x.name) ? ' <span class="tag xm">Christmas</span>' : ''}
     ${x.times.length > 1 ? `<small class="muted num">${x.times.filter(t => new Date(t).toISOString() >= now).slice(1, max > 10 ? 12 : 4).map(hhmm).join(' · ')}</small>` : ''}</span></li>`; }).join('')}</ul>`;
 }
@@ -311,7 +313,7 @@ function recommend(park, date) {
   const live = LIVE[park]?.map; if (!live) return [];
   const p = plan(date), planned = new Set([...p.base, ...p.carry].map(r => r.id));
   const here = nearPark() === park ? POS : null;
-  return RIDES.filter(r => r.park === park && r.k >= 2 && r.h <= KID_MIN_IN && live[r.id]?.status === 'OPERATING' && !skipped(r.id, date))
+  return RIDES.filter(r => r.park === park && r.k >= 2 && !r.np && r.h <= KID_MIN_IN && live[r.id]?.status === 'OPERATING' && !skipped(r.id, date))
     .map(r => {
       const wait = live[r.id].wait ?? 5, walk = here ? Math.round(dist(here, r) / 70) : null, n = timesDone(r.id);
       const cold = /Kali/.test(r.name) && (WX?.current?.temperature_2m ?? 30) < 20; // nobody wants a soaking when it's cold
@@ -538,8 +540,9 @@ function vTrip() {
 
 // ---------- ride directory ----------
 const DIR = { sort: 'near', notyet: false, f: 'all' };
-const RF = [['all', 'All rides'], ['shows', 'Shows'], ['fits', 'Only just fits'], ['thrill', 'Big thrills']];
-const rfPass = { all: () => true, shows: () => true, fits: r => r.h >= 47, thrill: r => r.t === 3 };
+const RF = [['all', 'All rides'], ['shows', 'Shows'], ['noplan', 'Not planned'], ['fits', 'Only just fits'], ['thrill', 'Big thrills']];
+const PLANNED = new Set(DAYS.flatMap(d => d.rides));  // a ride that is not on any day is a spare: still listed here so it can be swapped in
+const rfPass = { all: () => true, shows: () => true, noplan: r => !PLANNED.has(r.id), fits: r => r.h >= 47, thrill: r => r.t === 3 };
 function showsAll(park) { // every park's remaining shows today with all times, so any can be chosen
   return (park === 'all' ? Object.keys(PARKS) : [park]).map(p => `<div class="card"><div class="label"><span>${PARKS[p].name}</span><span class="muted">Remaining today</span></div>${vShows(p, 40)}</div>`).join('') + '<p class="foot">Shows need no extra ticket. Arrive 15 to 30 minutes early for a good seat.</p>';
 }
@@ -568,7 +571,7 @@ function vRides(arg) {
     <div class="rgrid" ${DIR.f === 'shows' ? 'hidden' : ''}>${list.map((r, i) => { const a = away(r), n = timesDone(r.id); return `<button class="rcard rise" style="--i:${i}" data-ride="${r.id}">
       ${pic(r, 'cover')}${badge(r)}${n ? `<span class="rdone">${icon('check')}${n}</span>` : ''}
       <span class="rbody"><span class="rname">${esc(r.name)}</span>
-        <span class="rmeta"><i class="pdot p-${r.park}"></i>${PARKS[r.park].short} · ${esc(r.type)}${r.h ? ` · ${r.h}in` : ''}</span>
+        <span class="rmeta"><i class="pdot p-${r.park}"></i>${PARKS[r.park].short} · ${esc(r.type)}${r.h ? ` · ${r.h}in` : ''}${PLANNED.has(r.id) ? '' : ' · not planned'}</span>
         ${a ? `<span class="raway">${a.txt} · ${a.walk}</span>` : ''}</span></button>`; }).join('') || '<p class="sec">Every ride here is ticked off.</p>'}</div></div>`;
 }
 
