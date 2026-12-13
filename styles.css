@@ -467,9 +467,9 @@ number-flow { --number-flow-mask-height: .2em; font-variant-numeric: tabular-num
 .live:active { transform: scale(.96); }
 .live.busy .live-dot { animation: breathe .5s ease-in-out infinite alternate; }
 .live.ok { color: var(--g); border-color: rgba(111,207,151,.3); }
-.live.ok .live-dot { background: var(--g); box-shadow: 0 0 8px 1px rgba(111,207,151,.75); }
+.live.ok .live-dot { background: var(--g); }
 .live.bad { color: var(--r); border-color: rgba(236,106,94,.35); }
-.live.bad .live-dot { background: var(--r); box-shadow: 0 0 8px 1px rgba(236,106,94,.75); }
+.live.bad .live-dot { background: var(--r); }
 .live.ok .live-dot::after, .live.bad .live-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: ping 1.6s var(--ease-out) infinite; }
 .live.bad .live-dot::after { animation-duration: 1.1s; }
 .live.wait .live-dot { animation: breathe .8s ease-in-out infinite alternate; }
