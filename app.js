@@ -12,7 +12,8 @@ const KID_MIN_IN = 48; // Elysia 122cm = 48.0in, Mason 136cm = 53.5in
 // ---------- storage ----------
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
-let LOG = load('wdw.log', []).filter(e => RIDE[e.id]);  // rides taken off the plan (Dumbo and the other little-kid rides) are dropped from old logs          // [{id, t}]
+const SHOWID = new Set(SHOWS.map(s => s.id)), known = id => RIDE[id] || SHOWID.has(id); // shows are ticked in the same shared log as rides
+let LOG = load('wdw.log', []).filter(e => known(e.id));  // rides taken off the plan (Dumbo and the other little-kid rides) are dropped from old logs          // [{id, t}]
 let GONE = load('wdw.gone', []);        // un-ticked entries, kept so the other phone drops them too
 const logKey = e => `${e.id}|${e.t}`;
 // Shared ticks: every change goes to the trip-ticks Worker, which merges what each phone sends. Offline just retries next time.
@@ -28,7 +29,7 @@ async function syncLog(pull) { // pull = just look for news (GET); otherwise sen
     const m = await r.json(), onSrv = new Set([...m.log, ...m.gone].map(logKey)), before = LOG.length + '|' + GONE.length + '|' + LOG.map(logKey).sort().join();
     const uni = (x, y) => [...new Map([...x, ...y].map(e => [logKey(e), e])).values()]; // keep ticks made while the request was in flight
     unsent = !!pull && (LOG.some(e => !onSrv.has(logKey(e))) || GONE.some(e => !onSrv.has(logKey(e)))); // something only this phone knows: send it
-    GONE = uni(m.gone, GONE); const g = new Set(GONE.map(logKey)); LOG = uni(m.log, LOG).filter(e => !g.has(logKey(e)) && RIDE[e.id]); save('wdw.log', LOG); save('wdw.gone', GONE);
+    GONE = uni(m.gone, GONE); const g = new Set(GONE.map(logKey)); LOG = uni(m.log, LOG).filter(e => !g.has(logKey(e)) && known(e.id)); save('wdw.log', LOG); save('wdw.gone', GONE);
     if (before !== LOG.length + '|' + GONE.length + '|' + LOG.map(logKey).sort().join() && typeof render === 'function') render();
   } catch { /* offline or key missing: ticks stay on this phone until the next sync */ }
   syncing = false;
@@ -138,13 +139,13 @@ function logRide(id, date) {
   if (date && doneOn(id, date)) { // untick: remove the latest log of this ride on that day
     const i = LOG.findLastIndex(l => l.id === id && orlandoDate(new Date(l.t)) === date);
     const [gone] = LOG.splice(i, 1); GONE.push(gone); saveLog(); render();
-    return toast(`Removed ${RIDE[id].name}`, () => { LOG.push({ ...gone, t: gone.t + 1 }); saveLog(); render(); });
+    return toast(`Removed ${PLACE[id].name}`, () => { LOG.push({ ...gone, t: gone.t + 1 }); saveLog(); render(); });
   }
   if (date && skipped(id, date)) { SKIP.splice(SKIP.indexOf(date + '|' + id), 1); save('wdw.skip', SKIP); }
   // ticking a ride on another day's plan logs it on that day (noon Orlando), so it shows as done there
   const entry = { id, t: !date || date === orlandoDate() ? Date.now() : Date.parse(date + 'T12:00:00-05:00') };
   LOG.push(entry); saveLog(); render();
-  toast(`Logged ${RIDE[id].name}`, () => { LOG = LOG.filter(l => l !== entry); GONE.push(entry); saveLog(); render(); });
+  toast(`Logged ${PLACE[id].name}`, () => { LOG = LOG.filter(l => l !== entry); GONE.push(entry); saveLog(); render(); });
 }
 let toastTimer;
 function toast(msg, undo) {
@@ -192,7 +193,9 @@ function showTimes(s, date) {
 function showRow(s, date) {
   const { times, usual } = showTimes(s, date); if (!times.length) return null;
   const pref = mins(s.pref), t = times.find(x => mins(x) >= pref) || times.at(-1), others = times.filter(x => x !== t).slice(0, 3);
-  return { t: mins(t), html: `<li class="show-row rise" style="--i:${rideRow.i = (rideRow.i || 0) + 1}"><span class="show-time num">${t}</span>
+  const done = doneOn(s.id, date);
+  return { t: mins(t), html: `<li class="show-row rise ${done ? 'done' : ''}" style="--i:${rideRow.i = (rideRow.i || 0) + 1}"><span class="show-time num">${t}</span>
+    <button class="tick" data-tick="${s.id}" data-date="${date || ''}" ${date > orlandoDate() ? 'disabled' : ''} aria-label="${done ? 'Untick' : 'Mark watched'} ${esc(s.name)}">${icon('check')}</button>
     <button class="ride-open" data-show="${s.id}">${pic(s, 'thumb')}<span class="ride-txt"><span class="rn">${esc(s.name)}</span>
     <span class="rm"><span class="tag show">${esc(s.type)}</span><span class="tag ok">Free</span>${s.mins} min${usual ? ' · usual time' : ''}${others.length ? ' · also ' + others.join(', ') : ''}</span></span></button></li>` };
 }
@@ -597,6 +600,7 @@ function vRide(id) {
     <h2 class="title">${esc(r.name)}</h2>
     ${r.t === 3 ? '<div class="kids"><span class="tag big">Big thrill</span></div>' : ''}
     ${liveDot(r.park)}
+    <p class="rs-desc">${esc(r.desc)}</p>
     <div class="rs-stats num ${a ? '' : 'three'}">
       <div><b>${wait}</b><small>${L?.status === 'OPERATING' && L.wait != null ? 'min wait now' : 'right now'}</small></div>
       <div><b>${r.h ? r.h + 'in' : 'Any'}</b><small>height</small></div>
@@ -604,7 +608,6 @@ function vRide(id) {
       <div><b>${num('n' + id, n)}</b><small>times ridden</small></div></div>
     ${rideRules(r)}
     ${plannedWhen(r)}
-    <p class="rs-desc">${esc(r.desc)}</p>
     ${when.length ? `<p class="muted rs-note">Ridden ${when.join(', ')}</p>` : ''}
     <div><div class="label" style="margin-bottom:4px">Eat near here</div>${nearestFood(r, ['q', 's'], 3, r.park).map(f => foodRow(f, [r])).join('')}</div>
     <div class="rs-act"><button class="btn gold" data-tick="${id}" data-date="${today}">${icon(doneOn(id, today) ? 'x' : 'check')}${doneOn(id, today) ? 'Untick today' : 'We rode it'}</button>
@@ -769,19 +772,19 @@ function drawTrail(animate) {
 
 // ---------- journal ----------
 function vJournal() {
-  const byDay = {};
-  for (const l of [...LOG].sort((a, b) => b.t - a.t)) (byDay[orlandoDate(new Date(l.t))] ||= []).push(l);
-  const uniq = new Set(LOG.map(l => l.id)), counts = {};
-  LOG.forEach(l => counts[l.id] = (counts[l.id] || 0) + 1);
+  const JL = LOG.filter(l => RIDE[l.id]), byDay = {}; // shows ticked off stay out of the ride journal
+  for (const l of [...JL].sort((a, b) => b.t - a.t)) (byDay[orlandoDate(new Date(l.t))] ||= []).push(l);
+  const uniq = new Set(JL.map(l => l.id)), counts = {};
+  JL.forEach(l => counts[l.id] = (counts[l.id] || 0) + 1);
   const fav = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
-  const parks = new Set(LOG.map(l => RIDE[l.id]?.park));
+  const parks = new Set(JL.map(l => RIDE[l.id]?.park));
   const time = t => new Date(t).toLocaleTimeString('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit' });
-  if (!LOG.length) return `<div class="stack"><h1 class="title">Our ride journal</h1>
+  if (!JL.length) return `<div class="stack"><h1 class="title">Our ride journal</h1>
     <div class="card empty"><div class="collage">${RIDES.filter(r => r.k === 5 && r.img).slice(0, 6).map((r, i) => `<span class="rise" style="--i:${i}" data-ride="${r.id}" role="button">${pic(r, 'cover')}</span>`).join('')}</div>
     <h2 class="title">Nothing ridden yet</h2><p class="sec">Tap Rode it after each ride. Every ride lands here with its photo and time, and draws your route on the map.</p></div></div>`;
   return `<div class="stack"><h1 class="title">Our ride journal</h1>
     <div class="card jstats num rise" style="--i:0">
-      <div><b>${num('j1', LOG.length)}</b><small>rides</small></div>
+      <div><b>${num('j1', JL.length)}</b><small>rides</small></div>
       <div><b>${num('j2', uniq.size)}</b><small>different rides</small></div>
       <div><b>${num('j3', parks.size)}</b><small>of 4 parks</small></div>
       ${fav?.[1] > 1 ? `<button class="jfav" data-ride="${fav[0]}">${pic(RIDE[fav[0]], 'thumb')}<span><small>Favourite so far</small>${esc(RIDE[fav[0]].name)} <span class="muted">x${fav[1]}</span></span></button>` : ''}</div>
