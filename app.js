@@ -772,28 +772,29 @@ function drawTrail(animate) {
 
 // ---------- journal ----------
 function vJournal() {
-  const JL = LOG.filter(l => RIDE[l.id]), byDay = {}; // shows ticked off stay out of the ride journal
-  for (const l of [...JL].sort((a, b) => b.t - a.t)) (byDay[orlandoDate(new Date(l.t))] ||= []).push(l);
+  const JL = LOG.filter(l => RIDE[l.id]), SL = LOG.filter(l => SHOWB[l.id]), byDay = {}; // stats count rides; the day lists hold shows too
+  for (const l of [...LOG].sort((a, b) => b.t - a.t)) (byDay[orlandoDate(new Date(l.t))] ||= []).push(l);
   const uniq = new Set(JL.map(l => l.id)), counts = {};
   JL.forEach(l => counts[l.id] = (counts[l.id] || 0) + 1);
   const fav = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
   const parks = new Set(JL.map(l => RIDE[l.id]?.park));
   const time = t => new Date(t).toLocaleTimeString('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit' });
-  if (!JL.length) return `<div class="stack"><h1 class="title">Our ride journal</h1>
+  if (!LOG.length) return `<div class="stack"><h1 class="title">Our journal</h1>
     <div class="card empty"><div class="collage">${RIDES.filter(r => r.k === 5 && r.img).slice(0, 6).map((r, i) => `<span class="rise" style="--i:${i}" data-ride="${r.id}" role="button">${pic(r, 'cover')}</span>`).join('')}</div>
-    <h2 class="title">Nothing ridden yet</h2><p class="sec">Tap Rode it after each ride. Every ride lands here with its photo and time, and draws your route on the map.</p></div></div>`;
-  return `<div class="stack"><h1 class="title">Our ride journal</h1>
+    <h2 class="title">Nothing logged yet</h2><p class="sec">Tick a ride or show after you do it. Each one lands here with its photo and time, and draws your route on the map.</p></div></div>`;
+  return `<div class="stack"><h1 class="title">Our journal</h1>
     <div class="card jstats num rise" style="--i:0">
       <div><b>${num('j1', JL.length)}</b><small>rides</small></div>
       <div><b>${num('j2', uniq.size)}</b><small>different rides</small></div>
       <div><b>${num('j3', parks.size)}</b><small>of 4 parks</small></div>
+      ${SL.length ? `<div><b>${num('j4', SL.length)}</b><small>show${SL.length > 1 ? 's' : ''}</small></div>` : ''}
       ${fav?.[1] > 1 ? `<button class="jfav" data-ride="${fav[0]}">${pic(RIDE[fav[0]], 'thumb')}<span><small>Favourite so far</small>${esc(RIDE[fav[0]].name)} <span class="muted">x${fav[1]}</span></span></button>` : ''}</div>
     ${Object.entries(byDay).map(([d, ls], di) => {
-      const pks = [...new Set(ls.map(l => RIDE[l.id].park))];
+      const pks = [...new Set(ls.map(l => PLACE[l.id].park))], nr = ls.filter(l => RIDE[l.id]).length, ns = ls.length - nr;
       return `<section class="jday rise" style="--i:${di + 1}"><div class="jday-h"><h2 class="title">${fmtDay(d, { weekday: 'long', day: 'numeric', month: 'long' })}</h2>
-        <span class="muted">${pks.map(p => `<i class="pdot p-${p}"></i> ${PARKS[p].name}`).join(' · ')} · ${ls.length} ride${ls.length > 1 ? 's' : ''}</span></div>
-        <div class="jstrip">${ls.map(l => `<div class="jitem"><button class="jpic" data-ride="${l.id}">${pic(RIDE[l.id], 'cover')}<span class="jtime">${time(l.t)}</span></button>
-          <div class="jname" data-ride="${l.id}" role="button">${esc(RIDE[l.id].name)}</div><button class="jdel" data-del="${l.t}" aria-label="Remove ${esc(RIDE[l.id].name)} at ${time(l.t)}">${icon('x')}</button></div>`).join('')}</div>
+        <span class="muted">${pks.map(p => `<i class="pdot p-${p}"></i> ${PARKS[p].name}`).join(' · ')} · ${[nr && `${nr} ride${nr > 1 ? 's' : ''}`, ns && `${ns} show${ns > 1 ? 's' : ''}`].filter(Boolean).join(', ')}</span></div>
+        <div class="jstrip">${ls.map(l => `<div class="jitem"><button class="jpic" data-ride="${l.id}">${pic(PLACE[l.id], 'cover')}<span class="jtime">${time(l.t)}</span></button>
+          <div class="jname" data-ride="${l.id}" role="button">${esc(PLACE[l.id].name)}</div><button class="jdel" data-del="${l.t}" aria-label="Remove ${esc(PLACE[l.id].name)} at ${time(l.t)}">${icon('x')}</button></div>`).join('')}</div>
         <a class="btn ghost small" href="#map/${pks[0]}" data-trailday="${d}">${icon('map')}See this day's route</a></section>`; }).join('')}
   </div>`;
 }
