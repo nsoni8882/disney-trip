@@ -170,6 +170,7 @@ select.parksel:focus-visible { outline: 2px solid var(--gold); outline-offset: 2
 .tick:disabled { opacity: .4; pointer-events: none; }
 .ride.done .tick, .show-row.done .tick, .shows li.done .tick { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); }
 .ride.done .rn { color: var(--t2); }
+.rn, .jfav { overflow-wrap: anywhere; }
 .rn { font-weight: 500; line-height: 1.3; }
 .rn small { color: var(--t3); font-weight: 400; margin-left: 4px; }
 .rm { font-size: 13px; color: var(--t3); margin-top: 2px; }
@@ -210,9 +211,9 @@ dialog::backdrop { background: rgba(5, 7, 12, .6); }
 .char-add { flex: none; display: flex; gap: 8px; }
 .char-add input { flex: 1; min-width: 0; min-height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line2); background: var(--s2); color: var(--t1); font: inherit; font-size: 16px; }
 
-.toast { position: fixed; left: 50%; bottom: calc(150px + env(safe-area-inset-bottom)); transform: translate(-50%, 8px); background: var(--t1); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s var(--ease); z-index: 50; display: flex; gap: 12px; align-items: center; }
+.toast { position: fixed; inset: auto auto calc(150px + env(safe-area-inset-bottom)) 50%; margin: 0; border: 0; width: max-content; max-width: calc(100vw - 32px); overflow-wrap: anywhere; transform: translate(-50%, 8px); background: var(--t1); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s var(--ease); z-index: 50; display: flex; gap: 12px; align-items: center; }
 .toast.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
-.toast button { background: none; border: 0; color: #6b4a00; font-weight: 600; padding: 0; }
+.toast button { flex: none; white-space: nowrap; background: none; border: 0; color: #6b4a00; font-weight: 600; padding: 0; }
 
 /* trip */
 .kv { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: 14px; }
@@ -391,7 +392,7 @@ number-flow { --number-flow-mask-height: .2em; font-variant-numeric: tabular-num
 .jtime { position: absolute; left: 8px; top: 8px; padding: 2px 6px; border: 0; border-radius: 6px; background: rgba(13,16,23,.82); color: var(--t1); font-family: inherit; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; color-scheme: dark; }
 .jnote { width: 100%; resize: vertical; min-height: 44px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line2); background: var(--s2); color: var(--t1); font: inherit; font-size: 16px; line-height: 1.4; }
 .jnote::placeholder, .char-add input::placeholder { color: var(--t3); }
-.jname { font-size: 13px; font-weight: 500; margin-top: 8px; line-height: 1.3; padding-right: 24px; }
+.jname { overflow-wrap: anywhere; font-size: 13px; font-weight: 500; margin-top: 8px; line-height: 1.3; padding-right: 24px; }
 .jdel { position: absolute; right: 0; bottom: 0; width: 24px; height: 24px; border: 0; background: none; color: var(--t3); display: grid; place-items: center; border-radius: 6px; }
 .jdel:hover { color: var(--r); background: var(--s2); }
 .jdel .i { width: 14px; height: 14px; }
@@ -644,3 +645,33 @@ body.has-card .fab { display: none; }
 .warn [data-ride] { text-decoration: underline; text-underline-offset: 2px; }
 .rules { border-radius: 12px; background: var(--s2); border: 1px solid var(--line); padding: 12px 16px; }
 .rules .label { margin-bottom: 8px; }
+
+/* ride rows: on a phone the wait and Skip drop to a second line, so the name keeps the full width */
+@media (max-width: 560px) {
+  .ride { grid-template-columns: 44px 1fr auto; grid-template-areas: "tick open open" ". wait skip"; row-gap: 0; }
+  .ride > .tick { grid-area: tick; } .ride > .ride-open { grid-area: open; } .ride > .wait { grid-area: wait; } .ride > .skip { grid-area: skip; }
+  .ride > .wait { display: flex; align-items: baseline; gap: 8px; text-align: left; min-width: 0; }
+  .ride > .wait b { font-size: 15px; } .ride > .wait small { display: inline; margin: 0; }
+  .nowait .ride > .wait { display: none; }
+}
+/* tap targets: 44px on touch */
+.skip { min-height: 44px; min-width: 44px; }
+@media (pointer: coarse) { .chip, .btn.small, .toggle { min-height: 44px; } }
+.gchip { position: relative; }
+.gchip::after { content: ''; position: absolute; inset: -6px -2px; }
+.jdel::after { content: ''; position: absolute; inset: -10px; }
+/* before the trip the tick circles only look, and the sheet says so */
+#log-list.pre .tick { opacity: .4; }
+.sec button[data-retry] { background: none; border: 0; color: var(--gold); font: inherit; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; padding: 0 4px; }
+/* Now on a wide screen: the ride list sits under Up next, not alone at the bottom */
+@media (min-width: 720px) {
+  #v-today .grid2 { grid-template-rows: auto 1fr; }
+  #v-today .grid2 > .stack { grid-column: 2; grid-row: 1 / span 2; }
+  #v-today .grid2 > .card { grid-column: 1; }
+}
+/* show rows on a phone: the time sits above, so the name keeps the full width */
+@media (max-width: 560px) {
+  .show-row { grid-template-columns: 44px 1fr; grid-template-areas: "time time" "tick open"; row-gap: 4px; }
+  .show-row > .show-time { grid-area: time; text-align: left; }
+  .show-row > .tick { grid-area: tick; } .show-row > .ride-open { grid-area: open; }
+}
