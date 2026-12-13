@@ -255,11 +255,12 @@ function hydrateNums(root = document) {
   if (!customElements.get('number-flow')) return;
   root.querySelectorAll('number-flow[data-num]').forEach(el => {
     const k = el.dataset.num, v = +el.dataset.v, prev = NUMS[k];
+    if (el.dataset.pad && !el.format) el.format = { minimumIntegerDigits: 2 }; // countdown: 04, not 4
     if (prev != null && prev !== v) { el.update(prev); requestAnimationFrame(() => el.update(v)); } else el.update(v);
     NUMS[k] = v;
   });
 }
-const num = (key, v) => `<number-flow data-num="${key}" data-v="${v}">${v}</number-flow>`;
+const num = (key, v, pad) => `<number-flow data-num="${key}" data-v="${v}"${pad ? ' data-pad="1"' : ''}>${pad ? String(v).padStart(2, '0') : v}</number-flow>`;
 function burst(x, y) { // little gold sparks when a ride is ticked
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const b = document.createElement('div'); b.className = 'burst'; b.style.left = x + 'px'; b.style.top = y + 'px';
@@ -368,7 +369,7 @@ function vToday() {
     const [D, H, M, S] = untilFlight();
     h += `<div class="card hero">${heroBg(date)}<div class="label">Thu 17 Dec, VS91 from Heathrow at 14:30</div>
       <h1 class="title">Until we fly to Orlando</h1>
-      <div class="count num"><div><b>${num('cd', D)}</b><small>days</small></div><div><b>${num('ch', H)}</b><small>hours</small></div><div><b>${num('cm', M)}</b><small>minutes</small></div><div><b>${num('cs', S)}</b><small>seconds</small></div></div></div>`;
+      <div class="count num"><div><b>${num('cd', D, 1)}</b><small>days</small></div><div><b>${num('ch', H, 1)}</b><small>hours</small></div><div><b>${num('cm', M, 1)}</b><small>minutes</small></div><div><b>${num('cs', S, 1)}</b><small>seconds</small></div></div></div>`;
   } else {
     h += `<div class="card hero">${heroBg(date)}<div class="label">${fmtDay(date, { weekday: 'long', day: 'numeric', month: 'long' })}${now.phase === 'post' ? ' (trip finished)' : ''}</div>
       <h1 class="title">${esc(d?.title || 'Orlando')}</h1>
