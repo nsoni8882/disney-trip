@@ -8,29 +8,22 @@ C={
 '86a41273':(0,1,5,'Short ride, long queue all day. Go early or late'),
 '5a43d1a7':(48,3,4,'Fast launch coaster. Elysia just makes 48in'),
 'b2260923':(44,3,4,'Coaster in the dark'),
-'de3309ca':(40,2,5,'Runaway mine train, great for both kids'),
+'de3309ca':(40,2,5,'Priority ride. Runaway mine train, great for both kids'),
 '73cb9445':(40,2,5,'Log flume with a big drop. You will get wet'),
 '352feb94':(0,1,5,'Boat ride, one small drop'),
 '2551a77d':(0,1,4,'Spooky but gentle'),
-'796b0a25':(0,1,4,'Jungle Cruise in its Christmas version'),
-'0d94ad60':(0,1,4,'Gentle, good for Elysia'),
-'3cba0cb4':(0,1,3,'Clamshell ride, rarely a long wait'),
-'f5aad2d4':(0,1,4,'Boat ride, fast moving queue'),
-'890fa430':(0,1,3,''),
-'924a3b2c':(35,2,3,'Small first coaster'),
-'0aae716c':(0,1,3,'Spinning teacups'),
-'273ddb8d':(0,1,2,''),
-'7c5e1e02':(0,1,4,'3D film, good sit down'),
+'796b0a25':(0,1,3,'Jungle Cruise in its Christmas version'),
+'0d94ad60':(0,1,4,'Priority ride. Pooh and friends'),
+'f5aad2d4':(0,1,3,'Boat ride, fast moving queue'),
+'7c5e1e02':(0,1,3,'3D film, good sit down'),
 '72c7343a':(0,1,5,'Laser shooting, compete for the high score'),
-'ffcfeaa2':(0,1,4,'Hardly any wait, a nice rest'),
+'ffcfeaa2':(0,1,3,'Hardly any wait, a nice rest'),
 'f163ddcd':(32,1,4,'Under 54in, so an adult rides with each child'),
-'d9d12438':(0,1,3,''),
+'d9d12438':(0,1,2,''),
 'e8f0b426':(0,1,3,'Comedy show, good sit down'),
-'96455de6':(0,1,3,''),
 '6fd1e225':(0,1,2,'Show, good sit down'),
 '0f57cecf':(0,1,2,'Show, good sit down'),
 '30fe3c64':(0,1,2,'Walk-through, lots of stairs'),
-'e76c93df':(0,1,3,'Interactive story with Belle'),
 'e39b831b':(0,1,2,'Steam train round the park'),
 '8183f3f2':(0,1,1,'Show'),
 '2ebfb38c':(0,1,1,'Show'),
@@ -42,15 +35,11 @@ C={
 '81b15dfd':(40,1,4,'Hang-glider film ride'),
 '5b6475ad':(40,2,3,'Pick Green, the gentler one (Orange needs 44in)'),
 '480fde8f':(0,1,3,'Slow ride inside the big ball'),
-'fb076275':(0,1,4,'Clamshell ride, then the aquarium'),
-'57acb522':(0,1,4,'Crush talks to the kids live'),
-'22f48b73':(0,1,3,'Boat ride inside the pyramid'),
+'fb076275':(0,1,3,'Clamshell ride, then the aquarium'),
 '75449e85':(0,1,3,''),
 '8f353879':(0,1,2,'Gentle boat ride through greenhouses'),
-'dae68dee':(0,1,3,'Walk-through, kids play with the water'),
 '61fb49f8':(0,1,1,'Film'),
 '1f542745':(0,1,1,'Show'),
-'8c8cd77d':(0,1,3,'Sing-along show'),
 '35ed719b':(0,1,2,'Short films, good sit down'),
 'ee070d46':(0,1,1,'Film'),
 # Hollywood Studios
@@ -59,7 +48,7 @@ C={
 '6e118e37':(0,1,5,'Trackless ride into a cartoon'),
 '20b5daa8':(0,1,5,'4D shooting game'),
 '34c4916b':(38,2,4,'Fly the Falcon. Mason pilots'),
-'d56506e2':(32,1,4,'Spinning ride, good for Elysia'),
+'d56506e2':(32,1,3,'Spinning ride, good for Elysia'),
 '3b290419':(40,2,4,'Motion simulator'),
 '6f6998e8':(40,3,3,'Sudden drops in the dark. Ask Elysia first'),
 'e516f303':(48,3,3,'Fast launch with loops. Elysia just makes 48in'),
@@ -69,9 +58,8 @@ C={
 '7a5af3b7':(0,1,4,'Gentle boat ride'),
 '32e01181':(0,1,5,'Animals are most awake in the morning'),
 '64a6915f':(44,3,4,'Coaster that goes backwards'),
-'d58d9262':(38,2,3,'You will get soaked. Maybe skip on a cold day'),
+'d58d9262':(38,2,4,'Priority ride. You will get soaked, so it is planned for a warm afternoon'),
 '1b15c77b':(0,1,4,'Zootopia show ride'),
-'d5dfc051':(0,1,4,'Bluey play area'),
 'e7976e25':(0,1,3,'Gorillas, walk at your own pace'),
 '1a8ea967':(0,1,3,'Tigers, walk at your own pace'),
 '4f391f0e':(0,1,2,'Train to Conservation Station'),
@@ -92,8 +80,9 @@ assert len(rides)==len(C), (len(rides),len(C))
 full={r['id'][:8]:r['id'] for r in rides}
 days=json.load(open('days.json'))
 for d in days:
-  d['rides']=[full[k] for k in d.get('rides',[])]
-  if 'at' in d: d['at']={full[k]:v for k,v in d['at'].items()}  # planned start time of each ride, from plan.py
+  d['rides']=[full[k] for k in d.get('rides',[]) if k in full]
+  if 'at' in d: d['at']={full[k]:v for k,v in d['at'].items() if k in full}  # planned start time of each ride, from plan.py
+  if 'bonus' in d: d['bonus']=[full[k] for k in d['bonus'] if k in full]  # extras, only if there is energy left
 fd=[]
 for k,pk,land,kind,menu in json.load(open('food.json')):
   for x in json.load(open(f"c_{P[pk]}.json"))['children']:

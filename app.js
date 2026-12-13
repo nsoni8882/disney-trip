@@ -12,7 +12,7 @@ const KID_MIN_IN = 48; // Elysia 122cm = 48.0in, Mason 136cm = 53.5in
 // ---------- storage ----------
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
-let LOG = load('wdw.log', []);          // [{id, t}]
+let LOG = load('wdw.log', []).filter(e => RIDE[e.id]);  // rides taken off the plan (Dumbo and the other little-kid rides) are dropped from old logs          // [{id, t}]
 let GONE = load('wdw.gone', []);        // un-ticked entries, kept so the other phone drops them too
 const logKey = e => `${e.id}|${e.t}`;
 // Shared ticks: every change goes to the trip-ticks Worker, which merges what each phone sends. Offline just retries next time.
@@ -28,7 +28,7 @@ async function syncLog(pull) { // pull = just look for news (GET); otherwise sen
     const m = await r.json(), onSrv = new Set([...m.log, ...m.gone].map(logKey)), before = LOG.length + '|' + GONE.length + '|' + LOG.map(logKey).sort().join();
     const uni = (x, y) => [...new Map([...x, ...y].map(e => [logKey(e), e])).values()]; // keep ticks made while the request was in flight
     unsent = !!pull && (LOG.some(e => !onSrv.has(logKey(e))) || GONE.some(e => !onSrv.has(logKey(e)))); // something only this phone knows: send it
-    GONE = uni(m.gone, GONE); const g = new Set(GONE.map(logKey)); LOG = uni(m.log, LOG).filter(e => !g.has(logKey(e))); save('wdw.log', LOG); save('wdw.gone', GONE);
+    GONE = uni(m.gone, GONE); const g = new Set(GONE.map(logKey)); LOG = uni(m.log, LOG).filter(e => !g.has(logKey(e)) && RIDE[e.id]); save('wdw.log', LOG); save('wdw.gone', GONE);
     if (before !== LOG.length + '|' + GONE.length + '|' + LOG.map(logKey).sort().join() && typeof render === 'function') render();
   } catch { /* offline or key missing: ticks stay on this phone until the next sync */ }
   syncing = false;
@@ -276,7 +276,7 @@ function waitHTML(r) {
 }
 function rideRow(r, date) {
   const n = timesDone(r.id), done = date ? doneOn(r.id, date) : n > 0;
-  const sk = skipped(r.id, date), tags = (r.h ? `<span class="tag">${r.h}in</span>` : '') + (r.t === 3 ? '<span class="tag big">Big thrill</span>' : '') + heightTags(r);
+  const sk = skipped(r.id, date), tags = (date && DAY[date]?.bonus?.includes(r.id) ? '<span class="tag ok">If time allows</span>' : '') + (r.h ? `<span class="tag">${r.h}in</span>` : '') + (r.t === 3 ? '<span class="tag big">Big thrill</span>' : '') + heightTags(r);
   const st0 = LIVE[r.park]?.map[r.id]?.status, st = st0 === 'DOWN' && date && date !== orlandoDate() ? null : st0;
   return `<li class="ride rise ${done ? 'done' : ''} ${sk ? 'skipped' : ''} ${st === 'REFURBISHMENT' ? 'refurb' : st === 'DOWN' ? 'down' : ''}" style="--i:${rideRow.i = (rideRow.i || 0) + 1}">
     <button class="tick" data-tick="${r.id}" data-date="${date || ''}" ${date > orlandoDate() ? 'disabled' : ''} aria-label="${done ? 'Untick' : 'Mark ridden'} ${esc(r.name)}">${icon('check')}</button>
@@ -405,6 +405,14 @@ function vPlan(sel) {
 
   const w = wxDay(sel), hr = park ? hoursFor(park, sel) : {};
   h += '<div class="plan-grid">';
+  const ridesCard = !park ? '' : (() => {
+    const p = plan(sel), left = [...p.base, ...p.carry].filter(r => !doneOn(r.id, sel) && !skipped(r.id, sel)).length;
+    return `<div class="card ${sel === today ? '' : 'nowait'}"><div class="label"><span>Rides, in order</span><span class="lbl-r">${sel === today ? liveDot(park) : ''}<span class="num">${p.base.length + p.carry.length - left} of ${p.base.length + p.carry.length} done</span></span></div>
+      <ul class="rides">${dayList(p.base, d, sel, park)}</ul>
+      ${p.carry.length ? `<div class="carry"><div class="label">Missed on earlier ${PARKS[park].name} days</div><ul class="rides">${p.carry.map(r => rideRow(r, sel)).join('')}</ul></div>` : ''}
+      ${sel === today ? `<div class="carry"><div class="label">Shows today, live times</div>${vShows(park)}</div>` : ''}
+      <p class="foot">${sel === today ? 'Tick a ride to log it for today.' : 'Live waits show on the day. Tick a ride to log it for this day.'}</p></div>`;
+  })();
   h += `<div class="stack"><div class="card hero dayhero rise" style="--i:0">${heroBg(sel)}<div class="dayhead"><div>
       <div class="label">${fmtDay(sel, { weekday: 'long', day: 'numeric', month: 'long' })} · day ${DAYS.indexOf(d) + 1} of ${DAYS.length}</div>
       <h2 class="title">${esc(park === d.park ? d.title : park ? PARKS[park].name : d.title)}</h2></div>
@@ -416,19 +424,11 @@ function vPlan(sel) {
       ${w ? `<span>${icon(WMO(w.code)[1])}${w.hi}° / ${w.lo}°, rain ${w.rain}%</span>` : `<span class="muted">${icon('cloud')}Forecast appears 16 days ahead</span>`}
       ${park ? `<span>${icon('map')}${esc(PARKS[park].go)}</span>` : ''}
     </div>
-    ${hr.party ? `<p class="warn" style="margin-top:12px">Closes at ${hhmm(hr.open?.closingTime)} for a ticketed event. Plan to leave before then.</p>` : ''}
+    ${hr.party ? `<p class="warn" style="margin-top:12px">Closes at ${hhmm(hr.open?.closingTime)} for a ticketed event. Plan to leave before then.</p>` : ''}</div>${ridesCard}</div><div class="stack"><div class="card rise" style="--i:1">
     ${travelBox(park === d.park || !d.park ? d.travel : null, park)}
     ${d.xmas?.length ? `<div class="xmas"><div class="label">Christmas extras this day</div><ul>${d.xmas.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
     <ol class="steps" style="margin-top:12px">${(park === d.park || !d.park ? d.steps : [`Plan changed to ${PARKS[park]?.name || 'no park'}. Rides below are the best for the kids at this park.`]).map(s => `<li>${esc(s)}</li>`).join('')}</ol>${planStamp()}</div>${park || d.food?.length ? foodCard(d, park || d.park) : ''}</div>`;
 
-  if (park) {
-    const p = plan(sel), left = [...p.base, ...p.carry].filter(r => !doneOn(r.id, sel) && !skipped(r.id, sel)).length;
-    h += `<div class="card ${sel === today ? '' : 'nowait'}"><div class="label"><span>Rides, in order</span><span class="lbl-r">${sel === today ? liveDot(park) : ''}<span class="num">${p.base.length + p.carry.length - left} of ${p.base.length + p.carry.length} done</span></span></div>
-      <ul class="rides">${dayList(p.base, d, sel, park)}</ul>
-      ${p.carry.length ? `<div class="carry"><div class="label">Missed on earlier ${PARKS[park].name} days</div><ul class="rides">${p.carry.map(r => rideRow(r, sel)).join('')}</ul></div>` : ''}
-      ${sel === today ? `<div class="carry"><div class="label">Shows today, live times</div>${vShows(park)}</div>` : ''}
-      <p class="foot">${sel === today ? 'Tick a ride to log it for today.' : 'Live waits show on the day. Tick a ride to log it for this day.'}</p></div>`;
-  }
   return h + '</div></div>';
 }
 

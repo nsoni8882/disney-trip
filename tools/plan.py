@@ -28,7 +28,9 @@ fmt = lambda m: f"{(m // 60) % 12 or 12}:{m % 60:02d} {'am' if m % 1440 < 720 el
 def dist(a, b):  # metres, x1.3 because paths are not straight
     dy, dx = (a['lat'] - b['lat']) * 111000, (a['lng'] - b['lng']) * 98000
     return math.hypot(dx, dy) * 1.3
-val = lambda r: r['k'] ** 2.2 * MUL.get(r['type'], 1) * (.6 if r.get('spill') else 1)
+THRILL = {1: 1, 2: 1.3, 3: 1.6}  # the kids like thrill more than gentle rides
+MUST = {'d58d9262', 'de3309ca', '0d94ad60'}  # the family's priority rides: Kali River Rapids, Big Thunder Mountain Railroad, Winnie the Pooh. They must land on a day, so they count double and may queue longer
+val = lambda r: r['k'] ** 2.2 * MUL.get(r['type'], 1) * THRILL[r['t']] * (2 if r['id'][:8] in MUST else 1) * (.6 if r.get('spill') else 1)
 WET = {'d58d9262', '73cb9445'}  # Kali River Rapids, Tiana's: only once it has warmed up
 # ---- live snapshot: status, wait now, hourly forecast
 LIVE, SCHED = {}, {}
@@ -46,17 +48,16 @@ def wet_ok(date, a):  # soaking rides: warm enough, and not first thing
     return (WX[(date, int(a // 60))][0] >= 72 and a >= 11 * 60 + 30) if (date, int(a // 60)) in WX else a >= 12 * 60 + 30
 INDOOR = SIT | {'Dark ride', 'Simulator', '3D dark ride', '3D game', 'Walk-through'}
 INDOOR_IDS = {'b2260923', 'e516f303', 'e3549451'}  # Space Mountain, Rock n Roller Coaster, Cosmic Rewind: coasters under a roof
-# ---- what is closed: while a park is shut every ride says CLOSED, so only a park that is open now can tell us; the last verdict is kept in status.json
+# ---- what is closed: CLOSED only means shut right now (park closed, or a ride that closes at dusk), so only REFURBISHMENT is kept in status.json
 def park_open(pk):
     for e in SCHED[pk]:
         if e['type'] == 'OPERATING' and datetime.datetime.fromisoformat(e['openingTime']) <= NOW < datetime.datetime.fromisoformat(e['closingTime']): return True
     return False
 PREV_ST = json.load(open('status.json')) if os.path.exists('status.json') else {}
-ST = dict(PREV_ST)
+ST = {}
 for r in RIDES:
     s_ = LIVE[r['id']]['status']
-    if s_ == 'REFURBISHMENT' or park_open(r['park']): ST[r['id'][:8]] = s_ if s_ in ('CLOSED', 'REFURBISHMENT') else 'OK'
-    else: ST.setdefault(r['id'][:8], 'OK')
+    ST[r['id'][:8]] = 'REFURBISHMENT' if s_ == 'REFURBISHMENT' else 'OK'  # CLOSED only means shut right now (Safari and the trails close at dusk), so it is not remembered
 def curve(r):  # {hour: wait minutes} for a ride
     x = LIVE[r['id']]
     if x.get('forecast'): return {int(f['time'][11:13]): f['waitTime'] for f in x['forecast']}
@@ -83,7 +84,7 @@ def usable(r):
 LAMBDA = .12
 RATE = .2  # value points a spare minute is worth, so a beam does not drop the states that still have time  # one minute of walking or waiting costs this many value points
 def block(pool, t0, t1, pos, date, park, early_until, sit_ok, anchor=None, width=300):
-    pool = list({r['id']: r for r in sorted(pool, key=lambda r: bool(r.get('rep')), reverse=True)}.values())  # one entry per ride, the fresh one beats a repeat
+    pool = list({r['id']: r for r in pool}.values())  # one entry per ride
     beam, best = [(0, t0, pos, ())], (0, ())
     for _ in range(14):
         nxt = {}
@@ -96,11 +97,11 @@ def block(pool, t0, t1, pos, date, park, early_until, sit_ok, anchor=None, width
                 if wet_day and r['type'] not in INDOOR and r['id'][:8] not in INDOOR_IDS: continue  # rain: indoor only
                 if r['id'][:8] in WET and not wet_ok(date, a): continue
                 if a < 10 * 60 and r['k'] < 4: continue  # the quiet first hours go to the headliners
-                if w > (75 if a < 10 * 60 and r['k'] == 5 else 55 if a < 15 * 60 and r['k'] == 5 else 50 if a < 15 * 60 else 40): continue  # no queue is worth more than this
+                if w > (75 if r['id'][:8] in MUST or (a < 10 * 60 and r['k'] == 5) else 55 if a < 15 * 60 and r['k'] == 5 else 50 if a < 15 * 60 else 40): continue  # no queue is worth more than this
                 end = a + w + DUR.get(r['type'], 8) + 3
                 if end > t1: continue
                 mean = sum(CUR[r['id']].values()) / len(CUR[r['id']]) * CROWD[date[8:]]  # going when the line is shorter than its day average is a saving
-                s2 = sc + val(r) * (.55 if r.get('rep') else 1) - LAMBDA * (dist(p, r) / 70 + w) + LAMBDA * max(0, mean - w)
+                s2 = sc + val(r) - LAMBDA * (dist(p, r) / 70 + w) + LAMBDA * max(0, mean - w)
                 key = (frozenset(x['id'] for x in seq + (r,)), r['id'])
                 if key not in nxt or nxt[key][0] < s2: nxt[key] = (s2, end, r, seq + (r,))
         if not nxt: break
@@ -126,7 +127,6 @@ def plan_day(date, pk, pool, early_ok=True, evening=True, rest_from=None, end_ri
     anchor = sh[EVENT[pk][0]]
     # the queue-heavy headliner (line averages 50+ min) takes the first Early Entry slot, the only time it is short
     heavy = [r for r in pool if r['id'][:8] not in WET and r['type'] not in SIT and r['k'] >= 4 and sum(CUR[r['id']].values()) / len(CUR[r['id']]) * CROWD[date[8:]] >= 50 and wait(r, ee + dist(gate, r) / 70, date, True) <= 45]
-    heavy = [r for r in heavy if not r.get('rep')] or heavy
     first = max(heavy, key=lambda r: sum(CUR[r['id']].values()) / len(CUR[r['id']])) if heavy else None
     am = ([first] if first else []) + block([r for r in pool if not first or r['id'] != first['id']], ee + (round(dist(gate, first) / 70 + wait(first, ee, date, True) + DUR.get(first['type'], 8) + 3) if first else 0), 12 * 60, first or gate, date, pk, op, False)
     tl, t = timeline(am, ee, gate, date, op)
@@ -152,7 +152,20 @@ def plan_day(date, pk, pool, early_ok=True, evening=True, rest_from=None, end_ri
         l4 = block(left, 19 * 60 + 15, cl - 20, anchor, date, pk, 0, True)
         tl4, _ = timeline(l4, 19 * 60 + 15, anchor, date, 0)
     return tl + tl2 + tl3 + tl4
+BONUS = {}  # date -> ride ids that are extras: squeezed into a rest slot or after the fireworks, only if the family still has energy
+def bonus(date, pk, tl, left):
+    """Extra rides from what no day has taken, same distance and wait rules as the main plan, placed in the gaps (afternoon rest, late evening)."""
+    cl = hours(pk, date)[2]; dn = date[8:]; gate = {'lat': PARKS[pk]['lat'], 'lng': PARKS[pk]['lng']}
+    wins = {'ak': [(14 * 60 + 40, 17 * 60 + 30)], 'mk': [(15 * 60, 16 * 60 + 40), (20 * 60 + 50, cl - 20)], 'ep': [] if dn in ('21', '24', '25') else [(15 * 60, 16 * 60 + 40)], 'hs': [(15 * 60, 16 * 60 + 40)]}[pk]
+    out = []
+    for t0, t1 in wins:
+        pos = next((r for r, a, w in reversed(tl + out) if a < t0), gate)
+        seq = block(left, t0, t1, pos, date, pk, 0, True, width=150)
+        got, _ = timeline(seq, t0, pos, date, 0); out += got
+        left = [r for r in left if r['id'] not in {x['id'] for x in seq}]
+    return out
 def steps(date, pk, tl, base):
+    bon = BONUS.get(date, set()); ex = [x for x in tl if x[0]['id'][:8] in bon]; tl = [x for x in tl if x[0]['id'][:8] not in bon]
     am = [x for x in tl if x[1] < 12 * 60]; pm = [x for x in tl if 12 * 60 <= x[1] < 15 * 60 + 30]; ev = [x for x in tl if 15 * 60 + 30 <= x[1] < 19 * 60]; late = [x for x in tl if x[1] >= 19 * 60]
     ee = hours(pk, date)[0]; j = lambda xs: ', '.join(f"{r['name']} (about {w} min wait)" if w >= 15 else r['name'] for r, _, w in xs)
     out = []
@@ -162,6 +175,8 @@ def steps(date, pk, tl, base):
     if pm: out.append(f"After lunch, slow down: {j(pm)}, then a show or a rest")
     if ev: out.append(f"Evening, before the show: {j(ev)}")
     if late: out.append((f"After Fantasmic, the Sunset Boulevard lines are short: " if pk == 'hs' else "Late evening, after the show: ") + j(late))
+    if not tl: out.append('Catch-up day: every ride is already on an earlier day. Anything missed comes back here after the next morning refresh. Otherwise a free day for the pool or a favourite you want again')
+    if ex: out.append(f"Only if there is energy left, a few extra rides: {j(ex)}")
     return out + base
 # ---- which park on which day: each park twice, the two days side by side, unless that costs us a big event or a short party-night day
 DAY_LIST = [f'2026-12-{d}' for d in range(18, 26)]
@@ -189,7 +204,7 @@ def main():
     if FROM > '2026-12-27': print('trip is over, nothing to plan'); return
     days = json.load(open('days.json'))
     D = {d['date']: d for d in days}
-    GEN = re.compile(r'^(Early Entry|From \d|After lunch, slow down|Evening, before the show|After Fantasmic|Rain likely)')
+    GEN = re.compile(r'^(Early Entry|From \d|After lunch, slow down|Evening, before the show|After Fantasmic|Rain likely|Only if there is energy)')
     for d in days:
         if d['date'] >= FROM: d['steps'] = [x for x in d['steps'] if not GEN.match(x)]  # makes a rerun give the same result; lived days keep their text
     frozen = {k for d in days if d['date'] < FROM for k in d.get('rides', [])}  # no tick data: assume lived days went as planned
@@ -201,14 +216,13 @@ def main():
     done = {r['id'] for r in RIDES if r['id'][:8] in frozen}
     allp = {pk: [r for r in RIDES if r['park'] == pk and usable(r)] for pk in P}
     pools = {pk: [r for r in allp[pk] if r['id'] not in done] for pk in P}
-    reps = lambda pk: [dict(r, rep=True) for r in allp[pk] if r['k'] >= 4 and r['type'] not in SIT]
     sched = park_order(days, FROM)
     res, byp = {}, {}
     for d, pk in sched: byp.setdefault(pk, []).append(d)
     for pk, ds in byp.items():
         pool = pools[pk]; kw = dict(end_rides=14 * 60 + 30) if pk == 'ak' else {}
         if len(ds) == 1:
-            res[ds[0]] = plan_day(ds[0], pk, pool + reps(pk), **kw); continue
+            res[ds[0]] = plan_day(ds[0], pk, pool, **kw); continue
         big = [r for r in pool if r['type'] not in SIT]
         a, b = max(itertools.combinations(big, 2), key=lambda x: dist(*x))
         order = sorted(pool, key=lambda r: dist(a, r) - dist(b, r)); half, acc, A = sum(val(r) for r in pool) / 2, 0, []
@@ -218,13 +232,16 @@ def main():
         B = [r for r in pool if r not in A]
         d1, d2 = ds; best = None
         for (first, second), (P1, P2) in (((d1, d2), (A, B)), ((d1, d2), (B, A)), ((d2, d1), (A, B)), ((d2, d1), (B, A))):
-            p1 = plan_day(first, pk, P1 + [dict(r, spill=True) for r in P2], **kw)
+            p1 = plan_day(first, pk, P1, **kw)  # each day gets its own half of the park; what it cannot fit moves to the other day
             u = {r['id'] for r, _, _ in p1}
-            p2 = plan_day(second, pk, [r for r in P1 + P2 if r['id'] not in u] + reps(pk), **kw)
+            p2 = plan_day(second, pk, [r for r in P2 + P1 if r['id'] not in u], **kw)
             tot = sum(val(r) for r, _, _ in p1 + p2)
             if best is None or tot > best[0]: best = (tot, {first: p1, second: p2})
         res.update(best[1])
     done |= {r['id'] for tl in res.values() for r, _, _ in tl}
+    for date, pk in sched:  # extras for each day, only from rides no day has taken
+        ex = bonus(date, pk, res[date], [r for r in allp[pk] if r['id'] not in done and r['id'] not in {x['id'] for x, _, _ in res[date]}])
+        BONUS[date] = {r['id'][:8] for r, _, _ in ex}; res[date] = sorted(res[date] + ex, key=lambda x: x[1]); done |= {r['id'] for r, _, _ in ex}
     # 26 Dec catch-up: the park with the most unridden value (the app also carries anything we actually miss)
     if '2026-12-26' >= FROM:
         left = {pk: [r for r in pools[pk] if r['id'] not in done] for pk in P}
@@ -232,14 +249,14 @@ def main():
         opts = {}
         for pk in P:  # plan the day in each park and keep the one with the most worth riding
             if pk == prev: continue
-            tl = plan_day('2026-12-26', pk, left[pk] + [dict(r, rep=True) for r in allp[pk] if r['id'] in done and r['k'] == 5], evening=False, end_rides=15 * 60)
-            opts[pk] = (sum(val(r) * (.55 if r.get('rep') else 1) for r, _, _ in tl), tl)
-        c = max(opts, key=lambda pk: opts[pk][0])
+            tl = plan_day('2026-12-26', pk, left[pk], evening=False, end_rides=15 * 60)
+            opts[pk] = (sum(val(r) for r, _, _ in tl), tl)
+        c = max(opts, key=lambda pk: (opts[pk][0], day_quality(pk, '2026-12-26')))  # nothing left to catch up: the park with the best day
         res['2026-12-26'] = opts[c][1]
         sched.append(('2026-12-26', c)); done |= {r['id'] for r, _, _ in res['2026-12-26']}
     # 27 Dec: leave Disney by 16:30; EPCOT morning only
     if '2026-12-27' >= FROM:
-        left = [r for r in pools['ep'] if r['id'] not in done] + [dict(r, rep=True) for r in allp['ep'] if r['id'] in done and r['k'] == 5]
+        left = [r for r in pools['ep'] if r['id'] not in done]
         ee, op, cl = hours('ep', '2026-12-27'); gate = {'lat': PARKS['ep']['lat'], 'lng': PARKS['ep']['lng']}
         s = block(left, max(op, 9 * 60 + 30), 13 * 60, gate, '2026-12-27', 'ep', 0, True)
         res['2026-12-27'] = timeline(s, max(op, 9 * 60 + 30), gate, '2026-12-27', 0)[0]
@@ -249,13 +266,15 @@ def main():
         d['park'] = pk
         n = [x for x in days if x.get('park') == pk and x['date'] <= date]
         d['rides'] = [r['id'][:8] for r, _, _ in tl]
+        d['bonus'] = sorted(BONUS.get(date, ()))
         d['at'] = {r['id'][:8]: f"{a // 60:02d}:{a % 60:02d}" for r, a, _ in tl}
         d['title'] = f"{NAME[pk]}, visit {len(n)}: {tl[0][0]['name'].split(' - ')[0]} first" if tl else NAME[pk]
+        if not tl: print('WARNING: no rides left for', date)
         base = [x for x in d['steps'] if re.search(r'Leave|leave|Check out|VS92|Midday|break|pool|bags|hotel', x)] if date != '2026-12-27' else d['steps']
         g = steps(date, pk, tl, [])
         if date != '2026-12-27':  # commute, meals, shows and Christmas extras all follow from this park and ride order
             ee_, op_, cl_ = hours(pk, date)
-            x = extras.build(date, pk, tl, ee_, op_, cl_, PARKS, FOOD, SHOWS, dist, fmt)
+            x = extras.build(date, pk, [y for y in tl if y[0]['id'][:8] not in BONUS.get(date, ())], ee_, op_, cl_, PARKS, FOOD, SHOWS, dist, fmt)
             d['steps'] = x['head'] + g + x['tail']; d['food'], d['shows'], d['xmas'] = x['food'], x['shows'], x['xmas']
         else: d['steps'] = base[:1] + g + base[1:]
         print(date, pk, [(r['name'][:22], fmt(a), w) for r, a, w in tl])
