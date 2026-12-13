@@ -78,6 +78,7 @@ def hours(pk, date):
     op = next(e for e in es if e['type'] == 'OPERATING')
     ee = next((e for e in es if 'Early' in (e.get('description') or '')), None)
     return (mm(ee['openingTime'][11:16]) if ee else mm(op['openingTime'][11:16])), mm(op['openingTime'][11:16]), mm(op['closingTime'][11:16])
+NOPE, OV = set(), {}  # from the app's shared settings: rides marked "not for us" (id prefixes), park changes {date: park or 'none'}
 def usable(r):
     return ST.get(r['id'][:8], 'OK') == 'OK' and r['h'] <= ELYSIA_MAX_IN and not r.get('np')  # np = in the Rides list but kept off the plan (gen.py NOPLAN)  # DOWN = a breakdown right now, normally back within hours
 # ---- one block of rides
@@ -187,42 +188,54 @@ def day_quality(pk, date):  # useful hours that day, scaled down by the crowd, p
     q = (min(cl, 22 * 60) - ee) / 60 / CROWD[date[8:]]
     if pk == 'ep' and date[8:] in ('21', '24', '25'): q += CANDLE
     return q
-def park_order(days, frm):
+def park_order(days, frm, ov={}):
     D = {d['date']: d for d in days}
     past = [D[d].get('park') for d in DAY_LIST if d < frm]
-    future = [d for d in DAY_LIST if d >= frm]
-    need = {pk: max(0, 2 - past.count(pk)) for pk in P}
+    forced = {d: ov[d] for d in DAY_LIST if d >= frm and d in ov}  # days the family changed in the app ('none' = no park)
+    future = [d for d in DAY_LIST if d >= frm and d not in forced]
+    need = {pk: max(0, 2 - past.count(pk) - list(forced.values()).count(pk)) for pk in P}
     best = None
     for combo in itertools.product(P, repeat=len(future)):
-        if any(combo.count(pk) > need[pk] for pk in P): continue
-        seq = ([past[-1]] if past else []) + list(combo)
-        sc = sum(day_quality(pk, d) for pk, d in zip(combo, future)) + GROUP * sum(a == b for a, b in zip(seq, seq[1:]))
+        extra = sum(max(0, combo.count(pk) - need[pk]) for pk in P)  # a third visit only when the forced days leave no other way
+        if extra and sum(need.values()) >= len(future): continue
+        pick = {**forced, **dict(zip(future, combo))}
+        seq = ([past[-1]] if past else []) + [pick[d] for d in DAY_LIST if d >= frm]
+        sc = sum(day_quality(pk, d) for pk, d in zip(combo, future)) + GROUP * sum(a == b and a != 'none' for a, b in zip(seq, seq[1:])) - 50 * extra
         if best is None or sc > best[0]: best = (sc, combo)
-    print('park order:', list(zip([d[8:] for d in future], best[1])), round(best[0], 1))
-    return list(zip(future, best[1]))
+    pick = {**forced, **dict(zip(future, best[1]))}
+    print('park order:', [(d[8:], pick[d]) for d in sorted(pick)], round(best[0], 1))
+    return [(d, pick[d]) for d in sorted(pick) if pick[d] != 'none']
 def main():
     if FROM > '2026-12-27': print('trip is over, nothing to plan'); return
     days = json.load(open('days.json'))
     D = {d['date']: d for d in days}
-    GEN = re.compile(r'^(Early Entry|From \d|After lunch, slow down|Evening, before the show|After Fantasmic|Rain likely|Only if there is energy)')
+    GEN = re.compile(r'^(Early Entry|From \d|After lunch, slow down|Evening, before the show|After Fantasmic|Rain likely|Late evening, after the show|Only if there is energy|Catch-up day)')
     for d in days:
         if d['date'] >= FROM: d['steps'] = [x for x in d['steps'] if not GEN.match(x)]  # makes a rerun give the same result; lived days keep their text
+    KV = {}
     frozen = {k for d in days if d['date'] < FROM for k in d.get('rides', [])}  # no tick data: assume lived days went as planned
     try:  # what we really rode, ticked in the app and kept by the trip-ticks Worker; rides missed on past days go back into the pool
-        log = json.load(urllib.request.urlopen(urllib.request.Request('https://trip-ticks.nikunj-sap.workers.dev/ticks', headers={'User-Agent': 'trip-replan'})))['log']  # Cloudflare refuses urllib's default agent
+        st = json.load(urllib.request.urlopen(urllib.request.Request(os.environ.get('TICKS_URL', 'https://trip-ticks.nikunj-sap.workers.dev/ticks'), headers={'User-Agent': 'trip-replan'})))  # Cloudflare refuses urllib's default agent
+        log, KV = st['log'], st.get('kv', {})
         frozen = {e['id'][:8] for e in log if e['t'] >= 1797483600000}  # 17 Dec 2026 00:00 Orlando, earlier ticks were tests
         print('ticks:', len(log), 'rides ridden on the trip:', len(frozen))
     except Exception as e: print('no ticks, assuming past days went as planned:', e)
+    # shared settings from the app: rides marked "not for us", and park changes for a day
+    NOPE.update(k[5:13] for k, x in KV.items() if k.startswith('nope:') and x.get('v'))
+    OV.update({k[5:]: x['v'] for k, x in KV.items() if k.startswith('park:') and x.get('v') in (*P, 'none') and FROM <= k[5:] <= '2026-12-27'})
+    print('not for us:', sorted(NOPE), 'park changes:', OV)
     done = {r['id'] for r in RIDES if r['id'][:8] in frozen}
-    allp = {pk: [r for r in RIDES if r['park'] == pk and usable(r)] for pk in P}
+    allp = {pk: [r for r in RIDES if r['park'] == pk and usable(r) and r['id'][:8] not in NOPE] for pk in P}
     pools = {pk: [r for r in allp[pk] if r['id'] not in done] for pk in P}
-    sched = park_order(days, FROM)
+    sched = park_order(days, FROM, {d: v for d, v in OV.items() if d in DAY_LIST})
     res, byp = {}, {}
     for d, pk in sched: byp.setdefault(pk, []).append(d)
     for pk, ds in byp.items():
         pool = pools[pk]; kw = dict(end_rides=14 * 60 + 30) if pk == 'ak' else {}
-        if len(ds) == 1:
-            res[ds[0]] = plan_day(ds[0], pk, pool, **kw); continue
+        if len(ds) != 2:  # one visit, or a third one the family added: each day takes what the one before left
+            for dd in ds:
+                res[dd] = plan_day(dd, pk, pool, **kw); u = {r['id'] for r, _, _ in res[dd]}; pool = [r for r in pool if r['id'] not in u]
+            continue
         big = [r for r in pool if r['type'] not in SIT]
         a, b = max(itertools.combinations(big, 2), key=lambda x: dist(*x))
         order = sorted(pool, key=lambda r: dist(a, r) - dist(b, r)); half, acc, A = sum(val(r) for r in pool) / 2, 0, []
@@ -252,15 +265,22 @@ def main():
             tl = plan_day('2026-12-26', pk, left[pk], evening=False, end_rides=15 * 60)
             opts[pk] = (sum(val(r) for r, _, _ in tl), tl)
         c = max(opts, key=lambda pk: (opts[pk][0], day_quality(pk, '2026-12-26')))  # nothing left to catch up: the park with the best day
-        res['2026-12-26'] = opts[c][1]
-        sched.append(('2026-12-26', c)); done |= {r['id'] for r, _, _ in res['2026-12-26']}
+        c = OV.get('2026-12-26', c)
+        if c != 'none':
+            res['2026-12-26'] = opts[c][1] if c in opts else plan_day('2026-12-26', c, left[c], evening=False, end_rides=15 * 60)
+            sched.append(('2026-12-26', c)); done |= {r['id'] for r, _, _ in res['2026-12-26']}
     # 27 Dec: leave Disney by 16:30; EPCOT morning only
-    if '2026-12-27' >= FROM:
-        left = [r for r in pools['ep'] if r['id'] not in done]
-        ee, op, cl = hours('ep', '2026-12-27'); gate = {'lat': PARKS['ep']['lat'], 'lng': PARKS['ep']['lng']}
-        s = block(left, max(op, 9 * 60 + 30), 13 * 60, gate, '2026-12-27', 'ep', 0, True)
+    p27 = OV.get('2026-12-27', 'ep')
+    if '2026-12-27' >= FROM and p27 != 'none':
+        left = [r for r in pools[p27] if r['id'] not in done]
+        ee, op, cl = hours(p27, '2026-12-27'); gate = {'lat': PARKS[p27]['lat'], 'lng': PARKS[p27]['lng']}
+        s = block(left, max(op, 9 * 60 + 30), 13 * 60, gate, '2026-12-27', p27, 0, True)
         res['2026-12-27'] = timeline(s, max(op, 9 * 60 + 30), gate, '2026-12-27', 0)[0]
-        sched.append(('2026-12-27', 'ep'))
+        sched.append(('2026-12-27', p27))
+    for date, v in OV.items():  # a day changed to no park: a rest day, nothing planned
+        if v == 'none':
+            d = D[date]; keep = [x for x in d['steps'] if re.search(r'Check out|VS92|Leave Disney', x)]
+            d.update(park=None, rides=[], bonus=[], at={}, shows=[], xmas=[], food=[], title='Rest day', steps=keep + ['Rest day, no park planned. The pool, the resort or Disney Springs'])
     for date, pk in sched:
         d, tl = D[date], res[date]
         d['park'] = pk
@@ -299,6 +319,6 @@ def notes(sched):
     json.dump(ST, open('status.json', 'w'), indent=0, sort_keys=True)
     wet = sorted({d[8:] for (d, h), (T, p) in WX.items() if d >= FROM and d <= '2026-12-27' and p >= 60 and 9 <= h <= 20})
     if wet: ns.append(f"Rain likely on {', '.join(wet)} Dec, the plan favours indoor rides at those times")
-    json.dump({'at': NOW.strftime('%Y-%m-%d %H:%M'), 'from': FROM, 'notes': ns[:6]}, open('meta.json', 'w'), indent=0)
+    json.dump({'at': NOW.strftime('%Y-%m-%d %H:%M'), 'from': FROM, 'notes': ns[:6], 'nope': sorted(NOPE), 'park': OV}, open('meta.json', 'w'), indent=0)
     print('notes:', ns)
 if __name__ == '__main__': main()

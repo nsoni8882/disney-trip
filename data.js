@@ -830,8 +830,6 @@ const DAYS=[
   "steps": [
    "Check out of the hotel. Bell Services can hold the bags",
    "Catch-up day: every ride is already on an earlier day. Anything missed comes back here after the next morning refresh. Otherwise a free day for the pool or a favourite you want again",
-   "Catch-up day: every ride is already on an earlier day. Anything missed comes back here after the next morning refresh. Otherwise a free day for the pool or a favourite you want again",
-   "Catch-up day: every ride is already on an earlier day. Anything missed comes back here after the next morning refresh. Otherwise a free day for the pool or a favourite you want again",
    "Leave Disney by 16:30. Check-in closes at 19:45, 60 min before the flight",
    "20:45 VS92 to Heathrow, lands 09:50 on Mon 28 Dec"
   ],
@@ -864,7 +862,9 @@ const DAYS=[
  }
 ];
 const PLAN_META={
-"at": "2026-12-13 04:39",
+"at": "2026-12-13 05:12",
 "from": "2026-12-18",
-"notes": []
+"notes": [],
+"nope": [],
+"park": {}
 };

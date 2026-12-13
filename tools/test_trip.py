@@ -9,6 +9,8 @@ J = lambda n, nxt: json.loads(re.search(rf'const {n}=(.*?);\n(?:const {nxt}|$)',
 RIDES, FOOD, SHOWS, DAYS = J('RIDES', 'FOOD'), J('FOOD', 'SHOWS'), J('SHOWS', 'DAYS'), J('DAYS', 'PLAN_META')
 RID = {r['id'][:8]: r for r in RIDES}; FD = {f['id']: f for f in FOOD}; SH = {s['id']: s for s in SHOWS}
 EV = json.load(open('events.json')) if os.path.exists('events.json') else {}
+META = json.load(open('meta.json')) if os.path.exists('meta.json') else {}
+OV, NOPE = META.get('park', {}), set(META.get('nope', []))  # the family's own changes in the app (park for a day, "not for us")
 NAME = {'mk': 'Magic Kingdom', 'ep': 'EPCOT', 'hs': 'Hollywood Studios', 'ak': 'Animal Kingdom'}
 ONLY = {'Fantasmic': 'hs', 'Luminous': 'ep', 'Candlelight': 'ep', 'Happily Ever After': 'mk', 'Tree of Life': 'ak', 'Tower of Terror': 'hs', 'Merry Menagerie': 'ak'}
 mm = lambda t: int(t[:2]) * 60 + int(t[3:5])
@@ -19,6 +21,9 @@ trip = [d for d in days if d['date'] >= '2026-12-18']
 chk([d['date'] for d in trip] == [f'2026-12-{n}' for n in range(18, 28)], 'days 18 to 27 missing or out of order')
 for d in trip:
     dt, pk = d['date'], d.get('park'); tag = f"{dt[8:]} {pk}"
+    chk(len(set(d['steps'])) == len(d['steps']), f'{tag}: a step is listed twice')
+    if OV.get(dt) == 'none': chk(pk is None and not d['rides'], f'{tag}: changed to no park in the app but still has a park'); continue
+    if OV.get(dt): chk(pk == OV[dt], f'{tag}: changed to {OV[dt]} in the app but planned as {pk}')
     chk(pk in PK, f'{tag}: unknown park'); 
     if pk not in PK: continue
     chk(len(d['rides']) > 0 or dt >= '2026-12-26', f'{tag}: no rides')  # 26 and 27 are catch-up days: empty until a ride is missed
@@ -58,10 +63,11 @@ for d in trip:
 # no ride on two days, and the priority rides (Kali River Rapids, Big Thunder, Winnie the Pooh) are all planned
 allr = [k for d in trip for k in d['rides']]
 chk(len(allr) == len(set(allr)), 'a ride is listed on more than one day: ' + ', '.join(sorted({RID[k]['name'] for k in allr if allr.count(k) > 1})))
-for k in ('d58d9262', 'de3309ca', '0d94ad60'): chk(k in allr, f'priority ride {RID[k]["name"]} is not on any day')
+for k in {'d58d9262', 'de3309ca', '0d94ad60'} - NOPE: chk(k in allr, f'priority ride {RID[k]["name"]} is not on any day')
 # every park twice, each park's days side by side unless a visit is the catch-up (26) or the last morning (27)
 grid = [d for d in trip if d['date'] <= '2026-12-25']
-for pk in PK:
+chk(not any(k in NOPE for k in allr), 'a ride marked "not for us" is still planned')
+for pk in PK if not OV else []:  # park changes made in the app may break the two-days-side-by-side pattern on purpose
     ds = [int(d['date'][8:]) for d in grid if d['park'] == pk]
     chk(len(ds) == 2 and ds[1] - ds[0] == 1, f'{pk}: days {ds} are not two days side by side')
 # the app's copy (data.js) is the same plan
