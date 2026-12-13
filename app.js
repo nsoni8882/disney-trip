@@ -284,7 +284,7 @@ function rideRow(r, date) {
   const sk = skipped(r.id, date), tags = (date && DAY[date]?.bonus?.includes(r.id) ? '<span class="tag ok">If time allows</span>' : '') + (r.h ? `<span class="tag">${r.h}in</span>` : '') + (r.t === 3 ? '<span class="tag big">Big thrill</span>' : '') + heightTags(r);
   const st0 = LIVE[r.park]?.map[r.id]?.status, st = st0 === 'DOWN' && date && date !== orlandoDate() ? null : st0;
   return `<li class="ride rise ${done ? 'done' : ''} ${sk ? 'skipped' : ''} ${st === 'REFURBISHMENT' ? 'refurb' : st === 'DOWN' ? 'down' : ''}" style="--i:${rideRow.i = (rideRow.i || 0) + 1}">
-    <button class="tick" data-tick="${r.id}" data-date="${date || ''}" ${date > orlandoDate() ? 'disabled' : ''} aria-label="${done ? 'Untick' : 'Mark ridden'} ${esc(r.name)}">${icon('check')}</button>
+    <button class="tick" data-tick="${r.id}" data-date="${date || ''}" ${date > orlandoDate() ? 'disabled' : ''} aria-label="${done ? 'Untick' : 'Mark ridden'} ${esc(r.name)}">${icon(sk && !done ? 'x' : 'check')}</button>
     <button class="ride-open" data-ride="${r.id}">${pic(r, 'thumb')}
       <span class="ride-txt"><span class="rn">${esc(r.name)}${n ? `<small class="num">x${n}</small>` : ''}</span>
       <span class="rm">${st === 'REFURBISHMENT' ? '<span class="tag off">Closed for repairs, skip</span>' : st === 'DOWN' ? '<span class="tag off">Stopped for now, try later</span>' : ''}${tags}${esc(r.type)}${r.note ? ' · ' + esc(r.note) : ''}</span></span></button>

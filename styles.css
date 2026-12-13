@@ -616,6 +616,7 @@ body.has-card .fab { display: none; }
 /* skipped rides stay on the list, struck through */
 .ride.skipped .rn, .ride.skipped .rm { text-decoration: line-through; color: var(--t3); }
 .ride.skipped .pic, .ride.skipped .wait { opacity: .4; }
+.ride.skipped:not(.done) .tick { color: var(--r); border-color: var(--r); }
 .skip { flex: none; align-self: center; border: 0; background: none; color: var(--t3); font-size: 13px; padding: 8px; border-radius: 8px; text-decoration: underline; text-underline-offset: 3px; }
 .skip:hover, .ride.skipped .skip { color: var(--t1); }
 .tag.off { color: var(--r); border-color: rgba(236, 106, 94, .35); }
