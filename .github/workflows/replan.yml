@@ -9,8 +9,9 @@ jobs:
   replan:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: python3 tools/plan.py && python3 tools/gen.py && python3 tools/test_trip.py  # a plan that fails the checks is not published
+      - uses: actions/checkout@v5
+      - working-directory: tools
+        run: python3 plan.py && python3 gen.py && python3 test_trip.py  # a plan that fails the checks is not published
       - name: Publish if anything changed
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
