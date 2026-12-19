@@ -5,9 +5,9 @@ A beam search picks the best ride sequence per time block (morning rides, slower
 import json, re, math, urllib.request, itertools, os, datetime, zoneinfo
 import extras
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-NOW = datetime.datetime.now(zoneinfo.ZoneInfo('America/New_York'))
+NOW = datetime.datetime.fromisoformat(os.environ['PLAN_NOW']).replace(tzinfo=zoneinfo.ZoneInfo('America/New_York')) if os.environ.get('PLAN_NOW') else datetime.datetime.now(zoneinfo.ZoneInfo('America/New_York'))  # PLAN_NOW='2026-12-19 14:10' simulates another clock
 TODAY = os.environ.get('PLAN_TODAY') or NOW.strftime('%Y-%m-%d')
-# the job runs every 30 min from 6am to 9pm. From 7am today is under way: its plan stays as the family sees it, and only tomorrow onwards is replanned with the ticks so far
+# the job runs every 30 min from 6am to 9pm. From 7am today is under way: only its rides still to do are replanned (from now, from the last ride ticked); the order of the other days is replanned with the ticks so far
 INTRADAY = not os.environ.get('PLAN_TODAY') and NOW.hour >= 7
 FROM = max((NOW + datetime.timedelta(days=1)).strftime('%Y-%m-%d') if INTRADAY else TODAY, '2026-12-18')  # days before this are frozen: they were lived, not replanned
 OFF = '2026-12-23'  # Disney Springs and pool day, chosen 18 Dec: warmest dry day of the trip, Santa is at Disney Springs until the 24th, a rest after five park days. A park picked for it in the app still wins
@@ -132,27 +132,29 @@ def timeline(seq, t0, pos, date, early_until):
 # ---- day plans
 EVENT = {  # evening anchor per park and date: show id, minutes before it we want to be walking there (facts from days.json / show times)
     'mk': ('22b78ed9', 45), 'ep': ('3dbf1ff2', 30), 'hs': ('42328c39', 75), 'ak': ('2a55aee6', 20)}
-def plan_day(date, pk, pool, early_ok=True, evening=True, rest_from=None, end_rides=None):
+def plan_day(date, pk, pool, early_ok=True, evening=True, rest_from=None, end_rides=None, now=None, pos0=None):  # now: minute of day when replanning the rest of today, from pos0 (the last ride ticked)
     ee, op, cl = hours(pk, date)
     gate = {'lat': PARKS[pk]['lat'], 'lng': PARKS[pk]['lng']}
     sh = {s['id']: s for s in SHOWS}
     anchor = sh[EVENT[pk][0]]
     # the queue-heavy headliner (line averages 50+ min) takes the first Early Entry slot, the only time it is short
-    heavy = [r for r in pool if r['id'][:8] not in WET and r['type'] not in SIT and r['k'] >= 4 and sum(CUR[r['id']].values()) / len(CUR[r['id']]) * CROWD[date[8:]] >= 50 and wait(r, ee + dist(gate, r) / 70, date, True) <= 45]
+    t_am, p_am = (ee, gate) if now is None else (max(ee, now), pos0 or gate)
+    heavy = [] if now is not None else [r for r in pool if r['id'][:8] not in WET and r['type'] not in SIT and r['k'] >= 4 and sum(CUR[r['id']].values()) / len(CUR[r['id']]) * CROWD[date[8:]] >= 50 and wait(r, ee + dist(gate, r) / 70, date, True) <= 45]
     first = max(heavy, key=lambda r: sum(CUR[r['id']].values()) / len(CUR[r['id']])) if heavy else None
-    am = ([first] if first else []) + block([r for r in pool if not first or r['id'] != first['id']], ee + (round(dist(gate, first) / 70 + wait(first, ee, date, True) + DUR.get(first['type'], 8) + 3) if first else 0), 12 * 60, first or gate, date, pk, op, False)
-    tl, t = timeline(am, ee, gate, date, op)
+    am = ([first] if first else []) + block([r for r in pool if not first or r['id'] != first['id']], t_am + (round(dist(gate, first) / 70 + wait(first, ee, date, True) + DUR.get(first['type'], 8) + 3) if first else 0), 12 * 60, first or p_am, date, pk, op, False)
+    tl, t = timeline(am, t_am, p_am, date, op)
     used = {r['id'] for r, _, _ in tl}
     left = [r for r in pool if r['id'] not in used]
     pm_end = end_rides or 15 * 60
-    pos = tl[-1][0] if tl else gate
-    pm = block(left, 13 * 60, pm_end, pos, date, pk, 0, True)
-    tl2, t2 = timeline(pm, 13 * 60, pos, date, 0)
+    pos = tl[-1][0] if tl else p_am
+    t_pm = max(13 * 60, now or 0)
+    pm = block(left, t_pm, pm_end, pos, date, pk, 0, True)
+    tl2, t2 = timeline(pm, t_pm, pos, date, 0)
     used |= {r['id'] for r, _, _ in tl2}
     tl3 = []
     if evening and pk != 'ak':
         left = [r for r in pool if r['id'] not in used]
-        ev0 = 16 * 60 + 40; at = mm(sh[EVENT[pk][0]]['pref']) if False else None
+        ev0 = max(16 * 60 + 40, now or 0); at = mm(sh[EVENT[pk][0]]['pref']) if False else None
         t_anchor = {'mk': 20 * 60, 'ep': 21 * 60 + 15, 'hs': 18 * 60 + 30}[pk]
         if date[8:] in ('21', '24', '25') and pk == 'ep': t_anchor = 16 * 60 + 45  # Candlelight first, fireworks after
         ev = block(left, ev0, t_anchor - EVENT[pk][1], pos if not tl2 else tl2[-1][0], date, pk, 0, True, anchor)
@@ -161,15 +163,17 @@ def plan_day(date, pk, pool, early_ok=True, evening=True, rest_from=None, end_ri
     if evening and pk == 'hs':  # after Fantasmic the Sunset Blvd rides are quiet, Tower of Terror has its holiday projections
         used |= {r['id'] for r, _, _ in tl3}
         left = [r for r in pool if r['id'] not in used]; p0 = tl3[-1][0] if tl3 else (tl2[-1][0] if tl2 else gate)
-        l4 = block(left, 19 * 60 + 15, cl - 20, anchor, date, pk, 0, True)
-        tl4, _ = timeline(l4, 19 * 60 + 15, anchor, date, 0)
+        t4 = max(19 * 60 + 15, now or 0); l4 = block(left, t4, cl - 20, anchor, date, pk, 0, True)
+        tl4, _ = timeline(l4, t4, anchor, date, 0)
     return tl + tl2 + tl3 + tl4
+CTX = {}  # 'now': minute of day, set when today is replanned
 BONUS = {}  # date -> ride ids that are extras: squeezed into a rest slot or after the fireworks, only if the family still has energy
 AGAIN = {}  # date -> extras that are a second go on a thrill ride already ridden on the trip
 def bonus(date, pk, tl, left):
     """Extra rides from what no day has taken, same distance and wait rules as the main plan, placed in the gaps (afternoon rest, late evening)."""
     cl = hours(pk, date)[2]; dn = date[8:]; gate = {'lat': PARKS[pk]['lat'], 'lng': PARKS[pk]['lng']}
     wins = {'ak': [(14 * 60 + 40, 17 * 60 + 30)], 'mk': [(15 * 60, 16 * 60 + 40), (20 * 60 + 50, cl - 20)], 'ep': [] if dn in ('21', '24', '25') else [(15 * 60, 16 * 60 + 40)], 'hs': [(15 * 60, 16 * 60 + 40)]}[pk]
+    if date == TODAY and CTX.get('now') is not None: wins = [(max(a, CTX['now']), b) for a, b in wins if b > CTX['now'] + 20]  # today: only what is still ahead
     out = []
     for t0, t1 in wins:
         pos = next((r for r, a, w in reversed(tl + out) if a < t0), gate)
@@ -229,7 +233,7 @@ def main():
     GEN = re.compile(r'^(Early Entry|From \d|After lunch, slow down|Evening, before the show|After Fantasmic|Rain likely|Late evening, after the show|Only if there is energy|Catch-up day)')
     for d in days:
         if d['date'] >= FROM: d['steps'] = [x for x in d['steps'] if not GEN.match(x)]  # makes a rerun give the same result; lived days keep their text
-    KV = {}
+    KV, log = {}, []
     frozen = {k for d in days if d['date'] < FROM for k in d.get('rides', []) + d.get('shows', [])}  # no tick data: assume lived days went as planned
     try:  # what we really rode, ticked in the app and kept by the trip-ticks Worker; rides missed on past days go back into the pool
         st = json.load(urllib.request.urlopen(urllib.request.Request(os.environ.get('TICKS_URL', 'https://trip-ticks.nikunj-sap.workers.dev/ticks'), headers={'User-Agent': 'trip-replan'})))  # Cloudflare refuses urllib's default agent
@@ -244,12 +248,28 @@ def main():
     print('not for us:', sorted(NOPE), 'park changes:', OV)
     rode = {r['id'] for r in RIDES if r['id'][:8] in frozen}
     done = set(rode)
-    if INTRADAY and TODAY in D:  # today's rides still ahead stay on today; one whose time passed over an hour ago without a tick goes back into the pool
+    allp = {pk: [r for r in RIDES if r['park'] == pk and usable(r) and r['id'][:8] not in NOPE] for pk in P}
+    TP = None  # today's park when its remaining rides are replanned from now
+    pk_t = D.get(TODAY, {}).get('park')
+    if INTRADAY and TODAY in DAY_LIST and TODAY not in (OFF, '2026-12-27') and pk_t:
+        R8 = {r['id'][:8]: r for r in RIDES}; tz = zoneinfo.ZoneInfo('America/New_York'); ee_t = hours(pk_t, TODAY)[0]
+        tk = {}  # ride id (8) -> minute of day it was ticked today
+        for e in sorted(log, key=lambda e: e['t']):
+            t_ = datetime.datetime.fromtimestamp(e['t'] / 1000, tz)
+            if t_.strftime('%Y-%m-%d') == TODAY and e['id'][:8] in R8 and R8[e['id'][:8]]['park'] == pk_t: tk[e['id'][:8]] = (t_.hour * 60 + t_.minute, R8[e['id'][:8]])
+        pos0 = max(tk.values(), key=lambda x: x[0])[1] if tk else None  # we are at the ride ticked last
+        t_now = NOW.hour * 60 + NOW.minute; CTX['now'] = t_now
+        kept = [(R8[k], max(ee_t, tk[k][0]), 0) for k in D[TODAY]['rides'] if k in tk]  # planned rides already ridden today stay in the list, at the time they were ticked
+        cand = [r for r in allp[pk_t] if r['id'][:8] in D[TODAY]['rides'] and r['id'][:8] not in D[TODAY].get('bonus', []) and r['id'] not in rode]  # what was planned for today and is not ridden yet
+        tl_t = plan_day(TODAY, pk_t, cand, now=t_now, pos0=pos0, **(dict(end_rides=14 * 60 + 30) if pk_t == 'ak' else {}))
+        if kept or tl_t:
+            TP = sorted(kept + tl_t, key=lambda x: x[1]); done |= {r['id'] for r, _, _ in tl_t}
+            print('today replanned from', fmt(t_now), 'after', pos0['name'] if pos0 else 'the gate', ':', [(r['name'][:22], fmt(a)) for r, a, _ in tl_t])
+    if TP is None and INTRADAY and TODAY in D:  # nothing to replan: today's rides still ahead stay on today; one whose time passed over an hour ago without a tick goes back into the pool
         t_now = NOW.hour * 60 + NOW.minute
         ahead = {k for k, t in D[TODAY].get('at', {}).items() if mm(t) >= t_now - 60}
         done |= {r['id'] for r in RIDES if r['id'][:8] in ahead}
         print('today still ahead:', sorted(ahead))
-    allp = {pk: [r for r in RIDES if r['park'] == pk and usable(r) and r['id'][:8] not in NOPE] for pk in P}
     pools = {pk: [r for r in allp[pk] if r['id'] not in done] for pk in P}
     DONE.update(rode)
     tmr = (NOW + datetime.timedelta(days=1)).strftime('%Y-%m-%d')
@@ -279,9 +299,10 @@ def main():
             if best is None or tot > best[0]: best = (tot, {first: p1, second: p2})
         res.update(best[1])
     done |= {r['id'] for tl in res.values() for r, _, _ in tl}
+    if TP: res[TODAY] = TP; sched.insert(0, (TODAY, pk_t))  # after the other days, so they never see today's rides as free
     for date, pk in sched:  # extras for each day, only from rides no day has taken
         again = [dict(r, spill=1) for r in allp[pk] if r['id'] in rode and r['t'] >= 2]  # a second go on a thrill ride we already rode, worth a bit less than a new ride
-        ex = bonus(date, pk, res[date], [r for r in allp[pk] if r['id'] not in done and r['id'] not in {x['id'] for x, _, _ in res[date]}] + again)
+        ex = bonus(date, pk, res[date], [r for r in allp[pk] if r['id'] not in done and r['id'] not in {x['id'] for x, _, _ in res[date]}] + [r for r in again if r['id'] not in {x['id'] for x, _, _ in res[date]}])  # not a second go on a ride already in this day's list
         AGAIN[date] = {r['id'][:8] for r, _, _ in ex if r['id'] in rode}
         BONUS[date] = {r['id'][:8] for r, _, _ in ex}; res[date] = sorted(res[date] + ex, key=lambda x: x[1]); done |= {r['id'] for r, _, _ in ex}
     # 27 Dec: leave Disney by 16:30; EPCOT morning only
@@ -306,7 +327,7 @@ def main():
         d['rides'] = [r['id'][:8] for r, _, _ in tl]
         d['bonus'] = sorted(BONUS.get(date, ())); d['again'] = sorted(AGAIN.get(date, ())); d.pop('travel', None)
         d['at'] = {r['id'][:8]: f"{a // 60:02d}:{a % 60:02d}" for r, a, _ in tl}
-        d['title'] = f"{NAME[pk]}, visit {len(n)}: {tl[0][0]['name'].split(' - ')[0]} first" if tl else NAME[pk]
+        if date != TODAY: d['title'] = f"{NAME[pk]}, visit {len(n)}: {tl[0][0]['name'].split(' - ')[0]} first" if tl else NAME[pk]
         if not tl: print('WARNING: no rides left for', date)
         base = [x for x in d['steps'] if re.search(r'Leave|leave|Check out|VS92|Midday|break|pool|bags|hotel', x)] if date != '2026-12-27' else d['steps']
         g = steps(date, pk, tl, [])

@@ -1,5 +1,5 @@
 # Every 30 min from 6am to 9pm Orlando time (EST = UTC-5): refresh waits, closures, hours, events, weather and ticks, replan, publish if the plan changed.
-# From 7am today's plan stays as it is and only tomorrow onwards is replanned, so a ride ticked early comes off its later day. Days already gone stay as they were.
+# From 7am today keeps the rides already ridden and replans the rest of the day from now (from the last ride ticked); tomorrow onwards is replanned after it, so a ride ticked early comes off its later day. Days already gone stay as they were.
 # Minutes 7 and 37 dodge GitHub's busy top of the hour; scheduled runs can still start some minutes late.
 name: Replan trip
 on:
