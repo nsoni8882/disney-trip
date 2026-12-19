@@ -227,7 +227,8 @@ function showRow(s, date) {
 function dayList(rides, d, date, park) {
   const hr = hoursFor(park, date), o = hr.early || hr.open, start = o ? mins(hhmm(o.openingTime)) : 480;
   let close = hr.open ? mins(hhmm(hr.open.closingTime)) : 1320; if (close <= start) close += 1440;
-  const shows = (park === d.park ? d.shows || [] : []).map(id => showRow(SHOWB[id], date)).filter(x => x && x.t >= start && x.t < close).sort((a, b) => a.t - b.t);
+  const shows = (park === d.park ? d.shows || [] : []).filter(id => !LOG.some(l => l.id === id && orlandoDate(new Date(l.t)) < date) || d.steps.some(s => s.includes(SHOWB[id]?.name))) // watched on an earlier day: off the list, unless the day is timed round it (Fantasmic, fireworks)
+    .map(id => showRow(SHOWB[id], date)).filter(x => x && x.t >= start && x.t < close).sort((a, b) => a.t - b.t);
   let h = '';
   rides.forEach((r, i) => { const est = d.at?.[r.id] ? mins(d.at[r.id]) : start + i * 45; while (shows.length && shows[0].t <= est) h += shows.shift().html; h += rideRow(r, date); });
   return h + shows.map(x => x.html).join('');

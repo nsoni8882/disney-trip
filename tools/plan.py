@@ -230,7 +230,7 @@ def main():
     for d in days:
         if d['date'] >= FROM: d['steps'] = [x for x in d['steps'] if not GEN.match(x)]  # makes a rerun give the same result; lived days keep their text
     KV = {}
-    frozen = {k for d in days if d['date'] < FROM for k in d.get('rides', [])}  # no tick data: assume lived days went as planned
+    frozen = {k for d in days if d['date'] < FROM for k in d.get('rides', []) + d.get('shows', [])}  # no tick data: assume lived days went as planned
     try:  # what we really rode, ticked in the app and kept by the trip-ticks Worker; rides missed on past days go back into the pool
         st = json.load(urllib.request.urlopen(urllib.request.Request(os.environ.get('TICKS_URL', 'https://trip-ticks.nikunj-sap.workers.dev/ticks'), headers={'User-Agent': 'trip-replan'})))  # Cloudflare refuses urllib's default agent
         log, KV = st['log'], st.get('kv', {})
@@ -312,7 +312,7 @@ def main():
         g = steps(date, pk, tl, [])
         if date != '2026-12-27':  # commute, meals, shows and Christmas extras all follow from this park and ride order
             ee_, op_, cl_ = hours(pk, date)
-            x = extras.build(date, pk, [y for y in tl if y[0]['id'][:8] not in BONUS.get(date, ())], ee_, op_, cl_, PARKS, FOOD, SHOWS, dist, fmt)
+            x = extras.build(date, pk, [y for y in tl if y[0]['id'][:8] not in BONUS.get(date, ())], ee_, op_, cl_, PARKS, FOOD, SHOWS, dist, fmt, frozen)
             d['steps'] = x['head'] + g + x['tail']; d['food'], d['shows'], d['xmas'] = x['food'], x['shows'], x['xmas']
         else: d['steps'] = base[:1] + g + base[1:]
         print(date, pk, [(r['name'][:22], fmt(a), w) for r, a, w in tl])

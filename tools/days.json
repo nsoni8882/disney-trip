@@ -112,12 +112,12 @@
    "20b5daa8",
    "1a2e70d9",
    "3b290419",
-   "e516f303"
+   "34c4916b"
   ],
   "steps": [
    "Leave the hotel at 7:40 am: Skyliner, direct line from the resort",
    "Early Entry 8:06 am. Rides in this order: Slinky Dog Dash (about 25 min wait), Toy Story Mania! (about 51 min wait), Star Wars: Rise of the Resistance (about 79 min wait)",
-   "Only if there is energy left, a few extra rides: Star Tours – The Adventures Continue again (about 16 min wait), Rock 'n' Roller Coaster Starring The Muppets again (about 47 min wait)",
+   "Only if there is energy left, a few extra rides: Star Tours – The Adventures Continue again (about 16 min wait), Millennium Falcon: Smugglers Run again (about 46 min wait)",
    "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
    "Fantasmic! at 6:30 pm: be in place about 45 min early"
   ],
@@ -159,10 +159,8 @@
    ]
   ],
   "shows": [
-   "d91a0e9a",
    "a7763ca6",
    "375197ac",
-   "7357772c",
    "42328c39"
   ],
   "at": {
@@ -170,15 +168,15 @@
    "20b5daa8": "08:40",
    "1a2e70d9": "09:45",
    "3b290419": "15:03",
-   "e516f303": "15:37"
+   "34c4916b": "15:34"
   },
   "bonus": [
-   "3b290419",
-   "e516f303"
+   "34c4916b",
+   "3b290419"
   ],
   "again": [
-   "3b290419",
-   "e516f303"
+   "34c4916b",
+   "3b290419"
   ]
  },
  {
@@ -196,7 +194,7 @@
   ],
   "steps": [
    "Leave the hotel at 8:00 am: Skyliner, change at Riviera for the International Gateway (by France)",
-   "Early Entry 8:40 am. Rides in this order: Remy's Ratatouille Adventure (about 16 min wait), Frozen Ever After (about 60 min wait), Test Track, Soarin' Across America (about 35 min wait)",
+   "Early Entry 8:40 am. Rides in this order: Remy's Ratatouille Adventure (about 16 min wait), Frozen Ever After (about 60 min wait), Test Track, Soarin' Across America (about 25 min wait)",
    "After lunch, slow down: Journey Into Imagination With Figment (about 20 min wait), Living with the Land – Glimmering Greenhouses (about 35 min wait), The Seas with Nemo & Friends (about 20 min wait), then a show or a rest",
    "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
    "Luminous The Symphony of Us at 9:15 pm: be in place about 45 min early"
@@ -543,10 +541,10 @@
   "title": "Magic Kingdom, visit 1: Buzz Lightyear's Space Ranger Spin first",
   "rides": [
    "72c7343a",
-   "0d94ad60",
-   "9d4d5229",
-   "5a43d1a7",
    "b2260923",
+   "5a43d1a7",
+   "9d4d5229",
+   "0d94ad60",
    "924a3b2c",
    "f163ddcd",
    "d9d12438",
@@ -559,7 +557,7 @@
   ],
   "steps": [
    "Leave the hotel at 6:45 am: Bus from Caribbean Beach (about 25 min)",
-   "Early Entry 7:33 am. Rides in this order: Buzz Lightyear's Space Ranger Spin, The Many Adventures of Winnie the Pooh, Seven Dwarfs Mine Train, TRON Lightcycle / Run (about 31 min wait), Space Mountain (about 38 min wait), The Barnstormer, Tomorrowland Speedway (about 18 min wait), Astro Orbiter, Tomorrowland Transit Authority PeopleMover",
+   "Early Entry 7:33 am. Rides in this order: Buzz Lightyear's Space Ranger Spin, Space Mountain, TRON Lightcycle / Run (about 23 min wait), Seven Dwarfs Mine Train (about 33 min wait), The Many Adventures of Winnie the Pooh (about 23 min wait), The Barnstormer, Tomorrowland Speedway (about 18 min wait), Astro Orbiter, Tomorrowland Transit Authority PeopleMover",
    "After lunch, slow down: Monsters, Inc. Laugh Floor, Walt Disney World Railroad - Main Street, U.S.A., then a show or a rest",
    "Only if there is energy left, a few extra rides: The Hall of Presidents, Country Bear Musical Jamboree, Walt Disney's Enchanted Tiki Room",
    "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
@@ -581,15 +579,15 @@
    ],
    [
     "Snack, about 10am",
-    "Near Space Mountain",
+    "Near The Many Adventures of Winnie the Pooh",
     [
-     "1b9a6231",
-     "819fd147"
+     "ab89d1f3",
+     "5f42b43a"
     ]
    ],
    [
     "Lunch, 11:00",
-    "Busiest week of the year, so eat early or after 1:30pm. Near Tomorrowland Transit Authority PeopleMover",
+    "Busiest week of the year, so eat early or after 1:30pm. Near Astro Orbiter",
     [
      "5135ff2e",
      "48d0c81e",
@@ -609,8 +607,8 @@
     "Treat before the fireworks",
     "Eat it on the way to the viewing spot",
     [
-     "5f42b43a",
-     "a5098eb1"
+     "a5098eb1",
+     "1b9a6231"
     ]
    ]
   ],
@@ -624,14 +622,14 @@
   ],
   "at": {
    "72c7343a": "07:33",
-   "0d94ad60": "07:52",
-   "9d4d5229": "08:09",
-   "5a43d1a7": "08:32",
-   "b2260923": "09:12",
-   "924a3b2c": "10:01",
-   "f163ddcd": "10:18",
-   "d9d12438": "10:47",
-   "ffcfeaa2": "11:00",
+   "b2260923": "07:52",
+   "5a43d1a7": "08:12",
+   "9d4d5229": "08:47",
+   "0d94ad60": "09:27",
+   "924a3b2c": "10:04",
+   "f163ddcd": "10:20",
+   "d9d12438": "10:49",
+   "ffcfeaa2": "11:02",
    "e8f0b426": "13:01",
    "e39b831b": "13:41",
    "2ebfb38c": "20:56",
@@ -663,7 +661,7 @@
   "steps": [
    "Leave the hotel at 6:45 am: Bus from Caribbean Beach (about 25 min)",
    "Early Entry 7:34 am. Rides in this order: Peter Pan's Flight, Haunted Mansion, Big Thunder Mountain Railroad, Pirates of the Caribbean",
-   "After lunch, slow down: Jingle Cruise (about 20 min wait), Swiss Family Treehouse, \"it's a small world\", Tiana's Bayou Adventure, then a show or a rest",
+   "After lunch, slow down: Jingle Cruise (about 27 min wait), Swiss Family Treehouse, \"it's a small world\", Tiana's Bayou Adventure, then a show or a rest",
    "Evening, before the show: Mickey's PhilharMagic",
    "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
    "Happily Ever After at 8:00 pm: be in place about 45 min early"
@@ -727,12 +725,12 @@
   "at": {
    "86a41273": "07:34",
    "2551a77d": "07:55",
-   "de3309ca": "08:14",
-   "352feb94": "08:35",
+   "de3309ca": "08:13",
+   "352feb94": "08:34",
    "796b0a25": "13:01",
-   "30fe3c64": "13:36",
-   "f5aad2d4": "14:10",
-   "73cb9445": "14:36",
+   "30fe3c64": "13:43",
+   "f5aad2d4": "14:17",
+   "73cb9445": "14:42",
    "7c5e1e02": "16:46"
   },
   "bonus": [],

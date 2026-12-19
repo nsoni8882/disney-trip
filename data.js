@@ -224,12 +224,12 @@ const DAYS=[
    "20b5daa8-e1ea-436f-830c-2d7d18d929b5",
    "1a2e70d9-50d5-4140-b69e-799e950f7d18",
    "3b290419-8ca2-44bc-a710-a6c83fca76ec",
-   "e516f303-e82d-4fd3-8fbf-8e6ab624cf89"
+   "34c4916b-989b-4ff1-a7e3-a6a846a3484f"
   ],
   "steps": [
    "Leave the hotel at 7:40 am: Skyliner, direct line from the resort",
    "Early Entry 8:06 am. Rides in this order: Slinky Dog Dash (about 25 min wait), Toy Story Mania! (about 51 min wait), Star Wars: Rise of the Resistance (about 79 min wait)",
-   "Only if there is energy left, a few extra rides: Star Tours – The Adventures Continue again (about 16 min wait), Rock 'n' Roller Coaster Starring The Muppets again (about 47 min wait)",
+   "Only if there is energy left, a few extra rides: Star Tours – The Adventures Continue again (about 16 min wait), Millennium Falcon: Smugglers Run again (about 46 min wait)",
    "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
    "Fantasmic! at 6:30 pm: be in place about 45 min early"
   ],
@@ -271,10 +271,8 @@ const DAYS=[
    ]
   ],
   "shows": [
-   "d91a0e9a",
    "a7763ca6",
    "375197ac",
-   "7357772c",
    "42328c39"
   ],
   "at": {
@@ -282,15 +280,15 @@ const DAYS=[
    "20b5daa8-e1ea-436f-830c-2d7d18d929b5": "08:40",
    "1a2e70d9-50d5-4140-b69e-799e950f7d18": "09:45",
    "3b290419-8ca2-44bc-a710-a6c83fca76ec": "15:03",
-   "e516f303-e82d-4fd3-8fbf-8e6ab624cf89": "15:37"
+   "34c4916b-989b-4ff1-a7e3-a6a846a3484f": "15:34"
   },
   "bonus": [
-   "3b290419-8ca2-44bc-a710-a6c83fca76ec",
-   "e516f303-e82d-4fd3-8fbf-8e6ab624cf89"
+   "34c4916b-989b-4ff1-a7e3-a6a846a3484f",
+   "3b290419-8ca2-44bc-a710-a6c83fca76ec"
   ],
   "again": [
-   "3b290419-8ca2-44bc-a710-a6c83fca76ec",
-   "e516f303-e82d-4fd3-8fbf-8e6ab624cf89"
+   "34c4916b-989b-4ff1-a7e3-a6a846a3484f",
+   "3b290419-8ca2-44bc-a710-a6c83fca76ec"
   ]
  },
  {
@@ -308,7 +306,7 @@ const DAYS=[
   ],
   "steps": [
    "Leave the hotel at 8:00 am: Skyliner, change at Riviera for the International Gateway (by France)",
-   "Early Entry 8:40 am. Rides in this order: Remy's Ratatouille Adventure (about 16 min wait), Frozen Ever After (about 60 min wait), Test Track, Soarin' Across America (about 35 min wait)",
+   "Early Entry 8:40 am. Rides in this order: Remy's Ratatouille Adventure (about 16 min wait), Frozen Ever After (about 60 min wait), Test Track, Soarin' Across America (about 25 min wait)",
    "After lunch, slow down: Journey Into Imagination With Figment (about 20 min wait), Living with the Land – Glimmering Greenhouses (about 35 min wait), The Seas with Nemo & Friends (about 20 min wait), then a show or a rest",
    "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
    "Luminous The Symphony of Us at 9:15 pm: be in place about 45 min early"
@@ -655,10 +653,10 @@ const DAYS=[
   "title": "Magic Kingdom, visit 1: Buzz Lightyear's Space Ranger Spin first",
   "rides": [
    "72c7343a-f7fb-4f66-95df-c91016de7338",
-   "0d94ad60-72f0-4551-83a6-ebaecdd89737",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c",
-   "5a43d1a7-ad53-4d25-abfe-25625f0da304",
    "b2260923-9315-40fd-9c6b-44dd811dbe64",
+   "5a43d1a7-ad53-4d25-abfe-25625f0da304",
+   "9d4d5229-7142-44b6-b4fb-528920969a2c",
+   "0d94ad60-72f0-4551-83a6-ebaecdd89737",
    "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48",
    "f163ddcd-43e1-488d-8276-2381c1db0a39",
    "d9d12438-d999-4482-894b-8955fdb20ccf",
@@ -671,7 +669,7 @@ const DAYS=[
   ],
   "steps": [
    "Leave the hotel at 6:45 am: Bus from Caribbean Beach (about 25 min)",
-   "Early Entry 7:33 am. Rides in this order: Buzz Lightyear's Space Ranger Spin, The Many Adventures of Winnie the Pooh, Seven Dwarfs Mine Train, TRON Lightcycle / Run (about 31 min wait), Space Mountain (about 38 min wait), The Barnstormer, Tomorrowland Speedway (about 18 min wait), Astro Orbiter, Tomorrowland Transit Authority PeopleMover",
+   "Early Entry 7:33 am. Rides in this order: Buzz Lightyear's Space Ranger Spin, Space Mountain, TRON Lightcycle / Run (about 23 min wait), Seven Dwarfs Mine Train (about 33 min wait), The Many Adventures of Winnie the Pooh (about 23 min wait), The Barnstormer, Tomorrowland Speedway (about 18 min wait), Astro Orbiter, Tomorrowland Transit Authority PeopleMover",
    "After lunch, slow down: Monsters, Inc. Laugh Floor, Walt Disney World Railroad - Main Street, U.S.A., then a show or a rest",
    "Only if there is energy left, a few extra rides: The Hall of Presidents, Country Bear Musical Jamboree, Walt Disney's Enchanted Tiki Room",
    "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
@@ -693,15 +691,15 @@ const DAYS=[
    ],
    [
     "Snack, about 10am",
-    "Near Space Mountain",
+    "Near The Many Adventures of Winnie the Pooh",
     [
-     "1b9a6231",
-     "819fd147"
+     "ab89d1f3",
+     "5f42b43a"
     ]
    ],
    [
     "Lunch, 11:00",
-    "Busiest week of the year, so eat early or after 1:30pm. Near Tomorrowland Transit Authority PeopleMover",
+    "Busiest week of the year, so eat early or after 1:30pm. Near Astro Orbiter",
     [
      "5135ff2e",
      "48d0c81e",
@@ -721,8 +719,8 @@ const DAYS=[
     "Treat before the fireworks",
     "Eat it on the way to the viewing spot",
     [
-     "5f42b43a",
-     "a5098eb1"
+     "a5098eb1",
+     "1b9a6231"
     ]
    ]
   ],
@@ -736,14 +734,14 @@ const DAYS=[
   ],
   "at": {
    "72c7343a-f7fb-4f66-95df-c91016de7338": "07:33",
-   "0d94ad60-72f0-4551-83a6-ebaecdd89737": "07:52",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c": "08:09",
-   "5a43d1a7-ad53-4d25-abfe-25625f0da304": "08:32",
-   "b2260923-9315-40fd-9c6b-44dd811dbe64": "09:12",
-   "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48": "10:01",
-   "f163ddcd-43e1-488d-8276-2381c1db0a39": "10:18",
-   "d9d12438-d999-4482-894b-8955fdb20ccf": "10:47",
-   "ffcfeaa2-1416-4920-a1ed-543c1a1695c4": "11:00",
+   "b2260923-9315-40fd-9c6b-44dd811dbe64": "07:52",
+   "5a43d1a7-ad53-4d25-abfe-25625f0da304": "08:12",
+   "9d4d5229-7142-44b6-b4fb-528920969a2c": "08:47",
+   "0d94ad60-72f0-4551-83a6-ebaecdd89737": "09:27",
+   "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48": "10:04",
+   "f163ddcd-43e1-488d-8276-2381c1db0a39": "10:20",
+   "d9d12438-d999-4482-894b-8955fdb20ccf": "10:49",
+   "ffcfeaa2-1416-4920-a1ed-543c1a1695c4": "11:02",
    "e8f0b426-7645-4ea3-8b41-b94ae7091a41": "13:01",
    "e39b831b-7731-49bb-815b-289b4f49a9fd": "13:41",
    "2ebfb38c-5cb5-4de1-86c0-f7af14188022": "20:56",
@@ -775,7 +773,7 @@ const DAYS=[
   "steps": [
    "Leave the hotel at 6:45 am: Bus from Caribbean Beach (about 25 min)",
    "Early Entry 7:34 am. Rides in this order: Peter Pan's Flight, Haunted Mansion, Big Thunder Mountain Railroad, Pirates of the Caribbean",
-   "After lunch, slow down: Jingle Cruise (about 20 min wait), Swiss Family Treehouse, \"it's a small world\", Tiana's Bayou Adventure, then a show or a rest",
+   "After lunch, slow down: Jingle Cruise (about 27 min wait), Swiss Family Treehouse, \"it's a small world\", Tiana's Bayou Adventure, then a show or a rest",
    "Evening, before the show: Mickey's PhilharMagic",
    "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
    "Happily Ever After at 8:00 pm: be in place about 45 min early"
@@ -839,12 +837,12 @@ const DAYS=[
   "at": {
    "86a41273-5f15-4b54-93b6-829f140e5161": "07:34",
    "2551a77d-023f-4ab1-9a19-8afec0190f39": "07:55",
-   "de3309ca-97d5-4211-bffe-739fed47e92f": "08:14",
-   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d": "08:35",
+   "de3309ca-97d5-4211-bffe-739fed47e92f": "08:13",
+   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d": "08:34",
    "796b0a25-c51e-456e-9bb8-50a324e301b3": "13:01",
-   "30fe3c64-af71-4c66-a54b-aa61fd7af177": "13:36",
-   "f5aad2d4-a419-4384-bd9a-42f86385c750": "14:10",
-   "73cb9445-0695-47a3-87ce-d08ae36b5f3c": "14:36",
+   "30fe3c64-af71-4c66-a54b-aa61fd7af177": "13:43",
+   "f5aad2d4-a419-4384-bd9a-42f86385c750": "14:17",
+   "73cb9445-0695-47a3-87ce-d08ae36b5f3c": "14:42",
    "7c5e1e02-3a44-4151-9005-44066d5ba1da": "16:46"
   },
   "bonus": [],
@@ -891,7 +889,7 @@ const DAYS=[
  }
 ];
 const PLAN_META={
-"at": "2026-12-18 20:03",
+"at": "2026-12-18 20:11",
 "from": "2026-12-19",
 "notes": [
 "Rain likely on 24 Dec, the plan favours indoor rides at those times"

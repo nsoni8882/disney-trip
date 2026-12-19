@@ -16,7 +16,7 @@ def where(tl, t, gate):  # where the ride order has us at minute t
     for r, a, w in tl:
         if a <= t: p = r
     return p
-def build(date, pk, tl, ee, op, cl, PARKS, FOOD, SHOWS, dist, fmt):
+def build(date, pk, tl, ee, op, cl, PARKS, FOOD, SHOWS, dist, fmt, seen=frozenset()):  # seen: ids ticked on the trip (rides and shows)
     dn = int(date[8:]); gate = {'lat': PARKS[pk]['lat'], 'lng': PARKS[pk]['lng']}
     fd = [f for f in FOOD if f['park'] == pk]; q = [f for f in fd if f['kind'] == 'q']; s = [f for f in fd if f['kind'] == 's']
     sh = {x['id']: x for x in SHOWS}
@@ -41,7 +41,8 @@ def build(date, pk, tl, ee, op, cl, PARKS, FOOD, SHOWS, dist, fmt):
     else:
         food.append(["Dinner, 5:30", "Rest first. Hotel food court, or a counter-service place at Disney Springs. Centertown Market uses a meal credit", []])
     # ---- shows (this park's, within hours and valid that date), anchor kept, time order
-    ok = [x for x in SHOWS if x['park'] == pk and dn in FACTS['showDays'].get(x['id'], [dn]) and ee - 30 <= mm(x['pref']) <= cl]
+    ok = [x for x in SHOWS if x['park'] == pk and dn in FACTS['showDays'].get(x['id'], [dn]) and ee - 30 <= mm(x['pref']) <= cl
+          and (x['id'] not in seen or x['id'] == anchor)]  # a show already watched is not suggested again; the evening spectacular stays, the day is timed round it
     ok.sort(key=lambda x: x['pref']); keep = [x for x in ok if x['id'] == anchor] + [x for x in ok if x['id'] != anchor]
     shows = [x['id'] for x in sorted(keep[:6], key=lambda x: x['pref'])]
     # ---- Christmas extras
