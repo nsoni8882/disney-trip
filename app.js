@@ -64,7 +64,7 @@ function tripNow() {
   if (t > DAYS.at(-1).date) return { phase: 'post', day: DAYS.at(-1).date };
   return { phase: 'on', day: t };
 }
-const parkFor = date => { const o = kv('park:' + date); return o === 'none' ? null : (o || DAY[date]?.park || null); };
+const parkFor = date => { const o = kv('park:' + date); return o === 'none' ? null : (PARKS[o] ? o : DAY[date]?.park || null); }; // a shared setting that names no real park is ignored
 const timesDone = id => LOG.filter(l => l.id === id).length;
 const doneOn = (id, date) => LOG.some(l => l.id === id && orlandoDate(new Date(l.t)) === date);
 
@@ -82,7 +82,7 @@ function liveDot(parks) {
   const t = at ? new Date(at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '';
   const waiting = !at && !parks.some(p => FAIL[p]) && navigator.onLine;
   const txt = waiting ? 'Connecting' : ok ? `Live · ${t}` : !navigator.onLine ? (at ? `Offline · from ${t}` : 'Offline') : at ? `Not live · from ${t}` : 'Not live';
-  return `<button type="button" class="live ${waiting ? 'wait' : ok ? 'ok' : 'bad'}" data-refresh title="${ok ? 'Live from Disney.' : 'Not live right now.'} Tap to clear the cache and reload"><span class="live-dot"></span>${txt}</button>`;
+  return `<button type="button" class="live ${waiting ? 'wait' : ok ? 'ok' : 'bad'}" data-refresh aria-label="${txt}. Tap to refresh the app" title="${ok ? 'Live from Disney.' : 'Not live right now.'} Tap to clear the cache and reload"><span class="live-dot"></span>${txt}<span aria-hidden="true"> ↻</span></button>`;
 }
 async function fetchLive(park, force) {
   const c = LIVE[park];
@@ -161,9 +161,11 @@ function logRide(id, date) {
   if (date && skipped(id, date)) setKV(`skip:${date}|${id}`, 0);
   // ticking a ride on another day's plan logs it on that day (noon Orlando), so it shows as done there
   const entry = { id, t: !date || date === orlandoDate() ? Date.now() : Date.parse(`${date}T${DAY[date]?.at?.[id] || '12:00'}:00-05:00`) };
+  if (id.startsWith('c:')) SEEN.add(id);
   LOG.push(entry); saveLog(); render();
   toast(`Logged ${placeOf(id).name}`, () => { LOG = LOG.filter(l => l !== entry); GONE.push(entry); saveLog(); render(); });
 }
+const SEEN = new Set(); // characters ticked this session
 let toastTimer;
 // The toast is a popover so it sits in the top layer, above an open sheet (a plain fixed box is hidden behind it, and so is its Undo)
 function hideToast() { const t = $('#toast'); t.classList.remove('on'); setTimeout(() => { if (!t.classList.contains('on') && t.matches(':popover-open')) t.hidePopover(); }, 250); }
@@ -174,7 +176,7 @@ function toast(msg, undo) {
   if (t.matches(':popover-open')) t.hidePopover(); // re-show so it lands above a sheet opened since
   const host = [...document.querySelectorAll('dialog[open]')].pop() || document.body; // inside the open sheet, or the sheet would make it unclickable (Undo)
   if (t.parentNode !== host) host.append(t);
-  t.showPopover(); t.offsetWidth; t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, 4000);
+  t.showPopover(); t.offsetWidth; t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, undo ? 7000 : 4000);
 }
 
 // ---------- pictures ----------
@@ -196,7 +198,7 @@ const glyphOf = t => /character/i.test(t) ? 'person' : /coaster/i.test(t) ? 'coa
   : /train|tram/i.test(t) ? 'train' : /walk|play/i.test(t) ? 'walk' : /flying|simulator/i.test(t) ? 'fly' : /car|kart/i.test(t) ? 'car'
   : /safari|animal/i.test(t) ? 'animal' : /drop/i.test(t) ? 'drop' : /dark/i.test(t) ? 'dark' : 'show';
 // A ride's photo, or a park-coloured tile with its ride-type glyph while no photo exists
-const pic = (r, cls = '') => `<div class="pic ph p-${r.park} ${cls}" data-pic="${r.id}"><svg viewBox="0 0 24 24">${GLYPH[glyphOf(r.type)]}</svg>${r.img
+const pic = (r, cls = '') => `<div class="pic ph p-${r.park} ${cls}" data-pic="${esc(r.id)}"><svg viewBox="0 0 24 24">${GLYPH[glyphOf(r.type)]}</svg>${r.img
   ? `<img src="${esc(/thumb|cover|small/.test(cls) ? r.img.replace('/1/900/506/', '/1/400/225/') : r.img)}" alt="" loading="lazy" decoding="async" onload="this.classList.add('in')" onerror="this.remove()">` : ''}</div>`;
 function away(r) { // distance from us, or null without location
   if (!POS) return null;
@@ -208,6 +210,7 @@ const FOODB = Object.fromEntries(FOOD.map(f => [f.id, f])), SHOWB = Object.fromE
 const placeOf = id => PLACE[id] || extra(id); // anything a tick can point at
 const GSHOW = '<path d="M12 3l2.4 5.2 5.6.7-4.1 3.9 1 5.6-4.9-2.7-4.9 2.7 1-5.6L4 8.9l5.6-.7z"/>';
 const showGlyph = () => `<svg class="i" viewBox="0 0 24 24">${GSHOW}</svg>`;
+const nowMin = () => { const [h, m] = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false }).format().split(':'); return +h * 60 + +m; }; // Orlando clock, in minutes
 const mins = hm => +hm.slice(0, 2) * 60 + +hm.slice(3, 5);
 // Today uses the live times; other days use the usual times from the feed (marked "usual time")
 function showTimes(s, date) {
@@ -217,9 +220,9 @@ function showTimes(s, date) {
 function showRow(s, date) {
   const { times, usual } = showTimes(s, date); if (!times.length) return null;
   const pref = mins(s.pref), t = times.find(x => mins(x) >= pref) || times.at(-1), others = times.filter(x => x !== t).slice(0, 3);
-  const done = doneOn(s.id, date);
-  return { t: mins(t), html: `<li class="show-row rise ${done ? 'done' : ''}" style="--i:${rideRow.i = (rideRow.i || 0) + 1}"><span class="show-time num">${t}</span>
-    <button class="tick" data-tick="${s.id}" data-date="${date || ''}" ${date > orlandoDate() ? 'disabled' : ''} aria-label="${done ? 'Untick' : 'Mark watched'} ${esc(s.name)}">${icon('check')}</button>
+  const done = doneOn(s.id, date), past = date === orlandoDate() && mins(times.at(-1)) + s.mins < nowMin();
+  return { t: mins(t), html: `<li class="show-row rise ${done ? 'done' : ''} ${past ? 'past' : ''}" style="--i:${rideRow.i = (rideRow.i || 0) + 1}"><span class="show-time num">${t}</span>
+    <button class="tick" data-tick="${s.id}" data-date="${date || ''}" ${date > orlandoDate() ? 'data-future aria-disabled="true"' : ''} aria-label="${done ? 'Untick' : 'Mark watched'} ${esc(s.name)}">${icon('check')}</button>
     <button class="ride-open" data-show="${s.id}">${pic(s, 'thumb')}<span class="ride-txt"><span class="rn">${esc(s.name)}</span>
     <span class="rm"><span class="tag show">${esc(s.type)}</span><span class="tag ok">Free</span>${s.mins} min${usual ? ' · usual time' : ''}${others.length ? ' · also ' + others.join(', ') : ''}</span></span></button></li>` };
 }
@@ -310,17 +313,17 @@ function waitHTML(r) {
   }
   return `<b class="muted"><i class="dot x"></i>${stTxt(L.status)}</b>`;
 }
-function rideRow(r, date) {
+function rideRow(r, date, lite) { // lite: inside the Tick off sheet (park label, no Skip)
   const n = timesDone(r.id), done = date ? doneOn(r.id, date) : n > 0;
   const sk = skipped(r.id, date), tags = (date && DAY[date]?.again?.includes(r.id) ? '<span class="tag ok">Ride again, if time allows</span>' : date && DAY[date]?.bonus?.includes(r.id) ? '<span class="tag ok">If time allows</span>' : '') + (r.h ? `<span class="tag">${r.h}in</span>` : '') + (r.t === 3 ? '<span class="tag big">Big thrill</span>' : '') + heightTags(r);
   const st0 = LIVE[r.park]?.map[r.id]?.status, st = st0 === 'DOWN' && date && date !== orlandoDate() ? null : st0;
   return `<li class="ride rise ${done ? 'done' : ''} ${sk ? 'skipped' : ''} ${st === 'REFURBISHMENT' ? 'refurb' : st === 'DOWN' ? 'down' : ''}" style="--i:${rideRow.i = (rideRow.i || 0) + 1}">
-    <button class="tick" data-tick="${r.id}" data-date="${date || ''}" ${date > orlandoDate() ? 'disabled' : ''} aria-label="${done ? 'Untick' : 'Mark ridden'} ${esc(r.name)}">${icon(sk && !done ? 'x' : 'check')}</button>
+    <button class="tick" data-tick="${r.id}" data-date="${date || ''}" ${date > orlandoDate() ? 'data-future aria-disabled="true"' : ''} aria-label="${done ? 'Untick' : 'Mark ridden'} ${esc(r.name)}">${icon(sk && !done ? 'x' : 'check')}</button>
     <button class="ride-open" data-ride="${r.id}">${pic(r, 'thumb')}
       <span class="ride-txt"><span class="rn">${esc(r.name)}${n ? `<small class="num">x${n}</small>` : ''}</span>
-      <span class="rm">${st === 'REFURBISHMENT' ? '<span class="tag off">Closed for repairs, skip</span>' : st === 'DOWN' ? '<span class="tag off">Stopped for now, try later</span>' : ''}${tags}${esc(r.type)}${r.note ? ' · ' + esc(r.note) : ''}</span></span></button>
+      <span class="rm">${st === 'REFURBISHMENT' ? '<span class="tag off">Closed for repairs, skip</span>' : st === 'DOWN' ? '<span class="tag off">Stopped for now, try later</span>' : ''}${tags}${lite ? PARKS[r.park].short + ' · ' : ''}${esc(r.type)}${r.note ? ' · ' + esc(r.note) : ''}</span></span></button>
     <div class="wait">${waitHTML(r)}</div>
-    ${date ? `<button class="skip" data-skip="${r.id}" data-date="${date}" aria-label="${sk ? 'Unskip' : 'Skip'} ${esc(r.name)}">${sk ? 'Undo skip' : 'Skip'}</button>` : ''}</li>`;
+    ${date && !lite ? `<button class="skip" data-skip="${r.id}" data-date="${date}" aria-label="${sk ? 'Unskip' : 'Skip'} ${esc(r.name)}">${sk ? 'Undo skip' : 'Skip'}</button>` : ''}</li>`;
 }
 // Height rules: Elysia 122cm, Mason 136cm. Says so plainly when a ride is out of reach for a child
 function heightTags(r) {
@@ -444,8 +447,8 @@ function vPlan(sel) {
   const w = wxDay(sel), hr = park ? hoursFor(park, sel) : {};
   h += '<div class="plan-grid">';
   const ridesCard = !park ? '' : (() => {
-    const p = plan(sel), left = [...p.base, ...p.carry].filter(r => !doneOn(r.id, sel) && !skipped(r.id, sel)).length;
-    return `<div class="card ${sel === today ? '' : 'nowait'}"><div class="label"><span>Rides, in order</span><span class="lbl-r">${sel === today ? liveDot(park) : ''}<span class="num">${p.base.length + p.carry.length - left} of ${p.base.length + p.carry.length} done</span></span></div>
+    const p = plan(sel), all = [...p.base, ...p.carry], doneN = all.filter(r => doneOn(r.id, sel)).length, skN = all.filter(r => !doneOn(r.id, sel) && skipped(r.id, sel)).length;
+    return `<div class="card ${sel === today ? '' : 'nowait'}"><div class="label"><span>Rides, in order</span><span class="lbl-r">${sel === today ? liveDot(park) : ''}<span class="num">${doneN} of ${all.length} done${skN ? ` · ${skN} skipped` : ''}</span></span></div>
       <ul class="rides">${dayList(p.base, d, sel, park)}</ul>
       ${p.base.length + p.carry.length ? '' : (() => { const fav = Object.entries(LOG.reduce((o, l) => (RIDE[l.id]?.park === park && !nope(l.id) && (o[l.id] = (o[l.id] || 0) + 1), o), {})).sort((a, b) => b[1] - a[1]).slice(0, 6);
         return `<div class="carry"><div class="label">Favourites again</div>${fav.length ? `<ul class="rides">${fav.map(([id]) => rideRow(RIDE[id], sel)).join('')}</ul>` : `<p class="sec">Nothing left to plan here. The rides you liked most at ${PARKS[park].name} will show here once you have ticked some.</p>`}</div>`; })()}
@@ -460,8 +463,8 @@ function vPlan(sel) {
         ${[['none', 'No park'], ...Object.entries(PARKS).map(([k, p]) => [k, p.name])].map(([k, n]) => `<option value="${k}" ${(park || 'none') === k ? 'selected' : ''}>${n}</option>`).join('')}
       </select></div>
     <div class="meta num">
-      ${hr.open ? `<span>${icon('clock')}${hr.early ? `Early entry ${hhmm(hr.early.openingTime)} · ` : ''}Open ${hhmm(hr.open.openingTime)} to ${hhmm(hr.open.closingTime)}</span>` : park ? `<span>${icon('clock')}${SCHED[park]?.length ? 'Hours not published yet' : SCHEDFAIL[park] ? 'Hours not available right now' : 'Loading hours'}</span>` : ''}
-      ${w ? `<span>${icon(WMO(w.code)[1])}${w.hi}° / ${w.lo}°, rain ${w.rain}%</span>` : `<span class="muted">${icon('cloud')}Forecast appears 16 days ahead</span>`}
+      ${hr.open ? `<span>${icon('clock')}${hr.early ? `Early entry ${hhmm(hr.early.openingTime)} · ` : ''}Open ${hhmm(hr.open.openingTime)} to ${hhmm(hr.open.closingTime)}</span>` : park ? `<span>${icon('clock')}${SCHED[park]?.length ? 'Hours not published yet' : SCHEDFAIL[park] ? 'Hours not available right now. <button type="button" data-retry>Try again</button>' : 'Loading hours'}</span>` : ''}
+      ${w ? `<span>${icon(WMO(w.code)[1])}${w.hi}° / ${w.lo}°, rain ${w.rain}%</span>` : `<span class="muted">${icon('cloud')}${WXFAIL ? `Couldn't load the forecast. <button type="button" data-retry>Try again</button>` : sel < today ? 'Forecast not kept for past days' : 'Forecast appears 16 days ahead'}</span>`}
       ${park ? `<span>${icon('map')}${esc(PARKS[park].go)}</span>` : ''}
     </div>
     ${hr.party ? `<p class="warn" style="margin-top:12px">Closes at ${hhmm(hr.open?.closingTime)} for a ticketed event. Plan to leave before then.</p>` : ''}</div>${ridesCard}</div><div class="stack"><div class="card rise" style="--i:1">
@@ -497,14 +500,27 @@ const txt = t => typeof t === 'function' ? t() : t; // a checklist line can foll
 const tl = rows => `<ol class="tl">${rows.map((r, i) => r.length === 1 ? `<li class="tl-h">${r[0]}</li>`
   : `<li class="rise" style="--i:${i}"><span class="tl-t num">${r[0]}</span><span class="tl-x"><b>${esc(r[1])}</b><small>${esc(r[2])}</small></span></li>`).join('')}</ol>`;
 function vTrip() {
+  const pre = tripNow().phase === 'pre'; // after take-off the "before we fly" list is history: no overdue labels, it folds away, and help comes first
   const parkDays = new Set(LOG.map(l => orlandoDate(new Date(l.t))).filter(d => d >= DAYS[0].date));
-  const open = TODO.filter(t => !kv('check:' + t[0])), next = open.find(t => t[4]) || open[0];
+  const open = TODO.filter(t => !kv('check:' + t[0])), next = pre && (open.find(t => t[4]) || open[0]);
   const due = iso => { const h = (new Date(iso) - Date.now()) / 36e5; return h < 0 ? 'overdue' : h < 48 ? `due in ${Math.round(h)} hours` : `by ${new Date(iso).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Europe/London' })}`; };
   const flight = (code, icao, from, ft, to, tt, date) => `<div class="flight"><div><div class="code">${from}</div><div class="muted">${ft}</div></div>
     <div class="mid">${code}<hr>${date}</div><div class="r"><div class="code">${to}</div><div class="muted">${tt}</div></div></div>
     <div class="fl-links"><a class="btn ghost small" href="https://www.flightaware.com/live/flight/${icao}" target="_blank" rel="noopener">Live status and delays</a><a class="btn ghost small" href="https://www.virginatlantic.com/flight-status" target="_blank" rel="noopener">Virgin flight status</a></div>`;
+  const hh = `  <div class="grid2">
+    <div class="card"><div class="label">Hotel, 10 nights</div>
+      <h2 class="title">Disney's Caribbean Beach Resort</h2>
+      <dl class="kv" style="margin-top:12px"><dt>Address</dt><dd>900 Cayman Way, Lake Buena Vista, FL 32830</dd><dt>Room</dt><dd>Preferred location</dd><dt>Dates</dt><dd>17 to 27 Dec</dd><dt>Getting round</dt><dd>Skyliner to EPCOT and Hollywood Studios, buses to Magic Kingdom and Animal Kingdom</dd>
+      <dt>Tickets</dt><dd>14-Day Magic Ticket x4, ${parkDays.size} of 14 days used</dd><dt>Dining</dt><dd>Free Quick Service Dining Plan, per person per night</dd></dl></div>
+    <div class="card"><div class="label">Help in Orlando</div>
+      <div class="contact"><span>Virgin Holidays resort team<br><span class="muted">8am to 8pm, every day</span></span><a class="btn ghost small" href="tel:+14078561177">${icon('phone')}Call</a></div>
+      <div class="contact"><span>Resort team on WhatsApp</span><a class="btn ghost small" href="https://wa.me/447360544350">Message</a></div>
+      <div class="contact"><span>24 hour UK emergency line<br><span class="muted">Accident, illness, missed connection</span></span><a class="btn ghost small" href="tel:+443444724920">${icon('phone')}Call</a></div>
+      <div class="contact"><span>US emergency services</span><a class="btn ghost small" href="tel:911">${icon('phone')}911</a></div></div>
+  </div>`; // hotel + help: first once we are away, last before
   return `<div class="stack">
   <h1 class="title">Travel</h1>
+  ${pre ? '' : hh}
   ${next ? `<div class="card nextup rise" style="--i:0"><div class="label"><span>Do next</span>${next[4] ? `<span class="due ${new Date(next[4]) - Date.now() < 48 * 36e5 ? 'soon' : ''}">${due(next[4])}</span>` : ''}</div>
     <p class="nx">${esc(txt(next[1]))}</p>${next[2] ? `<a class="btn" href="${next[2]}" target="_blank" rel="noopener">${esc(next[3])}</a>` : ''}
     <p class="foot">${TODO.length - open.length} of ${TODO.length} done. Full list below.</p></div>` : ''}
@@ -535,8 +551,8 @@ function vTrip() {
         <dt>Uber or Lyft</dt><dd>Order an XL for four with bags from the airport ride-share pickup. Roughly 25 minutes. Florida law does not require a car seat at 6 and 9</dd></dl>
       <div class="fl-links"><a class="btn ghost small" href="https://www.mearsconnect.com/" target="_blank" rel="noopener">Mears Connect</a><a class="btn ghost small" href="https://www.uber.com/global/en/r/routes/mco-to-disneys-caribbean-beach-resort/" target="_blank" rel="noopener">Uber to the resort</a></div></div>
   </div>
-  <div class="card checklist"><div class="label"><span>Before we fly</span><span class="muted num">${TODO.length - open.length} of ${TODO.length} done</span></div>
-    ${TODO.map(([k, t, url, lbl, d]) => `<label><input type="checkbox" data-check="${k}" ${kv('check:' + k) ? 'checked' : ''}><span>${esc(txt(t))}${url ? ` <a href="${url}" target="_blank" rel="noopener" class="lnk">${esc(lbl)}</a>` : ''}${d && !kv('check:' + k) ? ` <span class="due ${new Date(d) - Date.now() < 48 * 36e5 ? 'soon' : ''}">${due(d)}</span>` : ''}</span></label>`).join('')}</div>
+  <${pre ? 'div' : 'details'} class="card checklist"><${pre ? 'div' : 'summary'} class="label"><span>Before we fly</span><span class="muted num">${TODO.length - open.length} of ${TODO.length} done</span></${pre ? 'div' : 'summary'}>
+    ${TODO.map(([k, t, url, lbl, d]) => `<label><input type="checkbox" data-check="${k}" ${kv('check:' + k) ? 'checked' : ''}><span>${esc(txt(t))}${url ? ` <a href="${url}" target="_blank" rel="noopener" class="lnk">${esc(lbl)}</a>` : ''}${pre && d && !kv('check:' + k) ? ` <span class="due ${new Date(d) - Date.now() < 48 * 36e5 ? 'soon' : ''}">${due(d)}</span>` : ''}</span></label>`).join('')}</${pre ? 'div' : 'details'}>
   <div class="card"><div class="label">Arriving at Orlando</div>
     <ol class="steps">
       <li>If the crew hands out a blue customs form, fill in one for the whole family</li>
@@ -562,17 +578,7 @@ function vTrip() {
       <dt>Mug</dt><dd>The refillable mug refills only at hotel food-court drink stations, not in the parks</dd>
       <dt>Not covered</dt><dd>Sit-down restaurants, shown as Sit-down in Where to eat. Pay cash, or book in the app and check for cancellations</dd></dl>
     <p class="foot">Link the booking in the Disney app and it shows the credits you have left.</p></div>
-  <div class="grid2">
-    <div class="card"><div class="label">Hotel, 10 nights</div>
-      <h2 class="title">Disney's Caribbean Beach Resort</h2>
-      <dl class="kv" style="margin-top:12px"><dt>Address</dt><dd>900 Cayman Way, Lake Buena Vista, FL 32830</dd><dt>Room</dt><dd>Preferred location</dd><dt>Dates</dt><dd>17 to 27 Dec</dd><dt>Getting round</dt><dd>Skyliner to EPCOT and Hollywood Studios, buses to Magic Kingdom and Animal Kingdom</dd>
-      <dt>Tickets</dt><dd>14-Day Magic Ticket x4, ${parkDays.size} of 14 days used</dd><dt>Dining</dt><dd>Free Quick Service Dining Plan, per person per night</dd></dl></div>
-    <div class="card"><div class="label">Help in Orlando</div>
-      <div class="contact"><span>Virgin Holidays resort team<br><span class="muted">8am to 8pm, every day</span></span><a class="btn ghost small" href="tel:+14078561177">${icon('phone')}Call</a></div>
-      <div class="contact"><span>Resort team on WhatsApp</span><a class="btn ghost small" href="https://wa.me/447360544350">Message</a></div>
-      <div class="contact"><span>24 hour UK emergency line<br><span class="muted">Accident, illness, missed connection</span></span><a class="btn ghost small" href="tel:+443444724920">${icon('phone')}Call</a></div>
-      <div class="contact"><span>US emergency services</span><a class="btn ghost small" href="tel:911">${icon('phone')}911</a></div></div>
-  </div>
+  ${pre ? hh : ''}
   <p class="foot">Live waits, shows and park hours from themeparks.wiki, weather from Open-Meteo, photos from Disney. Ticks, notes and plan changes are shared between your phones.</p>
   </div>`;
 }
@@ -611,7 +617,7 @@ function vRides(arg) {
       ${pic(r, 'cover')}${badge(r)}${n ? `<span class="rdone">${icon('check')}${n}</span>` : ''}
       <span class="rbody"><span class="rname">${esc(r.name)}</span>
         <span class="rmeta"><i class="pdot p-${r.park}"></i>${PARKS[r.park].short} · ${esc(r.type)}${r.h ? ` · ${r.h}in` : ''}${nope(r.id) ? ' · not for us' : PLANNED.has(r.id) ? '' : ' · not planned'}</span>
-        ${a ? `<span class="raway">${a.txt} · ${a.walk}</span>` : ''}</span></button>`; }).join('') || '<p class="sec">Every ride here is ticked off.</p>'}</div></div>`;
+        ${a ? `<span class="raway">${a.txt} · ${a.walk}</span>` : ''}</span></button>`; }).join('') || `<div class="sec">${DIR.notyet ? 'Every ride here is ticked off.' : 'No rides match these filters.'} <button type="button" class="btn ghost small" data-rf="all" data-clear>Show all rides</button></div>`}</div></div>`;
 }
 
 // ---------- ride card (sheet) ----------
@@ -678,8 +684,9 @@ let sheetY = 0, sheetHash = '';
 function openSheet(d) { if (!d.open) { if (!document.querySelector('dialog[open]')) { sheetY = scrollY; sheetHash = location.hash; } d.showModal(); history.pushState({ sheet: 1 }, ''); } }
 // closing the last sheet leaves the page where it was (on a phone it could land back at the top)
 const keepPlace = () => { if (!document.querySelector('dialog[open]') && location.hash === sheetHash && Math.abs(scrollY - sheetY) > 1) scrollTo(0, sheetY); };
-addEventListener('popstate', () => { const d = [...document.querySelectorAll('dialog[open]')].pop(); if (d) { d.dataset.pop = 1; d.close(); } });
-for (const d of ['#logsheet', '#ridesheet']) $(d).addEventListener('close', e => { const el = e.currentTarget; keepPlace(); requestAnimationFrame(keepPlace); if (el.dataset.pop) delete el.dataset.pop; else if (history.state?.sheet) history.back(); });
+let ownBack = 0; // history.back() we call ourselves when a sheet closes: its popstate must not close the sheet underneath
+addEventListener('popstate', () => { if (ownBack) { ownBack--; return; } const d = [...document.querySelectorAll('dialog[open]')].pop(); if (d) { d.dataset.pop = 1; d.close(); } });
+for (const d of ['#logsheet', '#ridesheet']) $(d).addEventListener('close', e => { const el = e.currentTarget; keepPlace(); requestAnimationFrame(keepPlace); if (el.dataset.pop) delete el.dataset.pop; else if (history.state?.sheet) { ownBack++; history.back(); } });
 if (history.state?.sheet) history.replaceState(null, ''); // a reload keeps the old entry
 function openRide(id) {
   RS = id; $('#rs').innerHTML = SHOWB[id] ? vShow(id) : vRide(id);
@@ -758,7 +765,7 @@ function vMap(park) {
   mapPark = PARKS[park] ? park : mapPark || activePark();
   $('#map-parks').innerHTML = Object.entries(PARKS).map(([k, p]) => `<a class="chip ${k === mapPark ? 'on' : ''}" href="#map/${k}"><i class="pdot p-${k}"></i>${p.name}</a>`).join('') + liveDot(mapPark);
   $('#map-parks .on')?.scrollIntoView({ inline: 'nearest', block: 'nearest' });
-  if (!window.L) { $('#map').innerHTML = '<p class="sec" style="padding:20px">Map could not load. Check the connection.</p>'; return; }
+  if (!window.L) { $('#map').innerHTML = '<p class="sec" style="padding:20px">Map could not load. Check the connection. <button type="button" class="btn small" onclick="location.reload()">Try again</button></p>'; document.querySelector('.map-top').style.display = document.querySelector('.map-ctl').style.display = 'none'; return; }
   const first = !MAP;
   if (first) {
     MAP = L.map('map', { zoomControl: false, zoomSnap: .25, zoomDelta: .5, attributionControl: true });
@@ -822,17 +829,18 @@ function vJournal() {
   const kind = id => RIDE[id] ? 'r' : extra(id)?.x === 'c' ? 'c' : 's', n = k => LOG.filter(l => kind(l.id) === k).length;
   const today = orlandoDate(), byDay = {}, counts = {};
   for (const l of [...LOG].sort((a, b) => b.t - a.t)) (byDay[orlandoDate(new Date(l.t))] ||= []).push(l);
-  for (const k in KV) if (k.startsWith('note:') && KV[k].v) byDay[k.slice(5)] ||= []; // a day with only a note still shows
+  for (const k in KV) if (/^note:\d{4}-\d\d-\d\d$/.test(k) && KV[k].v) byDay[k.slice(5)] ||= []; // a day with only a note still shows
   if (tripNow().phase === 'on') byDay[today] ||= [];                                    // today is always there to write in
   LOG.forEach(l => counts[l.id] = (counts[l.id] || 0) + 1);
   const fav = Object.entries(counts).sort((a, b) => b[1] - a[1])[0], parks = new Set(LOG.map(l => placeOf(l.id).park));
   const time = t => new Date(t).toLocaleTimeString('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit' });
   const plural = (k, w) => k && `${k} ${w}${k > 1 ? 's' : ''}`;
-  if (!Object.keys(byDay).length) return `<div class="stack"><h1 class="title">Our journal</h1>
-    <div class="card empty"><div class="collage">${RIDES.filter(r => r.k === 5 && r.img).slice(0, 6).map((r, i) => `<span class="rise" style="--i:${i}" data-ride="${r.id}" role="button">${pic(r, 'cover')}</span>`).join('')}</div>
-    <h2 class="title">Nothing logged yet</h2><p class="sec">Tick a ride, show or character after you do it. Each one lands here with its photo and time, and draws your route on the map.</p></div></div>`;
+  const empty = `<div class="card empty"><div class="collage">${RIDES.filter(r => r.k === 5 && r.img).slice(0, 6).map((r, i) => `<span class="rise" style="--i:${i}" data-ride="${r.id}" role="button">${pic(r, 'cover')}</span>`).join('')}</div>
+    <h2 class="title">Nothing logged yet</h2><p class="sec">Tick a ride, show or character after you do it. Each one lands here with its photo and time, and draws your route on the map.</p></div>`;
+  if (!Object.keys(byDay).length) return `<div class="stack"><h1 class="title">Our journal</h1>${empty}</div>`;
   return `<div class="stack"><h1 class="title">Our journal</h1>
-    <div class="card jstats num rise" style="--i:0">
+    ${LOG.length ? '' : empty}
+    <div class="card jstats num rise" style="--i:0${LOG.length ? '' : ';display:none'}">
       <div><b>${num('j1', n('r'))}</b><small>rides</small></div>
       <div><b>${num('j2', new Set(LOG.filter(l => RIDE[l.id]).map(l => l.id)).size)}</b><small>different rides</small></div>
       <div><b>${num('j3', parks.size)}</b><small>of 4 parks</small></div>
@@ -861,20 +869,22 @@ function vSheet() {
   const list = RIDES.filter(r => (q ? true : r.park === sheetPark) && hit(r.name)).sort((a, b) => b.k - a.k || a.name.localeCompare(b.name));
   $('#log-parks .on')?.scrollIntoView({ inline: 'nearest', block: 'nearest' });
   // shows: the planned ones plus anything else on today's live list; characters: today's meet-and-greets plus anyone already ticked today
-  const live = LIVE[sheetPark], known = SHOWS.filter(x => x.park === sheetPark);
-  const shows = [...known.map(x => [x.id, x.name, `${x.type} · ${x.mins} min`]),
-    ...(live?.shows || []).filter(x => !TICKETED.test(x.name) && !known.some(k => x.name.startsWith(k.name))).map(x => [`s:${sheetPark}:${x.name}`, x.name, 'Show'])].filter(x => hit(x[1]));
-  const met = LOG.filter(l => l.id.startsWith(`c:${sheetPark}:`) && orlandoDate(new Date(l.t)) === today).map(l => extra(l.id).name);
-  const chars = [...new Set([...(live?.meets || []), ...met])].filter(hit).map(n => [`c:${sheetPark}:${n}`, n, 'Character']);
+  const pks = q ? Object.keys(PARKS) : [sheetPark], tag = pk => q ? ` · ${PARKS[pk].short}` : ''; // a search spans every park, so say which
+  const shows = pks.flatMap(pk => { const live = LIVE[pk], known = SHOWS.filter(x => x.park === pk);
+    return [...known.map(x => [x.id, x.name, `${x.type} · ${x.mins} min${tag(pk)}`]),
+      ...(live?.shows || []).filter(x => !TICKETED.test(x.name) && !known.some(k => x.name.startsWith(k.name))).map(x => [`s:${pk}:${x.name}`, x.name, 'Show' + tag(pk)])]; }).filter(x => hit(x[1]));
+  const chars = pks.flatMap(pk => { // today's meet-and-greets, anyone ticked today, and anyone ticked in this session (so unticking leaves the row to tick again)
+    const met = [...LOG.filter(l => l.id.startsWith(`c:${pk}:`) && orlandoDate(new Date(l.t)) === today).map(l => l.id), ...[...SEEN].filter(i => i.startsWith(`c:${pk}:`))].map(i => extra(i).name);
+    return [...new Set([...(LIVE[pk]?.meets || []), ...met])].filter(hit).map(n => [`c:${pk}:${n}`, n, 'Character' + tag(pk)]); });
   const row = ([id, name, sub]) => `<li class="ride tickrow ${doneOn(id, today) ? 'done' : ''}"><button class="tick" data-tick="${esc(id)}" data-date="${today}" aria-label="${doneOn(id, today) ? 'Untick' : 'Tick'} ${esc(name)}">${icon('check')}</button>
     <${SHOWB[id] ? `button class="ride-open" data-show="${id}"` : 'span class="ride-open"'}>${pic({ ...placeOf(id), id }, 'thumb')}<span class="ride-txt"><span class="rn">${esc(name)}</span><span class="rm">${esc(sub)}</span></span></${SHOWB[id] ? 'button' : 'span'}></li>`;
   const sec = (t, rows) => rows.length ? `<li class="sheet-sec label">${t}</li>${rows.map(row).join('')}` : '';
   const pre = tripNow().phase === 'pre'; // ticking is blocked until the trip starts: say so up front, circles dimmed
   $('#log-list').classList.toggle('pre', pre);
-  $('#log-list').innerHTML = (pre ? '<li class="sec">Ticking starts on 17 Dec. Until then this list is just to look at.</li>' : '') + ((list.map(r => rideRow(r, today)).join('') + sec('Shows', shows) + sec('Characters today', chars)) || '<li class="sec">Nothing matches</li>');
+  $('#log-list').innerHTML = (pre ? '<li class="sec">Ticking starts on 17 Dec. Until then this list is just to look at.</li>' : '') + ((list.map(r => rideRow(r, today, true)).join('') + sec('Shows', shows) + sec('Characters today', chars)) || '<li class="sec">Nothing matches</li>');
   new Set(list.map(r => r.park)).forEach(p => fetchLive(p)); // search spans parks, so load their waits too
 }
-$('#char-add').onsubmit = e => { e.preventDefault(); const n = $('#char-q').value.trim().slice(0, 60); if (!n) return; $('#char-q').value = ''; logRide(`c:${sheetPark}:${n[0].toUpperCase() + n.slice(1)}`); };
+$('#char-add').onsubmit = e => { e.preventDefault(); const n = $('#char-q').value.trim().slice(0, 60); $('#char-q').value = ''; if (!n) return toast('Type a name first'); logRide(`c:${sheetPark}:${n[0].toUpperCase() + n.slice(1)}`); };
 
 // ---------- router + render ----------
 function route() { const [v, arg] = (location.hash.slice(1) || 'today').split('/'); return { v: ['today', 'plan', 'rides', 'map', 'journal', 'trip'].includes(v) ? v : 'today', arg }; }
@@ -889,9 +899,10 @@ function render() {
     if (x != null) $('#days').scrollLeft = x; else $('#days .on')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   }
   if (v === 'trip') $('#v-trip').innerHTML = vTrip();
-  if (v === 'rides') $('#v-rides').innerHTML = vRides(arg);
+  if (v === 'rides') { $('#v-rides').innerHTML = vRides(arg); document.querySelectorAll('#v-rides .chip.on').forEach(c => c.scrollIntoView({ inline: 'nearest', block: 'nearest' })); } // the chosen chip is never off-screen
   if (v === 'journal' && !document.activeElement?.matches('[data-note],[data-retime]')) $('#v-journal').innerHTML = vJournal();
   if ($('#ridesheet').open && RS) $('#rs').innerHTML = SHOWB[RS] ? vShow(RS) : vRide(RS);
+  document.querySelectorAll('[role=button]:not([tabindex])').forEach(e => e.tabIndex = 0);
   hydrateNums();
   reveal();
   if (v === 'map') vMap(arg);
@@ -940,7 +951,7 @@ document.addEventListener('click', e => {
   if (t.dataset.nope) { const id = t.dataset.nope, on = !nope(id); setKV('nope:' + id, on ? 1 : 0); toast(on ? `${RIDE[id].name} stays out of the plan from tomorrow` : `${RIDE[id].name} can go back in the plan`); render(); return; }
   if (t.dataset.skip) { setKV(`skip:${t.dataset.date}|${t.dataset.skip}`, skipped(t.dataset.skip, t.dataset.date) ? 0 : 1); render(); return; }
   if (t.dataset.show) { openRide(t.dataset.show); return; }
-  if (t.dataset.rf) { DIR.f = t.dataset.rf; render(); return; }
+  if (t.dataset.rf) { DIR.f = t.dataset.rf; if ('clear' in t.dataset) DIR.notyet = false; render(); return; }
   if (t.dataset.cat) { CAT = t.dataset.cat; drawCats(); if (SEL && !inCat(PLACE[SEL])) { SEL = null; showCard(); } drawPlaces(false); return; }
   if (t.dataset.goto) { goPlace(t.dataset.goto); return; }
   if ('pcx' in t.dataset) { minCard(!$('#pcard').classList.contains('mini')); return; }
@@ -952,10 +963,11 @@ document.addEventListener('click', e => {
   if (t.dataset.focus) { FOCUS = t.dataset.focus; $('#ridesheet').close(); if (location.hash === t.getAttribute('href')) vMap(); return; } // same address: no hashchange, so draw now
   if (t.dataset.sort) { DIR.sort = t.dataset.sort; render(); return; }
   if (t.dataset.ride) { openRide(t.dataset.ride); return; }
-  if (t.dataset.tick) { if (t.disabled) return; const b = t.getBoundingClientRect(); if (!(t.dataset.date && doneOn(t.dataset.tick, t.dataset.date))) burst(b.left + b.width / 2, b.top + b.height / 2); logRide(t.dataset.tick, t.dataset.date || null); }
+  if (t.dataset.tick) { if ('future' in t.dataset) return toast('You can tick this on the day'); if (t.disabled) return; const b = t.getBoundingClientRect(); if (!(t.dataset.date && doneOn(t.dataset.tick, t.dataset.date))) burst(b.left + b.width / 2, b.top + b.height / 2); logRide(t.dataset.tick, t.dataset.date || null); }
   else if ('geo' in t.dataset) startGeo();
   else { sheetPark = t.dataset.sheetPark; $('#log-q').value = ''; vSheet(); fetchLive(sheetPark); }
 });
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role=button]')) { e.preventDefault(); e.target.click(); } });
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.dataset.park) { setKV('park:' + t.dataset.park, t.value === (DAY[t.dataset.park].park || 'none') ? '' : t.value); render(); refresh(); }
@@ -963,7 +975,7 @@ document.addEventListener('change', e => {
   if (t.dataset.note) { const v = t.value.trim().slice(0, 2000); if (v !== (kv('note:' + t.dataset.note) || '')) setKV('note:' + t.dataset.note, v); }
   if (t.dataset.retime && t.value) { // move a tick to the time it really happened, same day
     const old = LOG.find(l => logKey(l) === t.dataset.retime); if (!old) return;
-    let nt = Date.parse(`${orlandoDate(new Date(old.t))}T${t.value}:00-05:00`); while (LOG.some(l => l.id === old.id && l.t === nt)) nt++;
+    let nt = Date.parse(`${orlandoDate(new Date(old.t))}T${t.value}:00-05:00`); nt = Math.min(nt, Date.now()); while (LOG.some(l => l.id === old.id && l.t === nt)) nt--;
     LOG = LOG.filter(l => l !== old); GONE.push(old); LOG.push({ id: old.id, t: nt }); saveLog(); t.blur(); render();
   }
   if (t.dataset.check) { setKV('check:' + t.dataset.check, t.checked ? 1 : 0); render(); }

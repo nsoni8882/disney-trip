@@ -3,11 +3,13 @@
 // overwrite each other and a repeated request changes nothing.
 // kv holds shared settings ({key: {v, t}}: park changes, skips, checklist, "not for us", day notes); the newest t wins per key.
 const key = e => `${e.id}|${e.t}`;
-const clean = a => (Array.isArray(a) ? a : []).filter(e => e && typeof e.id === 'string' && e.id.length <= 120 && Number.isFinite(e.t)).slice(0, 3000).map(e => ({ id: e.id, t: e.t }));
+const okId = id => /^[0-9a-f-]{8,36}$/.test(id) || /^[sc]:(mk|ep|hs|ak):[^\x00-\x1f<>"]{1,60}$/.test(id); // a ride/show id, or a live show / character name: nothing the app would draw as markup
+const clean = a => (Array.isArray(a) ? a : []).filter(e => e && typeof e.id === 'string' && okId(e.id) && Number.isFinite(e.t)).slice(0, 3000).map(e => ({ id: e.id, t: e.t }));
 const union = (a, b) => [...new Map([...a, ...b].map(e => [key(e), e])).values()];
+const okK = k => /^(park|skip|check|nope|note):[\w:|.-]{1,70}$/.test(k);
 const okV = v => v == null || typeof v === 'number' || (typeof v === 'string' && v.length <= 2000);
 const cleanKV = o => Object.fromEntries(Object.entries(o && typeof o === 'object' && !Array.isArray(o) ? o : {})
-  .filter(([k, x]) => k.length <= 80 && x && Number.isFinite(x.t) && okV(x.v)).slice(0, 3000).map(([k, x]) => [k, { v: x.v ?? null, t: x.t }]));
+  .filter(([k, x]) => okK(k) && x && Number.isFinite(x.t) && okV(x.v)).slice(0, 3000).map(([k, x]) => [k, { v: x.v ?? null, t: x.t }]));
 const mergeKV = (a, b) => { const o = { ...a }; for (const [k, x] of Object.entries(b)) if (!o[k] || x.t > o[k].t) o[k] = x; return o; };
 export default {
   async fetch(req, env) {
@@ -20,7 +22,8 @@ export default {
     if (req.method === 'POST') {
       if (!env.WRITE_KEY || req.headers.get('x-key') !== env.WRITE_KEY) return new Response('{"error":"bad key"}', { status: 401, headers: h });
       let b; try { b = await req.json(); } catch { return new Response('{"error":"bad json"}', { status: 400, headers: h }); }
-      const next = { log: union(s.log, clean(b.log)), gone: union(s.gone, clean(b.gone)), kv: mergeKV(s.kv || {}, cleanKV(b.kv)) };
+      const MAX = 5000; // a family's ticks, not a database: refuse to grow past this
+      const next = { log: union(s.log, clean(b.log)).slice(-MAX), gone: union(s.gone, clean(b.gone)).slice(-MAX), kv: mergeKV(s.kv || {}, cleanKV(b.kv)) };
       if (next.log.length !== s.log.length || next.gone.length !== s.gone.length || JSON.stringify(next.kv) !== JSON.stringify(s.kv || {})) await env.TICKS.put('state', JSON.stringify(next)); // KV free tier allows few writes a day, so only write news
       s = next;
     } else if (req.method !== 'GET') return new Response('{"error":"method"}', { status: 405, headers: h });

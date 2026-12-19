@@ -85,6 +85,9 @@ C={
 # NOPLAN: rides shown in the Rides list but never put on a day. To drop a ride from the plan, add its id here (do NOT delete it from C)
 NOPLAN={'0aae716c', '22f48b73', '273ddb8d', '3cba0cb4', '482169b9', '57acb522', '890fa430', '8c8cd77d', '91237556', '96455de6', 'd5dfc051', 'd7669edc', 'dae68dee', 'de737ffc', 'e76c93df', 'f010bc01'}
 D=json.load(open('descs.json'))
+FIX=json.load(open('coords.json'))  # OpenStreetMap positions, the feed's own are off by up to 100m for some rides (pin sat on a neighbour)
+def at(x,k):  # [lat,lng] for entity k: OSM fix if listed, else the feed's
+  f=FIX.get(k); return (round(f[0],5),round(f[1],5)) if f else (round(x['location']['latitude'],5),round(x['location']['longitude'],5))
 import os
 IMG=json.load(open('images.json')) if os.path.exists('images.json') else {}
 GAL=json.load(open('gallery.json')) if os.path.exists('gallery.json') else {}
@@ -95,7 +98,7 @@ for park,pid in P.items():
     if x['entityType']!='ATTRACTION' or k not in C: continue
     h,t,kp,note=C[k]; L=x['location']
     name=x['name'].replace('’',"'").replace('™','')
-    rides.append(dict(id=x['id'],park=park,name=name,lat=round(L['latitude'],5),lng=round(L['longitude'],5),h=h,t=t,k=kp,note=note,type=D[k][0],desc=D[k][1],img=IMG.get(k),gal=GAL.get(k,[])[1:5],**({'np':1} if k in NOPLAN else {})))
+    rides.append(dict(id=x['id'],park=park,name=name,lat=at(x,k)[0],lng=at(x,k)[1],h=h,t=t,k=kp,note=note,type=D[k][0],desc=D[k][1],img=IMG.get(k),gal=GAL.get(k,[])[1:5],**({'np':1} if k in NOPLAN else {})))
 assert len(rides)==len(C), (len(rides),len(C))
 full={r['id'][:8]:r['id'] for r in rides}
 days=json.load(open('days.json'))
@@ -118,7 +121,7 @@ for k,pk,kind,mins,pref,desc,note in json.load(open('shows.json')):
   for x in json.load(open(f"c_{P[pk]}.json"))['children']:
     if x['id'][:8]==k:
       L=x['location']; t=sorted(set(z['startTime'][11:16] for z in LV[x['id']].get('showtimes',[])))
-      sh.append(dict(id=k,park=pk,name=x['name'].replace('’',"'").replace('™','').split(' at ')[0],lat=round(L['latitude'],5),lng=round(L['longitude'],5),show=True,type=kind,mins=mins,pref=pref,desc=desc,note=note,t=t,img=IMG.get(k)))
+      sh.append(dict(id=k,park=pk,name=x['name'].replace('’',"'").replace('™','').split(' at ')[0],lat=at(x,k)[0],lng=at(x,k)[1],show=True,type=kind,mins=mins,pref=pref,desc=desc,note=note,t=t,img=IMG.get(k)))
 assert len(sh)==len(json.load(open('shows.json')))
 out='// Generated from api.themeparks.wiki on '+datetime.date.today().strftime('%d %b %Y')+' by tools/gen.py, rebuilt each morning by .github/workflows/replan.yml. h = min height in inches, t = thrill 1-3, k = kid priority 1-5\n'
 import showpics
