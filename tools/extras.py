@@ -24,7 +24,7 @@ def build(date, pk, tl, ee, op, cl, PARKS, FOOD, SHOWS, dist, fmt):
     leave = ee - commute(PARKS, pk)
     anchor = {'mk': '22b78ed9', 'ep': '3dbf1ff2', 'hs': '42328c39'}.get(pk)
     used = set()
-    evening = pk != 'ak' and date != '2026-12-26'  # same rule plan.py uses for its evening block
+    evening = pk != 'ak'  # same rule plan.py uses for its evening block
     candle = pk == 'ep' and dn in (21, 24, 25)
     # ---- food
     food = [[f"Breakfast, {fmt(leave - 30)[:-3]}", f"Hotel food court (Centertown Market) or groceries from the room. Leave the hotel at {fmt(leave)[:-3]} for Early Entry at {fmt(ee)[:-3]}" if ee < op else f"Hotel food court (Centertown Market) or groceries from the room. Leave at {fmt(leave)[:-3]}, the park opens at {fmt(op)[:-3]}", []]]

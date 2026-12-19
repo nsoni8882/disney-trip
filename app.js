@@ -311,7 +311,7 @@ function waitHTML(r) {
 }
 function rideRow(r, date) {
   const n = timesDone(r.id), done = date ? doneOn(r.id, date) : n > 0;
-  const sk = skipped(r.id, date), tags = (date && DAY[date]?.bonus?.includes(r.id) ? '<span class="tag ok">If time allows</span>' : '') + (r.h ? `<span class="tag">${r.h}in</span>` : '') + (r.t === 3 ? '<span class="tag big">Big thrill</span>' : '') + heightTags(r);
+  const sk = skipped(r.id, date), tags = (date && DAY[date]?.again?.includes(r.id) ? '<span class="tag ok">Ride again, if time allows</span>' : date && DAY[date]?.bonus?.includes(r.id) ? '<span class="tag ok">If time allows</span>' : '') + (r.h ? `<span class="tag">${r.h}in</span>` : '') + (r.t === 3 ? '<span class="tag big">Big thrill</span>' : '') + heightTags(r);
   const st0 = LIVE[r.park]?.map[r.id]?.status, st = st0 === 'DOWN' && date && date !== orlandoDate() ? null : st0;
   return `<li class="ride rise ${done ? 'done' : ''} ${sk ? 'skipped' : ''} ${st === 'REFURBISHMENT' ? 'refurb' : st === 'DOWN' ? 'down' : ''}" style="--i:${rideRow.i = (rideRow.i || 0) + 1}">
     <button class="tick" data-tick="${r.id}" data-date="${date || ''}" ${date > orlandoDate() ? 'disabled' : ''} aria-label="${done ? 'Untick' : 'Mark ridden'} ${esc(r.name)}">${icon(sk && !done ? 'x' : 'check')}</button>
@@ -329,7 +329,7 @@ function planStamp() { // the morning job's last run and what it changed
   if (!PLAN_META) return '';
   const [dt, tm] = PLAN_META.at.split(' '), [h, m] = tm.split(':').map(Number);
   const when = `${new Date(dt + 'T12:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}, ${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
-  return `<p class="foot">Plan refreshed ${when}. ${PLAN_META.notes.length ? esc(PLAN_META.notes.join('. ')) + '.' : 'No changes since the last refresh.'}</p>`;
+  return `<p class="foot">Plan last changed ${when}, checked every 30 min from 6am to 9pm. ${PLAN_META.notes.length ? esc(PLAN_META.notes.join('. ')) + '.' : 'No changes since the last refresh.'}</p>`;
 }
 function plan(date) {
   const park = parkFor(date), d = DAY[date];
@@ -436,7 +436,7 @@ function vPlan(sel) {
     const pk = parkFor(x.date), w = wxDay(x.date);
     return `<a class="stub ${x.date === sel ? 'on' : ''} ${x.date === today ? 'today' : ''}" href="#plan/${x.date}">
       <span class="dow">${fmtDay(x.date, { weekday: 'short' })}</span><span class="d">${+x.date.slice(8)}</span>
-      <span class="pk"><i class="pdot p-${pk || 'none'}"></i>${pk ? PARKS[pk].short : x.date === DAYS[0].date || x.date === DAYS.at(-1).date ? 'Fly' : 'Rest'}</span>
+      <span class="pk"><i class="pdot p-${pk || 'none'}"></i>${pk ? PARKS[pk].short : x.date === DAYS[0].date || x.date === DAYS.at(-1).date ? 'Fly' : x.title?.startsWith('Disney Springs') ? 'Springs' : 'Rest'}</span>
       <span class="tmp">${w ? `${w.hi}°` : '&nbsp;'}</span></a>`;
   }).join('') + '</nav>';
 

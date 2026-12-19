@@ -61,9 +61,10 @@ for d in trip:
     if pk == 'ep' and dt[8:] in ('21', '24', '25'): chk(any('Candlelight' in s for s in d['steps']), f'{tag}: Candlelight day has no Candlelight step')
     chk(sum('Candlelight' in x for x in d['xmas']) == (1 if pk == 'ep' and int(dt[8:]) in (21, 24, 25) else 0), f'{tag}: Candlelight listed on the wrong days')
 # no ride on two days, and the priority rides (Kali River Rapids, Big Thunder, Winnie the Pooh) are all planned
-allr = [k for d in trip for k in d['rides']]
+ahead = [d for d in trip if d['date'] >= META.get('from', '2026-12-18')]  # a ride missed on a lived day comes back on a later one
+allr = [k for d in ahead for k in d['rides'] if k not in d.get('again', [])]  # a second go on a ride we loved may repeat
 chk(len(allr) == len(set(allr)), 'a ride is listed on more than one day: ' + ', '.join(sorted({RID[k]['name'] for k in allr if allr.count(k) > 1})))
-for k in {'d58d9262', 'de3309ca', '0d94ad60'} - NOPE: chk(k in allr, f'priority ride {RID[k]["name"]} is not on any day')
+for k in {'d58d9262', 'de3309ca', '0d94ad60'} - NOPE: chk(any(k in d['rides'] for d in trip), f'priority ride {RID[k]["name"]} is not on any day')
 # every park twice, each park's days side by side unless a visit is the catch-up (26) or the last morning (27)
 grid = [d for d in trip if d['date'] <= '2026-12-25']
 chk(not any(k in NOPE for k in allr), 'a ride marked "not for us" is still planned')

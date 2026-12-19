@@ -1,10 +1,15 @@
-# Every morning at 6:00 Orlando time (11:00 UTC in December): refresh waits, closures, hours, events and weather,
-# replan today and the rest of the trip, and publish. Days already gone stay as they were.
+# Every 30 min from 6am to 9pm Orlando time (EST = UTC-5): refresh waits, closures, hours, events, weather and ticks, replan, publish if the plan changed.
+# From 7am today's plan stays as it is and only tomorrow onwards is replanned, so a ride ticked early comes off its later day. Days already gone stay as they were.
+# Minutes 7 and 37 dodge GitHub's busy top of the hour; scheduled runs can still start some minutes late.
 name: Replan trip
 on:
-  schedule: [{ cron: '0 11 * 12 *' }]
+  schedule:
+    - cron: '7,37 11-23 * 12 *'
+    - cron: '7,37 0-1 * 12 *'
+    - cron: '7 2 * 12 *'
   workflow_dispatch:
 permissions: { contents: write, pages: write }
+concurrency: { group: replan, cancel-in-progress: false }
 jobs:
   replan:
     runs-on: ubuntu-latest
@@ -12,13 +17,13 @@ jobs:
       - uses: actions/checkout@v5
       - working-directory: tools
         run: python3 plan.py && python3 gen.py && python3 test_trip.py  # a plan that fails the checks is not published
-      - name: Publish if anything changed
+      - name: Publish if the plan changed
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
+          git diff --quiet -- tools/days.json tools/status.json tools/events.json && { echo 'plan unchanged, nothing to publish'; exit 0; }
           sed -i -E "s/((app|data|config)\.js|styles\.css)\?v=[0-9]+/\1?v=$(date -u +%Y%m%d%H%M)/g" index.html
           git config user.name 'trip-replan'; git config user.email 'actions@users.noreply.github.com'
           git add -A
-          git diff --cached --quiet && exit 0
-          git commit -m "Morning replan $(TZ=America/New_York date '+%a %d %b')"
-          git push origin HEAD:main
+          git commit -m "Replan $(TZ=America/New_York date '+%a %d %b %H:%M')"
+          git pull --rebase -X theirs origin main && git push origin HEAD:main
           gh api -X POST repos/${{ github.repository }}/pages/builds || true
