@@ -337,14 +337,15 @@ function planStamp() { // the morning job's last run and what it changed
 }
 function plan(date) {
   const park = parkFor(date), d = DAY[date];
-  if (!park) return { park, base: [], carry: [] };
+  if (!park) return { park, base: [], carry: [], extra: [] };
   const base = (park === d.park ? d.rides.map(id => RIDE[id])
     : RIDES.filter(r => r.park === park && r.k >= 3).sort((a, b) => b.k - a.k)).filter(r => !nope(r.id));
   const seen = new Set(base.map(r => r.id));
   const carry = [];
   for (const p of DAYS) if (p.date < date && p.date < orlandoDate() && parkFor(p.date) === park) // only days already gone
     for (const id of p.rides) if (!seen.has(id) && !timesDone(id) && !nope(id) && RIDE[id].park === park) { seen.add(id); carry.push(RIDE[id]); }
-  return { park, base, carry };
+  const also = [...new Set(LOG.filter(l => RIDE[l.id] && orlandoDate(new Date(l.t)) === date).map(l => l.id))].filter(id => !seen.has(id)).map(id => RIDE[id]); // ridden that day but not on its plan
+  return { park, base, carry, extra: also };
 }
 function recommend(park, date) {
   const live = LIVE[park]?.map; if (!live) return [];
@@ -450,6 +451,7 @@ function vPlan(sel) {
     const p = plan(sel), all = [...p.base, ...p.carry], doneN = all.filter(r => doneOn(r.id, sel)).length, skN = all.filter(r => !doneOn(r.id, sel) && skipped(r.id, sel)).length;
     return `<div class="card ${sel === today ? '' : 'nowait'}"><div class="label"><span>Rides, in order</span><span class="lbl-r">${sel === today ? liveDot(park) : ''}<span class="num">${doneN} of ${all.length} done${skN ? ` · ${skN} skipped` : ''}</span></span></div>
       <ul class="rides">${dayList(p.base, d, sel, park)}</ul>
+      ${p.extra.length ? `<div class="carry"><div class="label">Also rode, not on the plan</div><ul class="rides">${p.extra.map(r => rideRow(r, sel, true)).join('')}</ul></div>` : ''}
       ${p.base.length + p.carry.length ? '' : (() => { const fav = Object.entries(LOG.reduce((o, l) => (RIDE[l.id]?.park === park && !nope(l.id) && (o[l.id] = (o[l.id] || 0) + 1), o), {})).sort((a, b) => b[1] - a[1]).slice(0, 6);
         return `<div class="carry"><div class="label">Favourites again</div>${fav.length ? `<ul class="rides">${fav.map(([id]) => rideRow(RIDE[id], sel)).join('')}</ul>` : `<p class="sec">Nothing left to plan here. The rides you liked most at ${PARKS[park].name} will show here once you have ticked some.</p>`}</div>`; })()}
       ${p.carry.length ? `<div class="carry"><div class="label">Missed on earlier ${PARKS[park].name} days</div><ul class="rides">${p.carry.map(r => rideRow(r, sel)).join('')}</ul></div>` : ''}
