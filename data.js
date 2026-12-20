@@ -297,16 +297,16 @@ const DAYS=[
   "title": "EPCOT, visit 1: Test Track first",
   "rides": [
    "37ae57c5-feaf-4e47-8f27-4b385be200f0",
-   "81b15dfd-cf6a-466f-be59-3dd65d2a2807",
+   "8d7ccdb1-a22b-4e26-8dc8-65b1938ed5f0",
    "1e735ffb-4868-47f1-b2cd-2ac1156cd5f0",
+   "81b15dfd-cf6a-466f-be59-3dd65d2a2807",
    "75449e85-c410-4cef-a368-9d2ea5d52b58",
    "8f353879-d6ac-4211-9352-4029efb47c18",
    "fb076275-0570-4d62-b2a9-4d6515130fa3"
   ],
   "steps": [
    "Leave the hotel at 8:00 am: Skyliner, change at Riviera for the International Gateway (by France)",
-   "Early Entry 8:34 am. Rides in this order: Test Track (about 24 min wait), Soarin' Across America, Remy's Ratatouille Adventure (about 51 min wait), Journey Into Imagination With Figment (about 20 min wait)",
-   "After lunch, slow down: Living with the Land – Glimmering Greenhouses (about 35 min wait), The Seas with Nemo & Friends (about 20 min wait), then a show or a rest",
+   "Early Entry 8:34 am. Rides in this order: Test Track, Frozen Ever After, Remy's Ratatouille Adventure, Soarin' Across America, Journey Into Imagination With Figment, Living with the Land – Glimmering Greenhouses, The Seas with Nemo & Friends",
    "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
    "Luminous The Symphony of Us at 9:15 pm: be in place about 45 min early"
   ],
@@ -325,7 +325,7 @@ const DAYS=[
    ],
    [
     "Snack, about 10am",
-    "Near Remy's Ratatouille Adventure",
+    "Near Soarin' Across America",
     [
      "0b543ab9",
      "0e673d4b"
@@ -333,10 +333,10 @@ const DAYS=[
    ],
    [
     "Lunch, 11:30",
-    "Eat before the noon rush. Near Journey Into Imagination With Figment",
+    "Eat before the noon rush. Near The Seas with Nemo & Friends",
     [
-     "67186665",
-     "c7444c22"
+     "c7444c22",
+     "67186665"
     ]
    ],
    [
@@ -365,11 +365,12 @@ const DAYS=[
   ],
   "at": {
    "37ae57c5-feaf-4e47-8f27-4b385be200f0": "08:34",
-   "81b15dfd-cf6a-466f-be59-3dd65d2a2807": "09:17",
-   "1e735ffb-4868-47f1-b2cd-2ac1156cd5f0": "09:50",
-   "75449e85-c410-4cef-a368-9d2ea5d52b58": "11:02",
-   "8f353879-d6ac-4211-9352-4029efb47c18": "13:04",
-   "fb076275-0570-4d62-b2a9-4d6515130fa3": "13:56"
+   "8d7ccdb1-a22b-4e26-8dc8-65b1938ed5f0": "08:51",
+   "1e735ffb-4868-47f1-b2cd-2ac1156cd5f0": "09:20",
+   "81b15dfd-cf6a-466f-be59-3dd65d2a2807": "09:51",
+   "75449e85-c410-4cef-a368-9d2ea5d52b58": "10:13",
+   "8f353879-d6ac-4211-9352-4029efb47c18": "10:37",
+   "fb076275-0570-4d62-b2a9-4d6515130fa3": "11:04"
   },
   "bonus": [],
   "again": []
@@ -377,16 +378,16 @@ const DAYS=[
  {
   "date": "2026-12-21",
   "park": "ep",
-  "title": "EPCOT, visit 2: Guardians of the Galaxy: Cosmic Rewind first",
+  "title": "EPCOT, visit 2: Mission: SPACE first",
   "rides": [
-   "e3549451-b284-453d-9c31-e3b1207abd79",
    "5b6475ad-4e9a-4793-b841-501aa382c9c0",
-   "8d7ccdb1-a22b-4e26-8dc8-65b1938ed5f0",
+   "e3549451-b284-453d-9c31-e3b1207abd79",
    "480fde8f-fe58-4bfb-b3ab-052a39d4db7c"
   ],
   "steps": [
    "Leave the hotel at 8:00 am: Skyliner, change at Riviera for the International Gateway (by France)",
-   "Early Entry 8:39 am. Rides in this order: Guardians of the Galaxy: Cosmic Rewind (about 35 min wait), Mission: SPACE (about 21 min wait), Frozen Ever After (about 66 min wait), Spaceship Earth",
+   "Early Entry 8:36 am. Rides in this order: Mission: SPACE, Guardians of the Galaxy: Cosmic Rewind",
+   "After lunch, slow down: Spaceship Earth, then a show or a rest",
    "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
    "Candlelight Processional at 4:45 pm: join the queue about an hour before",
    "Luminous The Symphony of Us at 9:15 pm: be in place about 45 min early"
@@ -407,7 +408,7 @@ const DAYS=[
    ],
    [
     "Snack, about 10am",
-    "Near Frozen Ever After",
+    "Near Guardians of the Galaxy: Cosmic Rewind",
     [
      "85352291",
      "0e673d4b"
@@ -415,7 +416,7 @@ const DAYS=[
    ],
    [
     "Lunch, 11:30",
-    "Eat before the noon rush. Near Spaceship Earth",
+    "Eat before the noon rush. Near Guardians of the Galaxy: Cosmic Rewind",
     [
      "c7444c22",
      "67186665"
@@ -447,10 +448,9 @@ const DAYS=[
    "15041177"
   ],
   "at": {
-   "e3549451-b284-453d-9c31-e3b1207abd79": "08:39",
-   "5b6475ad-4e9a-4793-b841-501aa382c9c0": "09:23",
-   "8d7ccdb1-a22b-4e26-8dc8-65b1938ed5f0": "10:00",
-   "480fde8f-fe58-4bfb-b3ab-052a39d4db7c": "11:30"
+   "5b6475ad-4e9a-4793-b841-501aa382c9c0": "08:36",
+   "e3549451-b284-453d-9c31-e3b1207abd79": "08:51",
+   "480fde8f-fe58-4bfb-b3ab-052a39d4db7c": "13:04"
   },
   "bonus": [],
   "again": []
@@ -461,15 +461,18 @@ const DAYS=[
   "title": "Animal Kingdom, visit 1: Expedition Everest first",
   "rides": [
    "64a6915f-a835-4226-ba5c-8389fc4cade3",
-   "1b15c77b-0311-4171-8e59-7f38e6d60754",
-   "4f391f0e-52be-4f9d-99d6-b3ae0373b43c"
+   "7a5af3b7-9bc1-4962-92d0-3ea9c9ce35f0",
+   "24cf863c-b6ba-4826-a056-0b698989cbf7",
+   "32e01181-9a5f-4936-8a77-0dace1de836c",
+   "e7976e25-4322-4587-8ded-fb1d9dcbb83c",
+   "1a8ea967-229a-42a0-8290-59b036c84e14",
+   "d58d9262-ec95-4161-80a0-07ca43b2f5f3"
   ],
   "steps": [
    "Leave the hotel at 6:50 am: Bus from Caribbean Beach (about 20 min)",
-   "Early Entry 7:35 am. Rides in this order: Expedition Everest - Legend of the Forbidden Mountain",
-   "After lunch, slow down: Zootopia: Better Zoogether!, then a show or a rest",
-   "Only if there is energy left, a few extra rides: Wildlife Express Train",
-   "Leave by about 1:25 pm for the pool and a rest, early dinner at the hotel",
+   "Early Entry 7:35 am. Rides in this order: Expedition Everest - Legend of the Forbidden Mountain, Na'vi River Journey, Avatar Flight of Passage, Kilimanjaro Safaris (about 70 min wait), Gorilla Falls Exploration Trail, Maharajah Jungle Trek",
+   "After lunch, slow down: Kali River Rapids (about 61 min wait), then a show or a rest",
+   "Leave by about 2:11 pm for the pool and a rest, early dinner at the hotel",
    "Magic Kingdom closes at 6pm tonight for a ticketed party, so today is the right day to skip it"
   ],
   "xmas": [
@@ -484,17 +487,17 @@ const DAYS=[
    ],
    [
     "Snack, about 10am",
-    "Near Expedition Everest",
+    "Near Kilimanjaro Safaris",
     [
      "859a02c9"
     ]
    ],
    [
     "Lunch, 11:30",
-    "Eat before the noon rush. Near Expedition Everest",
+    "Eat before the noon rush. Near Maharajah Jungle Trek",
     [
-     "6730b8bb",
-     "665cc4c1"
+     "665cc4c1",
+     "6730b8bb"
     ]
    ],
    [
@@ -511,12 +514,14 @@ const DAYS=[
   ],
   "at": {
    "64a6915f-a835-4226-ba5c-8389fc4cade3": "07:35",
-   "1b15c77b-0311-4171-8e59-7f38e6d60754": "13:06",
-   "4f391f0e-52be-4f9d-99d6-b3ae0373b43c": "14:45"
+   "7a5af3b7-9bc1-4962-92d0-3ea9c9ce35f0": "07:58",
+   "24cf863c-b6ba-4826-a056-0b698989cbf7": "08:15",
+   "32e01181-9a5f-4936-8a77-0dace1de836c": "08:40",
+   "e7976e25-4322-4587-8ded-fb1d9dcbb83c": "10:15",
+   "1a8ea967-229a-42a0-8290-59b036c84e14": "10:54",
+   "d58d9262-ec95-4161-80a0-07ca43b2f5f3": "13:02"
   },
-  "bonus": [
-   "4f391f0e-52be-4f9d-99d6-b3ae0373b43c"
-  ],
+  "bonus": [],
   "again": []
  },
  {
@@ -581,21 +586,15 @@ const DAYS=[
  {
   "date": "2026-12-24",
   "park": "ak",
-  "title": "Animal Kingdom, visit 2: Na'vi River Journey first",
+  "title": "Animal Kingdom, visit 2: Zootopia: Better Zoogether! first",
   "rides": [
-   "7a5af3b7-9bc1-4962-92d0-3ea9c9ce35f0",
-   "24cf863c-b6ba-4826-a056-0b698989cbf7",
-   "32e01181-9a5f-4936-8a77-0dace1de836c",
-   "1a8ea967-229a-42a0-8290-59b036c84e14",
-   "e7976e25-4322-4587-8ded-fb1d9dcbb83c",
-   "d58d9262-ec95-4161-80a0-07ca43b2f5f3"
+   "1b15c77b-0311-4171-8e59-7f38e6d60754"
   ],
   "steps": [
    "Leave the hotel at 6:50 am: Bus from Caribbean Beach (about 20 min)",
-   "Rain likely around 2:00 pm to 8:00 pm (up to 69%). The plan puts indoor rides then. Bring ponchos",
-   "Early Entry 7:38 am. Rides in this order: Na'vi River Journey, Avatar Flight of Passage, Kilimanjaro Safaris (about 74 min wait), Maharajah Jungle Trek, Gorilla Falls Exploration Trail",
-   "After lunch, slow down: Kali River Rapids (about 66 min wait), then a show or a rest",
-   "Leave by about 2:21 pm for the pool and a rest, early dinner at the hotel"
+   "Rain likely around 8:00 am to 8:00 pm (up to 68%). The plan puts indoor rides then. Bring ponchos",
+   "Early Entry 7:31 am. Rides in this order: Zootopia: Better Zoogether!",
+   "Leave by about 1:00 pm for the pool and a rest, early dinner at the hotel"
   ],
   "xmas": [
    "Merry Menagerie: giant puppet animals dressed for winter, near Discovery Island (morning and early afternoon)",
@@ -609,17 +608,18 @@ const DAYS=[
    ],
    [
     "Snack, about 10am",
-    "Near Kilimanjaro Safaris",
+    "Near Zootopia: Better Zoogether!",
     [
      "859a02c9"
     ]
    ],
    [
     "Lunch, 11:30",
-    "Eat before the noon rush. Near Gorilla Falls Exploration Trail",
+    "Eat before the noon rush. Near Zootopia: Better Zoogether!",
     [
-     "665cc4c1",
-     "625821c3"
+     "625821c3",
+     "6730b8bb",
+     "665cc4c1"
     ]
    ],
    [
@@ -635,12 +635,7 @@ const DAYS=[
    "2a55aee6"
   ],
   "at": {
-   "7a5af3b7-9bc1-4962-92d0-3ea9c9ce35f0": "07:38",
-   "24cf863c-b6ba-4826-a056-0b698989cbf7": "07:55",
-   "32e01181-9a5f-4936-8a77-0dace1de836c": "08:19",
-   "1a8ea967-229a-42a0-8290-59b036c84e14": "10:04",
-   "e7976e25-4322-4587-8ded-fb1d9dcbb83c": "10:43",
-   "d58d9262-ec95-4161-80a0-07ca43b2f5f3": "13:07"
+   "1b15c77b-0311-4171-8e59-7f38e6d60754": "07:31"
   },
   "bonus": [],
   "again": []
@@ -648,26 +643,25 @@ const DAYS=[
  {
   "date": "2026-12-25",
   "park": "mk",
-  "title": "Magic Kingdom, visit 1: TRON Lightcycle / Run first",
+  "title": "Magic Kingdom, visit 1: Buzz Lightyear's Space Ranger Spin first",
   "rides": [
-   "5a43d1a7-ad53-4d25-abfe-25625f0da304",
-   "b2260923-9315-40fd-9c6b-44dd811dbe64",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c",
+   "72c7343a-f7fb-4f66-95df-c91016de7338",
    "0d94ad60-72f0-4551-83a6-ebaecdd89737",
-   "f163ddcd-43e1-488d-8276-2381c1db0a39",
+   "9d4d5229-7142-44b6-b4fb-528920969a2c",
+   "b2260923-9315-40fd-9c6b-44dd811dbe64",
+   "5a43d1a7-ad53-4d25-abfe-25625f0da304",
    "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48",
+   "f163ddcd-43e1-488d-8276-2381c1db0a39",
    "ffcfeaa2-1416-4920-a1ed-543c1a1695c4",
-   "e8f0b426-7645-4ea3-8b41-b94ae7091a41",
    "d9d12438-d999-4482-894b-8955fdb20ccf",
-   "f5aad2d4-a419-4384-bd9a-42f86385c750",
-   "796b0a25-c51e-456e-9bb8-50a324e301b3"
+   "2ebfb38c-5cb5-4de1-86c0-f7af14188022",
+   "6fd1e225-53a0-4a80-a577-4bbc9a471075"
   ],
   "steps": [
    "Leave the hotel at 6:45 am: Bus from Caribbean Beach (about 25 min)",
-   "Early Entry 7:39 am. Rides in this order: TRON Lightcycle / Run (about 26 min wait), Space Mountain (about 25 min wait), Seven Dwarfs Mine Train (about 74 min wait), The Many Adventures of Winnie the Pooh (about 64 min wait)",
-   "After lunch, slow down: Tomorrowland Speedway (about 31 min wait), The Barnstormer (about 50 min wait), then a show or a rest",
-   "Evening, before the show: Tomorrowland Transit Authority PeopleMover (about 36 min wait), Monsters, Inc. Laugh Floor (about 15 min wait)",
-   "Only if there is energy left, a few extra rides: Astro Orbiter (about 25 min wait), \"it's a small world\" (about 16 min wait), Jingle Cruise",
+   "Early Entry 7:33 am. Rides in this order: Buzz Lightyear's Space Ranger Spin, The Many Adventures of Winnie the Pooh, Seven Dwarfs Mine Train, Space Mountain, TRON Lightcycle / Run",
+   "After lunch, slow down: The Barnstormer, Tomorrowland Speedway, Tomorrowland Transit Authority PeopleMover, Astro Orbiter, then a show or a rest",
+   "Only if there is energy left, a few extra rides: The Hall of Presidents, Walt Disney's Enchanted Tiki Room",
    "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
    "Happily Ever After at 8:00 pm: be in place about 45 min early",
    "Presents at the hotel first. Christmas Day is the busiest day of the year, so eat early"
@@ -687,19 +681,18 @@ const DAYS=[
    ],
    [
     "Snack, about 10am",
-    "Near Seven Dwarfs Mine Train",
+    "Near TRON Lightcycle / Run",
     [
-     "ab89d1f3",
-     "5f42b43a"
+     "1b9a6231",
+     "ab89d1f3"
     ]
    ],
    [
     "Lunch, 11:00",
-    "Busiest week of the year, so eat early or after 1:30pm. Near The Many Adventures of Winnie the Pooh",
+    "Busiest week of the year, so eat early or after 1:30pm. Near TRON Lightcycle / Run",
     [
-     "4c1ccb9e",
      "5135ff2e",
-     "4bbaa21d"
+     "4c1ccb9e"
     ]
    ],
    [
@@ -707,16 +700,16 @@ const DAYS=[
     "Before Happily Ever After. Counter service takes a meal credit",
     [
      "48d0c81e",
-     "5af2c3a9",
-     "ab1b9ce7"
+     "4bbaa21d",
+     "5af2c3a9"
     ]
    ],
    [
     "Treat before the fireworks",
     "Eat it on the way to the viewing spot",
     [
-     "a5098eb1",
-     "1b9a6231"
+     "5f42b43a",
+     "a5098eb1"
     ]
    ]
   ],
@@ -729,22 +722,21 @@ const DAYS=[
    "22b78ed9"
   ],
   "at": {
-   "5a43d1a7-ad53-4d25-abfe-25625f0da304": "07:39",
-   "b2260923-9315-40fd-9c6b-44dd811dbe64": "08:16",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c": "08:54",
-   "0d94ad60-72f0-4551-83a6-ebaecdd89737": "10:16",
-   "f163ddcd-43e1-488d-8276-2381c1db0a39": "13:02",
-   "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48": "13:45",
-   "ffcfeaa2-1416-4920-a1ed-543c1a1695c4": "16:44",
-   "e8f0b426-7645-4ea3-8b41-b94ae7091a41": "17:35",
-   "d9d12438-d999-4482-894b-8955fdb20ccf": "20:52",
-   "f5aad2d4-a419-4384-bd9a-42f86385c750": "21:30",
-   "796b0a25-c51e-456e-9bb8-50a324e301b3": "22:05"
+   "72c7343a-f7fb-4f66-95df-c91016de7338": "07:33",
+   "0d94ad60-72f0-4551-83a6-ebaecdd89737": "07:50",
+   "9d4d5229-7142-44b6-b4fb-528920969a2c": "08:06",
+   "b2260923-9315-40fd-9c6b-44dd811dbe64": "08:23",
+   "5a43d1a7-ad53-4d25-abfe-25625f0da304": "08:38",
+   "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48": "13:03",
+   "f163ddcd-43e1-488d-8276-2381c1db0a39": "13:24",
+   "ffcfeaa2-1416-4920-a1ed-543c1a1695c4": "13:47",
+   "d9d12438-d999-4482-894b-8955fdb20ccf": "14:11",
+   "2ebfb38c-5cb5-4de1-86c0-f7af14188022": "20:56",
+   "6fd1e225-53a0-4a80-a577-4bbc9a471075": "21:26"
   },
   "bonus": [
-   "796b0a25-c51e-456e-9bb8-50a324e301b3",
-   "d9d12438-d999-4482-894b-8955fdb20ccf",
-   "f5aad2d4-a419-4384-bd9a-42f86385c750"
+   "2ebfb38c-5cb5-4de1-86c0-f7af14188022",
+   "6fd1e225-53a0-4a80-a577-4bbc9a471075"
   ],
   "again": []
  },
@@ -754,19 +746,23 @@ const DAYS=[
   "title": "Magic Kingdom, visit 2: Peter Pan's Flight first",
   "rides": [
    "86a41273-5f15-4b54-93b6-829f140e5161",
-   "72c7343a-f7fb-4f66-95df-c91016de7338",
-   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d",
    "2551a77d-023f-4ab1-9a19-8afec0190f39",
    "de3309ca-97d5-4211-bffe-739fed47e92f",
-   "30fe3c64-af71-4c66-a54b-aa61fd7af177",
-   "2ebfb38c-5cb5-4de1-86c0-f7af14188022",
+   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d",
+   "796b0a25-c51e-456e-9bb8-50a324e301b3",
+   "73cb9445-0695-47a3-87ce-d08ae36b5f3c",
    "7c5e1e02-3a44-4151-9005-44066d5ba1da",
-   "e39b831b-7731-49bb-815b-289b4f49a9fd"
+   "f5aad2d4-a419-4384-bd9a-42f86385c750",
+   "0f57cecf-5502-4503-8bc3-ba84d3708ace",
+   "30fe3c64-af71-4c66-a54b-aa61fd7af177",
+   "e39b831b-7731-49bb-815b-289b4f49a9fd",
+   "e8f0b426-7645-4ea3-8b41-b94ae7091a41"
   ],
   "steps": [
    "Leave the hotel at 6:45 am: Bus from Caribbean Beach (about 25 min)",
-   "Early Entry 7:34 am. Rides in this order: Peter Pan's Flight (about 19 min wait), Buzz Lightyear's Space Ranger Spin (about 23 min wait), Pirates of the Caribbean (about 25 min wait), Haunted Mansion (about 36 min wait), Big Thunder Mountain Railroad, Swiss Family Treehouse",
-   "Only if there is energy left, a few extra rides: The Hall of Presidents, Mickey's PhilharMagic (about 21 min wait), Walt Disney World Railroad - Main Street, U.S.A.",
+   "Early Entry 7:34 am. Rides in this order: Peter Pan's Flight, Haunted Mansion, Big Thunder Mountain Railroad, Pirates of the Caribbean",
+   "After lunch, slow down: Jingle Cruise, Tiana's Bayou Adventure, Mickey's PhilharMagic, \"it's a small world\", then a show or a rest",
+   "Evening, before the show: Country Bear Musical Jamboree, Swiss Family Treehouse, Walt Disney World Railroad - Main Street, U.S.A., Monsters, Inc. Laugh Floor",
    "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
    "Happily Ever After at 8:00 pm: be in place about 45 min early"
   ],
@@ -785,19 +781,19 @@ const DAYS=[
    ],
    [
     "Snack, about 10am",
-    "Near Haunted Mansion",
+    "Near Pirates of the Caribbean",
     [
-     "5f42b43a",
-     "ab89d1f3"
+     "be2c6511",
+     "a5098eb1"
     ]
    ],
    [
     "Lunch, 11:00",
-    "Busiest week of the year, so eat early or after 1:30pm. Near Swiss Family Treehouse",
+    "Busiest week of the year, so eat early or after 1:30pm. Near Pirates of the Caribbean",
     [
      "ab1b9ce7",
-     "48d0c81e",
-     "5af2c3a9"
+     "5af2c3a9",
+     "48d0c81e"
     ]
    ],
    [
@@ -813,7 +809,7 @@ const DAYS=[
     "Treat before the fireworks",
     "Eat it on the way to the viewing spot",
     [
-     "a5098eb1",
+     "5f42b43a",
      "1b9a6231"
     ]
    ]
@@ -828,20 +824,19 @@ const DAYS=[
   ],
   "at": {
    "86a41273-5f15-4b54-93b6-829f140e5161": "07:34",
-   "72c7343a-f7fb-4f66-95df-c91016de7338": "08:09",
-   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d": "08:51",
-   "2551a77d-023f-4ab1-9a19-8afec0190f39": "09:35",
-   "de3309ca-97d5-4211-bffe-739fed47e92f": "10:25",
-   "30fe3c64-af71-4c66-a54b-aa61fd7af177": "10:50",
-   "2ebfb38c-5cb5-4de1-86c0-f7af14188022": "20:53",
-   "7c5e1e02-3a44-4151-9005-44066d5ba1da": "21:20",
-   "e39b831b-7731-49bb-815b-289b4f49a9fd": "22:06"
+   "2551a77d-023f-4ab1-9a19-8afec0190f39": "07:51",
+   "de3309ca-97d5-4211-bffe-739fed47e92f": "08:09",
+   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d": "08:25",
+   "796b0a25-c51e-456e-9bb8-50a324e301b3": "13:01",
+   "73cb9445-0695-47a3-87ce-d08ae36b5f3c": "13:31",
+   "7c5e1e02-3a44-4151-9005-44066d5ba1da": "14:01",
+   "f5aad2d4-a419-4384-bd9a-42f86385c750": "14:33",
+   "0f57cecf-5502-4503-8bc3-ba84d3708ace": "16:45",
+   "30fe3c64-af71-4c66-a54b-aa61fd7af177": "17:18",
+   "e39b831b-7731-49bb-815b-289b4f49a9fd": "17:52",
+   "e8f0b426-7645-4ea3-8b41-b94ae7091a41": "18:24"
   },
-  "bonus": [
-   "2ebfb38c-5cb5-4de1-86c0-f7af14188022",
-   "7c5e1e02-3a44-4151-9005-44066d5ba1da",
-   "e39b831b-7731-49bb-815b-289b4f49a9fd"
-  ],
+  "bonus": [],
   "again": []
  },
  {
@@ -885,10 +880,9 @@ const DAYS=[
  }
 ];
 const PLAN_META={
-"at": "2026-12-19 20:50",
+"at": "2026-12-19 23:48",
 "from": "2026-12-20",
 "notes": [
-"No day left that fits Tiana's Bayou Adventure. Ride it if you pass by with a short line, or switch a day's park in the app",
 "Rain likely on 24 Dec, the plan favours indoor rides at those times"
 ],
 "nope": [],
