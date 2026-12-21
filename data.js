@@ -1,4 +1,4 @@
-// Generated from api.themeparks.wiki on 20 Dec 2026 by tools/gen.py, rebuilt each morning by .github/workflows/replan.yml. h = min height in inches, t = thrill 1-3, k = kid priority 1-5
+// Generated from api.themeparks.wiki on 21 Dec 2026 by tools/gen.py, rebuilt each morning by .github/workflows/replan.yml. h = min height in inches, t = thrill 1-3, k = kid priority 1-5
 const SHOWPIC=[["Dapper Dans", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/dapper-dans/DapperDans-16x9.jpg"], ["Casey's Corner", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/dam/wdpro-assets/parks-and-tickets/entertainment/magic-kingdom/caseys-corner-pianist/caseys-corner-pianist-00.jpg"], ["Ariel at Her Grotto", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/dam/wdpro-assets/parks-and-tickets/entertainment/character-experience/magic-kingdom/character-meet-ariel-grotto-fantasyland/meet-ariel-character-grotto-16x9.jpg"], ["Daring Disney Pals", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/dam/wdpro-assets/parks-and-tickets/entertainment/character-experience/magic-kingdom/character-meet-minnie-daisy-donald-goofy/character-meet-and-greet-minnie-daisy-petes-silly-slideshow-00.jpg"], ["Dashing Disney Pals", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/dam/wdpro-assets/parks-and-tickets/entertainment/character-experience/magic-kingdom/character-meet-goofy-donald/character-meet-and-greet-goofy-donald-petes-silly-slideshow-00.jpg"], ["Cinderella and Princess Tiana", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/meet/Cinderella_Tiana_PFTH_2026-16x9.jpg"], ["Princess Fairytale Hall", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/meet/PFTH_Marquee-16x9.jpg"], ["Santa Claus in Storybook", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/events/mickeys-very-merry-christmas-party/MK16-MMMC1105-398-Edit_1-16x9.jpg"], ["Mickey at Town Square", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/meet-greet/Meet-Mickey-at-Town-Square-16x9.jpg"], ["Flag Retreat", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/attractions/cinderella-castle/0506ZK_0106MS-16x9.jpg"], ["Pluto", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/meet-greet/Pluto_02-16x9.jpg"], ["Anna and Elsa", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/meet-greet/Anna-and-Elsa-New-Look-02-full-outside-16x9.jpg"], ["JAMMitors", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/jammin-gardeners/2025_JAMMitors_MDX_Final-16x9.jpg"], ["Rose & Crown", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/dining/rose-crown/2022_Rose_Crown_Kelly_Richards_MDX_FINAL-16x9.jpg"], ["Matsuriza|Daruma", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/dam/wdpro-assets/parks-and-tickets/entertainment/epcot/matsuriza/matsuriza-00.jpg"], ["Voices of Liberty", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/voices-of-liberty/VoicesofLiberty-Amy-011725-8-16x9.jpg"], ["Canad", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/events/holiday/entertainment/2019-Canadian-Holiday-Voyageurs-16x9.jpg"], ["Legendary Warrior", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/dam/wdpro-assets/parks-and-tickets/entertainment/character-experience/epcot/character-meet-mulan/character-meet-mulan-02.jpg"], ["Figment", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/imageworks/Figment-16x9.jpg"], ["Princess Aurora", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/dam/wdpro-assets/parks-and-tickets/entertainment/character-experience/epcot/character-meet-aurora-france/character-meet-aurora-france-00.jpg"], ["Three Caballeros", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/dam/wdpro-assets/parks-and-tickets/entertainment/character-experience/epcot/character-meet-donald-duck-mexico/character-meet-donald-duck-mexico-00.jpg"], ["Mexico|Mariachi|Encanto", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/attractions/gran-fiesta-tour/240824WS-_5880-1-1-16x9.jpg"], ["Acrobatico", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/live-performances/2025-Acrobatico-Final-MDX.jpg"], ["Joy at Pixar", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/events/summer/2024-activations-announcement/Joy_at_Pixar_Plaza-16x9.jpg"], ["Clubhouse", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/disney-jr-mickey-mouse-clubhouse-live/Clubhouse-Live-8-L-16x9.jpg"], ["Olaf", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/dam/wdpro-assets/parks-and-tickets/entertainment/character-experience/hollywood-studios/character-meet-olaf-frozen/character-meet-olaf-frozen-03.jpg"], ["First Order", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/mdx/tiles/First-Order-Searches-for-the-Resistance-Media-16x9.jpg"], ["Villains", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/disney-villains-unfairly-ever/0616ZL_4209OK_mm_R2-16x9.jpg"], ["Edna", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/campaign/pixar/DHS19-Edna0117-1031-16x9.jpg"], ["Record Setters", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/live-performances/Record-Setters-final-16x9.jpg"], ["Movie Magic", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/dam/wdpro-assets/parks-and-tickets/entertainment/hollywood-studios/disney-movie-magic/new-disney-movie-magic-chinese-theater-16x9.jpg"], ["Wonderful World of Animation", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/dam/disney-world/entertainment/hollywood-studios/wonderful-world-of-animation/wonderful-world-of-animation-16x9_1.jpg"], ["Green Army", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/dam/disney-world/entertainment/hollywood-studios/green-army-drum-corps/green-army-men-drum-corps-16x9.jpg"], ["Hollygroove", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/live-performances/Hollygroove-Swingin-final-16x9.jpg"], ["Walt Disney Presents", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/attractions/walt-disney-presents/240824WS-_4269-1-16x9.jpg"], ["Toys in Toy Story", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/events/holiday/entertainment/toystory-holiday-16x9.jpg"], ["Adventurers Outpost", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/meet-greet/MM-AO-Updated-Feb-2026-16x9.jpg"], ["Viva Gaia", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/performers/Viva-Gaia-16x9.jpg"], ["Burudika", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/dam/wdpro-assets/parks-and-tickets/entertainment/animal-kingdom/burudika/burudika-03.jpg"], ["Winged Encounters", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/dam/wdpro-assets/parks-and-tickets/entertainment/animal-kingdom/winged-encounters/wdw-kingdom-flight-00.jpg"], ["Feathered Friends", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/attractions/feathered-friends-in-flight/DSC_1721_Hero-16x9.jpg"], ["Tam Tam", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/dam/wdpro-assets/gallery/entertainment/animal-kingdom/tam-tam-congo/tam-tam-congo-gallery01.jpg"], ["Eco-Rhythmics", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/live-performances/Eco-Rythmics-Updated-Feb-2026-1x1.jpg"], ["Moana", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/meet-greet/Moana-at-DAK-16x9.jpg"], ["Zoogether", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/attractions/zootopia-better-zoogether/DAK-Zootopia-Nick-Judy-11.12.25-19-1-16x9.jpg"], ["Santa|Christmas|Hanukkah|Holiday|Noel|P\u00e8re", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/events/holiday/entertainment/1215ZP_6505MS_JRoh-16x9.jpg"]];
 const PARKPIC={"mk": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/attractions/cinderella-castle/0506ZK_0106MS-16x9.jpg", "ep": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/attractions/spaceship-earth/Spaceship-Earth-16x9.jpg", "hs": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/attractions/fantasmic/1024ZO_3792AFN_xak-16x9.jpg", "ak": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/attractions/tree-of-life/0926ZP_2586DR_xak-16x9.jpg"};
 const PARKS={
@@ -299,14 +299,13 @@ const DAYS=[
    "37ae57c5-feaf-4e47-8f27-4b385be200f0",
    "1e735ffb-4868-47f1-b2cd-2ac1156cd5f0",
    "75449e85-c410-4cef-a368-9d2ea5d52b58",
-   "fb076275-0570-4d62-b2a9-4d6515130fa3",
-   "81b15dfd-cf6a-466f-be59-3dd65d2a2807"
+   "fb076275-0570-4d62-b2a9-4d6515130fa3"
   ],
   "steps": [
    "Leave the hotel at 8:00 am: Skyliner, change at Riviera for the International Gateway (by France)",
    "From 9:13 am. Rides in this order: Test Track, Remy's Ratatouille Adventure",
    "After lunch, slow down: Journey Into Imagination With Figment, then a show or a rest",
-   "Evening, before the show: The Seas with Nemo & Friends, Soarin' Across America (about 19 min wait)",
+   "Evening, before the show: The Seas with Nemo & Friends",
    "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
    "Luminous The Symphony of Us at 9:15 pm: be in place about 45 min early"
   ],
@@ -367,8 +366,7 @@ const DAYS=[
    "37ae57c5-feaf-4e47-8f27-4b385be200f0": "09:13",
    "1e735ffb-4868-47f1-b2cd-2ac1156cd5f0": "10:01",
    "75449e85-c410-4cef-a368-9d2ea5d52b58": "14:34",
-   "fb076275-0570-4d62-b2a9-4d6515130fa3": "16:27",
-   "81b15dfd-cf6a-466f-be59-3dd65d2a2807": "18:32"
+   "fb076275-0570-4d62-b2a9-4d6515130fa3": "16:27"
   },
   "bonus": [],
   "again": []
@@ -376,8 +374,9 @@ const DAYS=[
  {
   "date": "2026-12-21",
   "park": "ep",
-  "title": "EPCOT, visit 2: Guardians of the Galaxy: Cosmic Rewind first",
+  "title": "EPCOT, visit 2: Soarin' Across America first",
   "rides": [
+   "81b15dfd-cf6a-466f-be59-3dd65d2a2807",
    "e3549451-b284-453d-9c31-e3b1207abd79",
    "5b6475ad-4e9a-4793-b841-501aa382c9c0",
    "8d7ccdb1-a22b-4e26-8dc8-65b1938ed5f0",
@@ -385,8 +384,7 @@ const DAYS=[
   ],
   "steps": [
    "Leave the hotel at 8:00 am: Skyliner, change at Riviera for the International Gateway (by France)",
-   "Early Entry 8:39 am. Rides in this order: Guardians of the Galaxy: Cosmic Rewind (about 28 min wait), Mission: SPACE (about 20 min wait), Frozen Ever After (about 65 min wait)",
-   "After lunch, slow down: Living with the Land – Glimmering Greenhouses (about 28 min wait), then a show or a rest",
+   "Early Entry 8:36 am. Rides in this order: Soarin' Across America, Guardians of the Galaxy: Cosmic Rewind, Mission: SPACE, Frozen Ever After, Living with the Land – Glimmering Greenhouses",
    "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
    "Candlelight Processional at 4:45 pm: join the queue about an hour before",
    "Luminous The Symphony of Us at 9:15 pm: be in place about 45 min early"
@@ -415,18 +413,19 @@ const DAYS=[
    ],
    [
     "Lunch, 11:30",
-    "Eat before the noon rush. Near Frozen Ever After",
+    "Eat before the noon rush. Near Living with the Land – Glimmering Greenhouses",
     [
-     "3f3ef6db",
-     "d3461b18"
+     "67186665",
+     "c7444c22"
     ]
    ],
    [
     "Dinner, 5:45",
     "After Candlelight, which ends about 5:30. Counter service takes a meal credit",
     [
-     "ce284609",
-     "67186665"
+     "3f3ef6db",
+     "d3461b18",
+     "ce284609"
     ]
    ],
    [
@@ -446,10 +445,11 @@ const DAYS=[
    "15041177"
   ],
   "at": {
-   "e3549451-b284-453d-9c31-e3b1207abd79": "08:39",
-   "5b6475ad-4e9a-4793-b841-501aa382c9c0": "09:16",
-   "8d7ccdb1-a22b-4e26-8dc8-65b1938ed5f0": "09:52",
-   "8f353879-d6ac-4211-9352-4029efb47c18": "13:14"
+   "81b15dfd-cf6a-466f-be59-3dd65d2a2807": "08:36",
+   "e3549451-b284-453d-9c31-e3b1207abd79": "09:00",
+   "5b6475ad-4e9a-4793-b841-501aa382c9c0": "09:13",
+   "8d7ccdb1-a22b-4e26-8dc8-65b1938ed5f0": "09:36",
+   "8f353879-d6ac-4211-9352-4029efb47c18": "10:11"
   },
   "bonus": [],
   "again": []
@@ -461,15 +461,15 @@ const DAYS=[
   "rides": [
    "64a6915f-a835-4226-ba5c-8389fc4cade3",
    "7a5af3b7-9bc1-4962-92d0-3ea9c9ce35f0",
+   "24cf863c-b6ba-4826-a056-0b698989cbf7",
    "32e01181-9a5f-4936-8a77-0dace1de836c",
    "e7976e25-4322-4587-8ded-fb1d9dcbb83c",
-   "4f391f0e-52be-4f9d-99d6-b3ae0373b43c",
    "1a8ea967-229a-42a0-8290-59b036c84e14",
    "d58d9262-ec95-4161-80a0-07ca43b2f5f3"
   ],
   "steps": [
    "Leave the hotel at 6:50 am: Bus from Caribbean Beach (about 20 min)",
-   "Early Entry 7:35 am. Rides in this order: Expedition Everest - Legend of the Forbidden Mountain, Na'vi River Journey (about 15 min wait), Kilimanjaro Safaris (about 62 min wait), Gorilla Falls Exploration Trail, Wildlife Express Train (about 16 min wait), Maharajah Jungle Trek",
+   "Early Entry 7:35 am. Rides in this order: Expedition Everest - Legend of the Forbidden Mountain, Na'vi River Journey, Avatar Flight of Passage, Kilimanjaro Safaris (about 62 min wait), Gorilla Falls Exploration Trail, Maharajah Jungle Trek",
    "After lunch, slow down: Kali River Rapids (about 33 min wait), then a show or a rest",
    "Leave by about 1:43 pm for the pool and a rest, early dinner at the hotel",
    "Magic Kingdom closes at 6pm tonight for a ticketed party, so today is the right day to skip it"
@@ -513,11 +513,11 @@ const DAYS=[
   ],
   "at": {
    "64a6915f-a835-4226-ba5c-8389fc4cade3": "07:35",
-   "7a5af3b7-9bc1-4962-92d0-3ea9c9ce35f0": "07:59",
-   "32e01181-9a5f-4936-8a77-0dace1de836c": "08:38",
-   "e7976e25-4322-4587-8ded-fb1d9dcbb83c": "10:05",
-   "4f391f0e-52be-4f9d-99d6-b3ae0373b43c": "10:40",
-   "1a8ea967-229a-42a0-8290-59b036c84e14": "11:23",
+   "7a5af3b7-9bc1-4962-92d0-3ea9c9ce35f0": "07:58",
+   "24cf863c-b6ba-4826-a056-0b698989cbf7": "08:15",
+   "32e01181-9a5f-4936-8a77-0dace1de836c": "08:40",
+   "e7976e25-4322-4587-8ded-fb1d9dcbb83c": "10:08",
+   "1a8ea967-229a-42a0-8290-59b036c84e14": "10:47",
    "d58d9262-ec95-4161-80a0-07ca43b2f5f3": "13:02"
   },
   "bonus": [],
@@ -530,7 +530,7 @@ const DAYS=[
   "rides": [],
   "steps": [
    "No alarm today: sleep in. Breakfast at Centertown Market, the hotel food court",
-   "About 10:30 am to 2:30 pm: swim at the hotel. The main pool at Old Port Royale has the pirate fort and water slides. Forecast about 26°C, the warmest part of the day",
+   "About 10:30 am to 2:30 pm: swim at the hotel. The main pool at Old Port Royale has the pirate fort and water slides. Forecast about 28°C, the warmest part of the day",
    "Lunch at Centertown Market, then showers and change",
    "About 3 pm: free Disney bus from the hotel to Disney Springs (about 20 min)",
    "As soon as you arrive, join Santa's virtual queue (Disney Springs page: near Disney's Pin Traders, Marketplace side, until 24 Dec, subject to availability). Today beats tomorrow, his last day",
@@ -585,15 +585,14 @@ const DAYS=[
  {
   "date": "2026-12-24",
   "park": "ak",
-  "title": "Animal Kingdom, visit 2: Avatar Flight of Passage first",
+  "title": "Animal Kingdom, visit 2: Zootopia: Better Zoogether! first",
   "rides": [
-   "24cf863c-b6ba-4826-a056-0b698989cbf7",
    "1b15c77b-0311-4171-8e59-7f38e6d60754"
   ],
   "steps": [
    "Leave the hotel at 6:50 am: Bus from Caribbean Beach (about 20 min)",
    "Rain likely around 8:00 am to 8:00 pm (up to 64%). The plan puts indoor rides then. Bring ponchos",
-   "Early Entry 7:38 am. Rides in this order: Avatar Flight of Passage (about 22 min wait), Zootopia: Better Zoogether!",
+   "Early Entry 7:31 am. Rides in this order: Zootopia: Better Zoogether!",
    "Leave by about 1:00 pm for the pool and a rest, early dinner at the hotel"
   ],
   "xmas": [
@@ -635,8 +634,7 @@ const DAYS=[
    "2a55aee6"
   ],
   "at": {
-   "24cf863c-b6ba-4826-a056-0b698989cbf7": "07:38",
-   "1b15c77b-0311-4171-8e59-7f38e6d60754": "08:17"
+   "1b15c77b-0311-4171-8e59-7f38e6d60754": "07:31"
   },
   "bonus": [],
   "again": []
@@ -644,31 +642,125 @@ const DAYS=[
  {
   "date": "2026-12-25",
   "park": "mk",
-  "title": "Magic Kingdom, visit 1: Peter Pan's Flight first",
+  "title": "Magic Kingdom, visit 1: Space Mountain first",
+  "rides": [
+   "b2260923-9315-40fd-9c6b-44dd811dbe64",
+   "9d4d5229-7142-44b6-b4fb-528920969a2c",
+   "0d94ad60-72f0-4551-83a6-ebaecdd89737",
+   "72c7343a-f7fb-4f66-95df-c91016de7338",
+   "5a43d1a7-ad53-4d25-abfe-25625f0da304",
+   "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48",
+   "f163ddcd-43e1-488d-8276-2381c1db0a39",
+   "ffcfeaa2-1416-4920-a1ed-543c1a1695c4",
+   "d9d12438-d999-4482-894b-8955fdb20ccf",
+   "e8f0b426-7645-4ea3-8b41-b94ae7091a41"
+  ],
+  "steps": [
+   "Leave the hotel at 6:45 am: Bus from Caribbean Beach (about 25 min)",
+   "Early Entry 7:37 am. Rides in this order: Space Mountain, Seven Dwarfs Mine Train, The Many Adventures of Winnie the Pooh, Buzz Lightyear's Space Ranger Spin, TRON Lightcycle / Run (about 46 min wait), The Barnstormer, Tomorrowland Speedway, Tomorrowland Transit Authority PeopleMover, Astro Orbiter",
+   "After lunch, slow down: Monsters, Inc. Laugh Floor, then a show or a rest",
+   "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
+   "Happily Ever After at 8:00 pm: be in place about 45 min early",
+   "Presents at the hotel first. Christmas Day is the busiest day of the year, so eat early"
+  ],
+  "xmas": [
+   "Disney Starlight: Dream the Night Away, the night parade",
+   "Frozen Holiday Surprise on the castle stage in the evening",
+   "Happily Ever After fireworks",
+   "Mickey's Once Upon a Christmastime Parade is part of the paid Christmas party, so skip it. The free Disney Festival of Fantasy Parade runs in the afternoon",
+   "Jingle Cruise is best after dark with the lights on"
+  ],
+  "food": [
+   [
+    "Breakfast, 6:15",
+    "Hotel food court (Centertown Market) or groceries from the room. Leave the hotel at 6:45 for Early Entry at 7:30",
+    []
+   ],
+   [
+    "Snack, about 10am",
+    "Near TRON Lightcycle / Run",
+    [
+     "1b9a6231",
+     "ab89d1f3"
+    ]
+   ],
+   [
+    "Lunch, 11:00",
+    "Busiest week of the year, so eat early or after 1:30pm. Near Astro Orbiter",
+    [
+     "5135ff2e",
+     "48d0c81e",
+     "4c1ccb9e"
+    ]
+   ],
+   [
+    "Dinner, 5:00",
+    "Before Happily Ever After. Counter service takes a meal credit",
+    [
+     "4bbaa21d",
+     "5af2c3a9",
+     "ab1b9ce7"
+    ]
+   ],
+   [
+    "Treat before the fireworks",
+    "Eat it on the way to the viewing spot",
+    [
+     "5f42b43a",
+     "a5098eb1"
+    ]
+   ]
+  ],
+  "shows": [
+   "f819079e",
+   "4c31b3ad",
+   "ee56b2f3",
+   "46a67154",
+   "d69261dc",
+   "22b78ed9"
+  ],
+  "at": {
+   "b2260923-9315-40fd-9c6b-44dd811dbe64": "07:37",
+   "9d4d5229-7142-44b6-b4fb-528920969a2c": "07:58",
+   "0d94ad60-72f0-4551-83a6-ebaecdd89737": "08:15",
+   "72c7343a-f7fb-4f66-95df-c91016de7338": "08:37",
+   "5a43d1a7-ad53-4d25-abfe-25625f0da304": "09:08",
+   "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48": "10:04",
+   "f163ddcd-43e1-488d-8276-2381c1db0a39": "10:20",
+   "ffcfeaa2-1416-4920-a1ed-543c1a1695c4": "10:37",
+   "d9d12438-d999-4482-894b-8955fdb20ccf": "10:56",
+   "e8f0b426-7645-4ea3-8b41-b94ae7091a41": "13:02"
+  },
+  "bonus": [],
+  "again": []
+ },
+ {
+  "date": "2026-12-26",
+  "park": "mk",
+  "title": "Magic Kingdom, visit 2: Peter Pan's Flight first",
   "rides": [
    "86a41273-5f15-4b54-93b6-829f140e5161",
    "2551a77d-023f-4ab1-9a19-8afec0190f39",
    "de3309ca-97d5-4211-bffe-739fed47e92f",
    "352feb94-e52e-45eb-9c92-e4b44c6b1a9d",
-   "796b0a25-c51e-456e-9bb8-50a324e301b3",
    "73cb9445-0695-47a3-87ce-d08ae36b5f3c",
-   "7c5e1e02-3a44-4151-9005-44066d5ba1da",
    "f5aad2d4-a419-4384-bd9a-42f86385c750",
-   "30fe3c64-af71-4c66-a54b-aa61fd7af177",
+   "796b0a25-c51e-456e-9bb8-50a324e301b3",
    "e39b831b-7731-49bb-815b-289b4f49a9fd",
-   "2ebfb38c-5cb5-4de1-86c0-f7af14188022",
+   "30fe3c64-af71-4c66-a54b-aa61fd7af177",
+   "6fd1e225-53a0-4a80-a577-4bbc9a471075",
    "0f57cecf-5502-4503-8bc3-ba84d3708ace",
-   "6fd1e225-53a0-4a80-a577-4bbc9a471075"
+   "7c5e1e02-3a44-4151-9005-44066d5ba1da",
+   "2ebfb38c-5cb5-4de1-86c0-f7af14188022"
   ],
   "steps": [
    "Leave the hotel at 6:45 am: Bus from Caribbean Beach (about 25 min)",
    "Early Entry 7:34 am. Rides in this order: Peter Pan's Flight, Haunted Mansion, Big Thunder Mountain Railroad, Pirates of the Caribbean",
-   "After lunch, slow down: Jingle Cruise, Tiana's Bayou Adventure, Mickey's PhilharMagic, \"it's a small world\", then a show or a rest",
-   "Evening, before the show: Swiss Family Treehouse, Walt Disney World Railroad - Main Street, U.S.A.",
-   "Only if there is energy left, a few extra rides: The Hall of Presidents, Country Bear Musical Jamboree, Walt Disney's Enchanted Tiki Room",
+   "After lunch, slow down: Tiana's Bayou Adventure, \"it's a small world\", Jingle Cruise (about 37 min wait), then a show or a rest",
+   "Evening, before the show: Walt Disney World Railroad - Main Street, U.S.A., Swiss Family Treehouse, Walt Disney's Enchanted Tiki Room, Country Bear Musical Jamboree, Mickey's PhilharMagic",
+   "Only if there is energy left, a few extra rides: The Hall of Presidents",
    "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
-   "Happily Ever After at 8:00 pm: be in place about 45 min early",
-   "Presents at the hotel first. Christmas Day is the busiest day of the year, so eat early"
+   "Happily Ever After at 8:00 pm: be in place about 45 min early"
   ],
   "xmas": [
    "Disney Starlight: Dream the Night Away, the night parade",
@@ -728,128 +820,34 @@ const DAYS=[
   ],
   "at": {
    "86a41273-5f15-4b54-93b6-829f140e5161": "07:34",
-   "2551a77d-023f-4ab1-9a19-8afec0190f39": "07:50",
-   "de3309ca-97d5-4211-bffe-739fed47e92f": "08:08",
-   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d": "08:23",
-   "796b0a25-c51e-456e-9bb8-50a324e301b3": "13:01",
-   "73cb9445-0695-47a3-87ce-d08ae36b5f3c": "13:30",
-   "7c5e1e02-3a44-4151-9005-44066d5ba1da": "13:58",
-   "f5aad2d4-a419-4384-bd9a-42f86385c750": "14:29",
-   "30fe3c64-af71-4c66-a54b-aa61fd7af177": "16:46",
-   "e39b831b-7731-49bb-815b-289b4f49a9fd": "17:23",
-   "2ebfb38c-5cb5-4de1-86c0-f7af14188022": "20:57",
-   "0f57cecf-5502-4503-8bc3-ba84d3708ace": "21:30",
-   "6fd1e225-53a0-4a80-a577-4bbc9a471075": "21:57"
+   "2551a77d-023f-4ab1-9a19-8afec0190f39": "07:53",
+   "de3309ca-97d5-4211-bffe-739fed47e92f": "08:10",
+   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d": "08:31",
+   "73cb9445-0695-47a3-87ce-d08ae36b5f3c": "13:03",
+   "f5aad2d4-a419-4384-bd9a-42f86385c750": "13:26",
+   "796b0a25-c51e-456e-9bb8-50a324e301b3": "13:50",
+   "e39b831b-7731-49bb-815b-289b4f49a9fd": "16:45",
+   "30fe3c64-af71-4c66-a54b-aa61fd7af177": "17:18",
+   "6fd1e225-53a0-4a80-a577-4bbc9a471075": "17:48",
+   "0f57cecf-5502-4503-8bc3-ba84d3708ace": "18:15",
+   "7c5e1e02-3a44-4151-9005-44066d5ba1da": "18:45",
+   "2ebfb38c-5cb5-4de1-86c0-f7af14188022": "20:51"
   },
   "bonus": [
-   "0f57cecf-5502-4503-8bc3-ba84d3708ace",
-   "2ebfb38c-5cb5-4de1-86c0-f7af14188022",
-   "6fd1e225-53a0-4a80-a577-4bbc9a471075"
+   "2ebfb38c-5cb5-4de1-86c0-f7af14188022"
   ],
-  "again": []
- },
- {
-  "date": "2026-12-26",
-  "park": "mk",
-  "title": "Magic Kingdom, visit 2: Buzz Lightyear's Space Ranger Spin first",
-  "rides": [
-   "72c7343a-f7fb-4f66-95df-c91016de7338",
-   "0d94ad60-72f0-4551-83a6-ebaecdd89737",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c",
-   "b2260923-9315-40fd-9c6b-44dd811dbe64",
-   "5a43d1a7-ad53-4d25-abfe-25625f0da304",
-   "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48",
-   "f163ddcd-43e1-488d-8276-2381c1db0a39",
-   "ffcfeaa2-1416-4920-a1ed-543c1a1695c4",
-   "d9d12438-d999-4482-894b-8955fdb20ccf",
-   "e8f0b426-7645-4ea3-8b41-b94ae7091a41"
-  ],
-  "steps": [
-   "Leave the hotel at 6:45 am: Bus from Caribbean Beach (about 25 min)",
-   "Early Entry 7:33 am. Rides in this order: Buzz Lightyear's Space Ranger Spin, The Many Adventures of Winnie the Pooh, Seven Dwarfs Mine Train, Space Mountain, TRON Lightcycle / Run",
-   "After lunch, slow down: The Barnstormer, Tomorrowland Speedway, Tomorrowland Transit Authority PeopleMover, Astro Orbiter, then a show or a rest",
-   "Evening, before the show: Monsters, Inc. Laugh Floor",
-   "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
-   "Happily Ever After at 8:00 pm: be in place about 45 min early"
-  ],
-  "xmas": [
-   "Disney Starlight: Dream the Night Away, the night parade",
-   "Frozen Holiday Surprise on the castle stage in the evening",
-   "Happily Ever After fireworks",
-   "Mickey's Once Upon a Christmastime Parade is part of the paid Christmas party, so skip it. The free Disney Festival of Fantasy Parade runs in the afternoon",
-   "Jingle Cruise is best after dark with the lights on"
-  ],
-  "food": [
-   [
-    "Breakfast, 6:15",
-    "Hotel food court (Centertown Market) or groceries from the room. Leave the hotel at 6:45 for Early Entry at 7:30",
-    []
-   ],
-   [
-    "Snack, about 10am",
-    "Near TRON Lightcycle / Run",
-    [
-     "1b9a6231",
-     "ab89d1f3"
-    ]
-   ],
-   [
-    "Lunch, 11:00",
-    "Busiest week of the year, so eat early or after 1:30pm. Near TRON Lightcycle / Run",
-    [
-     "5135ff2e",
-     "4c1ccb9e"
-    ]
-   ],
-   [
-    "Dinner, 5:00",
-    "Before Happily Ever After. Counter service takes a meal credit",
-    [
-     "48d0c81e",
-     "4bbaa21d",
-     "5af2c3a9"
-    ]
-   ],
-   [
-    "Treat before the fireworks",
-    "Eat it on the way to the viewing spot",
-    [
-     "5f42b43a",
-     "a5098eb1"
-    ]
-   ]
-  ],
-  "shows": [
-   "f819079e",
-   "4c31b3ad",
-   "ee56b2f3",
-   "46a67154",
-   "d69261dc",
-   "22b78ed9"
-  ],
-  "at": {
-   "72c7343a-f7fb-4f66-95df-c91016de7338": "07:33",
-   "0d94ad60-72f0-4551-83a6-ebaecdd89737": "07:51",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c": "08:07",
-   "b2260923-9315-40fd-9c6b-44dd811dbe64": "08:23",
-   "5a43d1a7-ad53-4d25-abfe-25625f0da304": "08:38",
-   "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48": "13:03",
-   "f163ddcd-43e1-488d-8276-2381c1db0a39": "13:26",
-   "ffcfeaa2-1416-4920-a1ed-543c1a1695c4": "13:49",
-   "d9d12438-d999-4482-894b-8955fdb20ccf": "14:15",
-   "e8f0b426-7645-4ea3-8b41-b94ae7091a41": "16:42"
-  },
-  "bonus": [],
   "again": []
  },
  {
   "date": "2026-12-27",
   "park": "ep",
-  "title": "EPCOT",
-  "rides": [],
+  "title": "EPCOT, visit 3: Test Track first",
+  "rides": [
+   "37ae57c5-feaf-4e47-8f27-4b385be200f0"
+  ],
   "steps": [
    "Check out of the hotel. Bell Services can hold the bags",
-   "Catch-up day: every ride is already on an earlier day. Anything missed comes back here after the next morning refresh. Otherwise a free day for the pool or a favourite you want again",
+   "From 9:34 am. Rides in this order: Test Track again",
    "Leave Disney by 16:30. Check-in closes at 19:45, 60 min before the flight",
    "20:45 VS92 to Heathrow, lands 09:50 on Mon 28 Dec"
   ],
@@ -877,13 +875,17 @@ const DAYS=[
    ]
   ],
   "shows": [],
-  "at": {},
+  "at": {
+   "37ae57c5-feaf-4e47-8f27-4b385be200f0": "09:34"
+  },
   "bonus": [],
-  "again": []
+  "again": [
+   "37ae57c5-feaf-4e47-8f27-4b385be200f0"
+  ]
  }
 ];
 const PLAN_META={
-"at": "2026-12-20 18:26",
+"at": "2026-12-20 21:36",
 "from": "2026-12-21",
 "notes": [
 "Rain likely on 24 Dec, the plan favours indoor rides at those times"
