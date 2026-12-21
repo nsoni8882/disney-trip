@@ -449,7 +449,7 @@ const DAYS=[
    "e3549451-b284-453d-9c31-e3b1207abd79": "09:00",
    "5b6475ad-4e9a-4793-b841-501aa382c9c0": "09:13",
    "8d7ccdb1-a22b-4e26-8dc8-65b1938ed5f0": "09:36",
-   "8f353879-d6ac-4211-9352-4029efb47c18": "10:11"
+   "8f353879-d6ac-4211-9352-4029efb47c18": "10:12"
   },
   "bonus": [],
   "again": []
@@ -530,7 +530,7 @@ const DAYS=[
   "rides": [],
   "steps": [
    "No alarm today: sleep in. Breakfast at Centertown Market, the hotel food court",
-   "About 10:30 am to 2:30 pm: swim at the hotel. The main pool at Old Port Royale has the pirate fort and water slides. Forecast about 28°C, the warmest part of the day",
+   "About 10:30 am to 2:30 pm: swim at the hotel. The main pool at Old Port Royale has the pirate fort and water slides. Forecast about 27°C, the warmest part of the day",
    "Lunch at Centertown Market, then showers and change",
    "About 3 pm: free Disney bus from the hotel to Disney Springs (about 20 min)",
    "As soon as you arrive, join Santa's virtual queue (Disney Springs page: near Disney's Pin Traders, Marketplace side, until 24 Dec, subject to availability). Today beats tomorrow, his last day",
@@ -728,7 +728,7 @@ const DAYS=[
    "f163ddcd-43e1-488d-8276-2381c1db0a39": "13:23",
    "d9d12438-d999-4482-894b-8955fdb20ccf": "13:43",
    "ffcfeaa2-1416-4920-a1ed-543c1a1695c4": "13:58",
-   "e8f0b426-7645-4ea3-8b41-b94ae7091a41": "14:20"
+   "e8f0b426-7645-4ea3-8b41-b94ae7091a41": "14:21"
   },
   "bonus": [],
   "again": []
@@ -820,7 +820,7 @@ const DAYS=[
    "86a41273-5f15-4b54-93b6-829f140e5161": "07:34",
    "2551a77d-023f-4ab1-9a19-8afec0190f39": "07:51",
    "de3309ca-97d5-4211-bffe-739fed47e92f": "08:09",
-   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d": "08:26",
+   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d": "08:27",
    "796b0a25-c51e-456e-9bb8-50a324e301b3": "13:01",
    "73cb9445-0695-47a3-87ce-d08ae36b5f3c": "13:29",
    "7c5e1e02-3a44-4151-9005-44066d5ba1da": "13:57",
@@ -828,8 +828,8 @@ const DAYS=[
    "2ebfb38c-5cb5-4de1-86c0-f7af14188022": "16:42",
    "0f57cecf-5502-4503-8bc3-ba84d3708ace": "17:15",
    "6fd1e225-53a0-4a80-a577-4bbc9a471075": "17:43",
-   "30fe3c64-af71-4c66-a54b-aa61fd7af177": "18:11",
-   "e39b831b-7731-49bb-815b-289b4f49a9fd": "18:42"
+   "30fe3c64-af71-4c66-a54b-aa61fd7af177": "18:12",
+   "e39b831b-7731-49bb-815b-289b4f49a9fd": "18:43"
   },
   "bonus": [],
   "again": []
@@ -881,7 +881,7 @@ const DAYS=[
  }
 ];
 const PLAN_META={
-"at": "2026-12-21 00:22",
+"at": "2026-12-21 03:44",
 "from": "2026-12-21",
 "notes": [
 "Rain likely on 24 Dec, the plan favours indoor rides at those times"
