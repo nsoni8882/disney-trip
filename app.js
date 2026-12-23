@@ -315,7 +315,8 @@ function waitHTML(r) {
 }
 function rideRow(r, date, lite) { // lite: inside the Tick off sheet (park label, no Skip)
   const n = timesDone(r.id), done = date ? doneOn(r.id, date) : n > 0;
-  const sk = skipped(r.id, date), tags = (date && DAY[date]?.again?.includes(r.id) ? '<span class="tag ok">Ride again, if time allows</span>' : date && DAY[date]?.bonus?.includes(r.id) ? '<span class="tag ok">If time allows</span>' : '') + (r.h ? `<span class="tag">${r.h}in</span>` : '') + (r.t === 3 ? '<span class="tag big">Big thrill</span>' : '') + heightTags(r);
+  const sk = skipped(r.id, date), ll = date ? (DAY[date]?.ll || []).filter(id => !doneOn(id, date) && !skipped(id, date)).indexOf(r.id) : -1; // Lightning Lane: hold the 3 biggest waits not ridden yet; ticking one moves the next up
+  const tags = (ll >= 0 && ll < 4 ? `<span class="tag ll">${ll < 3 ? 'Lightning Lane' : 'Lightning Lane next'}</span>` : '') + (date && DAY[date]?.again?.includes(r.id) ? `<span class="tag ok">Ride again${DAY[date].bonus?.includes(r.id) ? ', if time allows' : ''}</span>` : date && DAY[date]?.bonus?.includes(r.id) ? '<span class="tag ok">If time allows</span>' : '') + (r.h ? `<span class="tag">${r.h}in</span>` : '') + (r.t === 3 ? '<span class="tag big">Big thrill</span>' : '') + heightTags(r);
   const st0 = LIVE[r.park]?.map[r.id]?.status, st = st0 === 'DOWN' && date && date !== orlandoDate() ? null : st0;
   return `<li class="ride rise ${done ? 'done' : ''} ${sk ? 'skipped' : ''} ${st === 'REFURBISHMENT' ? 'refurb' : st === 'DOWN' ? 'down' : ''}" style="--i:${rideRow.i = (rideRow.i || 0) + 1}">
     <button class="tick" data-tick="${r.id}" data-date="${date || ''}" ${date > orlandoDate() ? 'data-future aria-disabled="true"' : ''} aria-label="${done ? 'Untick' : 'Mark ridden'} ${esc(r.name)}">${icon(sk && !done ? 'x' : 'check')}</button>

@@ -107,6 +107,7 @@ for d in days:
   if 'at' in d: d['at']={full[k]:v for k,v in d['at'].items() if k in full}  # planned start time of each ride, from plan.py
   if 'bonus' in d: d['bonus']=[full[k] for k in d['bonus'] if k in full]  # extras, only if there is energy left
   if 'again' in d: d['again']=[full[k] for k in d['again'] if k in full]  # thrill rides already ridden, offered a second time
+  if 'll' in d: d['ll']=[full[k] for k in d['ll'] if k in full]  # Lightning Lane order, biggest wait saved first
 fd=[]
 for k,pk,land,kind,menu in json.load(open('food.json')):
   for x in json.load(open(f"c_{P[pk]}.json"))['children']:

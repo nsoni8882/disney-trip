@@ -29,6 +29,7 @@ for d in trip:
     chk(len(d['rides']) > 0 or dt >= '2026-12-26', f'{tag}: no rides')  # 26 and 27 are catch-up days: empty until a ride is missed
     chk(len(set(d['rides'])) == len(d['rides']), f'{tag}: a ride appears twice')
     chk(set(d.get('bonus', [])) <= set(d['rides']), f'{tag}: an extra ride is not in the ride list')
+    chk(set(d.get('ll', [])) <= set(d['rides']) - set(d.get('bonus', [])), f'{tag}: a Lightning Lane ride is not a planned ride')
     chk(set(d['at']) == set(d['rides']), f'{tag}: planned times do not match the ride list')
     for k in d['rides']: chk(k in RID and RID[k]['park'] == pk, f'{tag}: ride {k} is not in {pk}')
     # times: in order, inside park hours

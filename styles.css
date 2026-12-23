@@ -402,6 +402,7 @@ number-flow { --number-flow-mask-height: .2em; font-variant-numeric: tabular-num
 
 /* tags */
 .tag.xm { color: var(--gold); border-color: rgba(232,182,76,.35); }
+.tag.ll { color: var(--ep); border-color: rgba(183,156,255,.45); background: rgba(183,156,255,.1); font-weight: 600; }
 .tag.ok { color: var(--g); border-color: rgba(111,207,151,.35); }
 .tag.off { color: var(--r); border-color: rgba(236,106,94,.35); }
 .ride.refurb .pic, .ride.down .pic { filter: grayscale(1) brightness(.6); }

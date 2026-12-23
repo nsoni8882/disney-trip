@@ -10,6 +10,7 @@ TODAY = os.environ.get('PLAN_TODAY') or NOW.strftime('%Y-%m-%d')
 # the job runs every 30 min from 6am to 9pm. From 7am today is under way: only its rides still to do are replanned (from now, from the last ride ticked); the order of the other days is replanned with the ticks so far
 INTRADAY = not os.environ.get('PLAN_TODAY') and NOW.hour >= 7
 FROM = max((NOW + datetime.timedelta(days=1)).strftime('%Y-%m-%d') if INTRADAY else TODAY, '2026-12-18')  # days before this are frozen: they were lived, not replanned
+LL_DAYS = {'2026-12-24', '2026-12-25', '2026-12-26'}  # 23 Dec, owner: Animal Kingdom is done, Magic Kingdom on these three days with a Lightning Lane Multi Pass each day (TRON and Seven Dwarfs stay standby)
 OFF = '2026-12-23'  # Disney Springs and pool day, chosen 18 Dec: warmest dry day of the trip, Santa is at Disney Springs until the 24th, a rest after five park days. A park picked for it in the app still wins
 P = {'mk': '75ea578a-adc8-4116-a54d-dccb60765ef9', 'ep': '47f90d2c-e191-4239-a466-5892ef59a88b', 'hs': '288747d1-8b4f-4a64-867e-ea7c9b27bad8', 'ak': '1c84a229-8862-4648-9c71-378ddd2c7693'}
 NAME = {'mk': 'Magic Kingdom', 'ep': 'EPCOT', 'hs': 'Hollywood Studios', 'ak': 'Animal Kingdom'}
@@ -194,6 +195,8 @@ def steps(date, pk, tl, base):
     if ev: out.append(f"Evening, before the show: {j(ev)}")
     if late: out.append((f"After Fantasmic, the Sunset Boulevard lines are short: " if pk == 'hs' else "Late evening, after the show: ") + j(late))
     if not tl: out.append('Catch-up day: every ride is already on an earlier day. Anything missed comes back here after the next morning refresh. Otherwise a free day for the pool or a favourite you want again')
+    ll = [x for x in sorted(tl, key=lambda x: (-x[2], x[1])) if date in LL_DAYS and x[2] >= 20 and 'RETURN_TIME' in LIVE[x[0]['id']].get('queue', {})][:3]
+    if ll: out.insert(0, 'Lightning Lane Multi Pass: in the Disney app, book ' + ', '.join(f"{nm(r)} (arrival near {fmt(a)})" for r, a, w in ll) + '. After riding one, book the next ride marked Lightning Lane below. TRON and Seven Dwarfs Mine Train are not in the pass: standby')
     if ex: out.append(f"Only if there is energy left, a few extra rides: {j(ex)}")
     return out + base
 # ---- which park on which day: each park twice, the two days side by side, unless that costs us a big event or a short party-night day
@@ -230,7 +233,7 @@ def main():
     if FROM > '2026-12-27': print('trip is over, nothing to plan'); return
     days = json.load(open('days.json'))
     D = {d['date']: d for d in days}
-    GEN = re.compile(r'^(Early Entry|From \d|After lunch, slow down|Evening, before the show|After Fantasmic|Rain likely|Late evening, after the show|Only if there is energy|Catch-up day)')
+    GEN = re.compile(r'^(Lightning Lane|Early Entry|From \d|After lunch, slow down|Evening, before the show|After Fantasmic|Rain likely|Late evening, after the show|Only if there is energy|Catch-up day)')
     for d in days:
         if d['date'] >= FROM: d['steps'] = [x for x in d['steps'] if not GEN.match(x)]  # makes a rerun give the same result; lived days keep their text
     KV, log = {}, []
@@ -245,6 +248,7 @@ def main():
     NOPE.update(k[5:13] for k, x in KV.items() if k.startswith('nope:') and x.get('v'))
     OV.update({k[5:]: x['v'] for k, x in KV.items() if k.startswith('park:') and x.get('v') in (*P, 'none') and FROM <= k[5:] <= '2026-12-27'})
     OV.setdefault(OFF, 'none')
+    for d_ in LL_DAYS: OV.setdefault(d_, 'mk')  # a park picked in the app still wins
     print('not for us:', sorted(NOPE), 'park changes:', OV)
     rode = {r['id'] for r in RIDES if r['id'][:8] in frozen}
     done = set(rode)
@@ -279,31 +283,32 @@ def main():
     for d, pk in sched: byp.setdefault(pk, []).append(d)
     for pk, ds in byp.items():
         pool = pools[pk]; kw = dict(end_rides=14 * 60 + 30) if pk == 'ak' else {}
-        if len(ds) != 2:  # one visit, or a third one the family added: each day takes what the one before left
-            for dd in ds:
-                res[dd] = plan_day(dd, pk, pool, **kw); u = {r['id'] for r, _, _ in res[dd]}; pool = [r for r in pool if r['id'] not in u]
-            continue
+        n = len(ds)
+        if n == 1: res[ds[0]] = plan_day(ds[0], pk, pool, **kw); continue
         big = [r for r in pool if r['type'] not in SIT]
         a, b = max(itertools.combinations(big, 2), key=lambda x: dist(*x))
-        order = sorted(pool, key=lambda r: dist(a, r) - dist(b, r)); half, acc, A = sum(val(r) for r in pool) / 2, 0, []
-        for r in order:  # split the park into two halves along its longest axis
-            if acc >= half: break
-            A.append(r); acc += val(r)
-        B = [r for r in pool if r not in A]
-        d1, d2 = ds; best = None
-        for (first, second), (P1, P2) in (((d1, d2), (A, B)), ((d1, d2), (B, A)), ((d2, d1), (A, B)), ((d2, d1), (B, A))):
-            p1 = plan_day(first, pk, P1, **kw)  # each day gets its own half of the park; what it cannot fit moves to the other day
-            u = {r['id'] for r, _, _ in p1}
-            p2 = plan_day(second, pk, [r for r in P2 + P1 if r['id'] not in u], **kw)
-            tot = sum(val(r) for r, _, _ in p1 + p2)
-            if best is None or tot > best[0]: best = (tot, {first: p1, second: p2})
+        order = sorted(pool, key=lambda r: dist(a, r) - dist(b, r)); tot_v, acc, parts = sum(val(r) for r in pool), 0, [[] for _ in ds]
+        for r in order:  # split the park along its longest axis into one share per day, equal in value
+            parts[min(int(acc / tot_v * n), n - 1)].append(r); acc += val(r)
+        best = None
+        for dord in (itertools.permutations(ds) if n == 2 else [ds]):  # three or more days: in date order, so a second go only follows the first
+            for ch in (itertools.permutations(parts) if n == 2 else [[pool] + [[] for _ in ds[1:]]]):  # three or more days: each day takes what the one before left (new rides early), later days add second goes
+                out, carry, seen = {}, [], {}  # carry: what an earlier day could not fit, it moves on; seen: rides planned on an earlier day
+                for dd, P1 in zip(dord, ch):
+                    again = [dict(r, spill=1) for r in seen.values() if r['t'] >= 2] if n > 2 else []  # three days in one park: later days get second goes on the earlier days' thrill rides
+                    out[dd] = plan_day(dd, pk, P1 + carry + again, **kw)
+                    u = {r['id'] for r, _, _ in out[dd]}; carry = [r for r in P1 + carry if r['id'] not in u]
+                    seen.update({r['id']: r for r, _, _ in out[dd] if not r.get('spill')})
+                tot = sum(val(r) for tl in out.values() for r, _, _ in tl)
+                if best is None or tot > best[0]: best = (tot, out)
+        for dd, tl in best[1].items(): AGAIN[dd] = {r['id'][:8] for r, _, _ in tl if r.get('spill')}
         res.update(best[1])
     done |= {r['id'] for tl in res.values() for r, _, _ in tl}
     if TP: res[TODAY] = TP; sched.insert(0, (TODAY, pk_t))  # after the other days, so they never see today's rides as free
     for date, pk in sched:  # extras for each day, only from rides no day has taken
         again = [dict(r, spill=1) for r in allp[pk] if r['id'] in rode and r['t'] >= 2]  # a second go on a thrill ride we already rode, worth a bit less than a new ride
         ex = bonus(date, pk, res[date], [r for r in allp[pk] if r['id'] not in done and r['id'] not in {x['id'] for x, _, _ in res[date]}] + [r for r in again if r['id'] not in {x['id'] for x, _, _ in res[date]}])  # not a second go on a ride already in this day's list
-        AGAIN[date] = {r['id'][:8] for r, _, _ in ex if r['id'] in rode}
+        AGAIN[date] = AGAIN.get(date, set()) | {r['id'][:8] for r, _, _ in ex if r['id'] in rode}
         BONUS[date] = {r['id'][:8] for r, _, _ in ex}; res[date] = sorted(res[date] + ex, key=lambda x: x[1]); done |= {r['id'] for r, _, _ in ex}
     # 27 Dec: leave Disney by 16:30; EPCOT morning only
     p27 = OV.get('2026-12-27', 'ep')
@@ -311,9 +316,8 @@ def main():
         left = [r for r in pools[p27] if r['id'] not in done]
         ee, op, cl = hours(p27, '2026-12-27'); gate = {'lat': PARKS[p27]['lat'], 'lng': PARKS[p27]['lng']}
         again = [dict(r, spill=1) for r in allp[p27] if r['id'] in rode and r['t'] >= 2]  # last morning: second goes on the thrill rides we loved
-        s = block(left + again, max(op, 9 * 60 + 30), 13 * 60, gate, '2026-12-27', p27, 0, True)
-        AGAIN['2026-12-27'] = {r['id'][:8] for r in s if r['id'] in rode}
-        res['2026-12-27'] = timeline(s, max(op, 9 * 60 + 30), gate, '2026-12-27', 0)[0]
+        res['2026-12-27'] = plan_day('2026-12-27', p27, left + again, evening=False, end_rides=13 * 60)  # from Early Entry to noon: the heavy headliner not ridden yet (Cosmic Rewind) goes first, while its line is short
+        AGAIN['2026-12-27'] = {r['id'][:8] for r, _, _ in res['2026-12-27'] if r['id'] in rode}
         sched.append(('2026-12-27', p27))
     for date, v in OV.items():  # a day changed to no park: a rest day, nothing planned
         if v == 'none' and date == OFF: D[date].update(springs(date)); continue
@@ -326,6 +330,7 @@ def main():
         n = [x for x in days if x.get('park') == pk and x['date'] <= date]
         d['rides'] = [r['id'][:8] for r, _, _ in tl]
         d['bonus'] = sorted(BONUS.get(date, ())); d['again'] = sorted(AGAIN.get(date, ())); d.pop('travel', None)
+        d['ll'] = [r['id'][:8] for r, a, w in sorted(tl, key=lambda x: (-x[2], x[1])) if date in LL_DAYS and r['id'][:8] not in BONUS.get(date, ()) and w >= 20 and 'RETURN_TIME' in LIVE[r['id']].get('queue', {})]  # Lightning Lane order: biggest standby wait saved first; the app shows the first 3 not yet ridden, then the next one
         d['at'] = {r['id'][:8]: f"{a // 60:02d}:{a % 60:02d}" for r, a, _ in tl}
         if date != TODAY: d['title'] = f"{NAME[pk]}, visit {len(n)}: {tl[0][0]['name'].split(' - ')[0]} first" if tl else NAME[pk]
         if not tl: print('WARNING: no rides left for', date)
