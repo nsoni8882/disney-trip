@@ -419,7 +419,7 @@
   "rides": [],
   "steps": [
    "No alarm today: sleep in. Breakfast at Centertown Market, the hotel food court",
-   "About 10:30 am to 2:30 pm: swim at the hotel. The main pool at Old Port Royale has the pirate fort and water slides. Forecast about 26°C, the warmest part of the day",
+   "About 10:30 am to 2:30 pm: swim at the hotel. The main pool at Old Port Royale has the pirate fort and water slides. Forecast about 27°C, the warmest part of the day",
    "Lunch at Centertown Market, then showers and change",
    "About 3 pm: free Disney bus from the hotel to Disney Springs (about 20 min)",
    "As soon as you arrive, join Santa's virtual queue (Disney Springs page: near Disney's Pin Traders, Marketplace side, until 24 Dec, subject to availability). Today beats tomorrow, his last day",
@@ -474,15 +474,15 @@
  {
   "date": "2026-12-24",
   "park": "ak",
-  "title": "Animal Kingdom, visit 2: Na'vi River Journey first",
+  "title": "Animal Kingdom, visit 2: Maharajah Jungle Trek first",
   "rides": [
-   "7a5af3b7"
+   "1a8ea967"
   ],
   "steps": [
    "Leave the hotel at 6:50 am: Bus from Caribbean Beach (about 20 min)",
-   "Rain likely around 8:00 am to 8:00 pm (up to 77%). The plan puts indoor rides then. Bring ponchos",
-   "Early Entry 7:38 am. Rides in this order: Na'vi River Journey (about 16 min wait)",
-   "Leave by about 1:00 pm for the pool and a rest, early dinner at the hotel"
+   "Rain likely around 2:00 pm to 8:00 pm (up to 80%). The plan puts indoor rides then. Bring ponchos",
+   "After lunch, slow down: Maharajah Jungle Trek, then a show or a rest",
+   "Leave by about 1:18 pm for the pool and a rest, early dinner at the hotel"
   ],
   "xmas": [
    "Merry Menagerie: giant puppet animals dressed for winter, near Discovery Island (morning and early afternoon)",
@@ -496,17 +496,18 @@
    ],
    [
     "Snack, about 10am",
-    "Near Na'vi River Journey",
+    "Near the entrance",
     [
      "859a02c9"
     ]
    ],
    [
     "Lunch, 11:30",
-    "Eat before the noon rush. Near Na'vi River Journey",
+    "Eat before the noon rush. Near the entrance",
     [
-     "7aa4f221",
-     "625821c3"
+     "6730b8bb",
+     "625821c3",
+     "665cc4c1"
     ]
    ],
    [
@@ -522,7 +523,7 @@
    "2a55aee6"
   ],
   "at": {
-   "7a5af3b7": "07:38"
+   "1a8ea967": "13:04"
   },
   "bonus": [],
   "again": []
@@ -530,28 +531,23 @@
  {
   "date": "2026-12-25",
   "park": "mk",
-  "title": "Magic Kingdom, visit 1: Peter Pan's Flight first",
+  "title": "Magic Kingdom, visit 1: Buzz Lightyear's Space Ranger Spin first",
   "rides": [
-   "86a41273",
-   "de3309ca",
-   "352feb94",
-   "2551a77d",
-   "f5aad2d4",
-   "30fe3c64",
-   "6fd1e225",
-   "73cb9445",
-   "2ebfb38c",
-   "7c5e1e02",
-   "e39b831b",
-   "796b0a25",
-   "d9d12438"
+   "72c7343a",
+   "0d94ad60",
+   "9d4d5229",
+   "b2260923",
+   "5a43d1a7",
+   "924a3b2c",
+   "f163ddcd",
+   "d9d12438",
+   "ffcfeaa2",
+   "e8f0b426"
   ],
   "steps": [
    "Leave the hotel at 6:45 am: Bus from Caribbean Beach (about 25 min)",
-   "Early Entry 7:34 am. Rides in this order: Peter Pan's Flight (about 17 min wait), Big Thunder Mountain Railroad (about 15 min wait), Pirates of the Caribbean (about 35 min wait), Haunted Mansion (about 47 min wait), \"it's a small world\" (about 30 min wait), Swiss Family Treehouse",
-   "After lunch, slow down: Walt Disney's Enchanted Tiki Room, Tiana's Bayou Adventure (about 65 min wait), then a show or a rest",
-   "Evening, before the show: The Hall of Presidents (about 19 min wait), Mickey's PhilharMagic (about 25 min wait), Walt Disney World Railroad - Main Street, U.S.A., Jingle Cruise",
-   "Only if there is energy left, a few extra rides: Astro Orbiter",
+   "Early Entry 7:33 am. Rides in this order: Buzz Lightyear's Space Ranger Spin, The Many Adventures of Winnie the Pooh, Seven Dwarfs Mine Train, Space Mountain, TRON Lightcycle / Run",
+   "After lunch, slow down: The Barnstormer, Tomorrowland Speedway, Astro Orbiter, Tomorrowland Transit Authority PeopleMover, Monsters, Inc. Laugh Floor, then a show or a rest",
    "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
    "Happily Ever After at 8:00 pm: be in place about 45 min early",
    "Presents at the hotel first. Christmas Day is the busiest day of the year, so eat early"
@@ -571,18 +567,17 @@
    ],
    [
     "Snack, about 10am",
-    "Near Haunted Mansion",
+    "Near TRON Lightcycle / Run",
     [
-     "5f42b43a",
+     "1b9a6231",
      "ab89d1f3"
     ]
    ],
    [
     "Lunch, 11:00",
-    "Busiest week of the year, so eat early or after 1:30pm. Near \"it's a small world\"",
+    "Busiest week of the year, so eat early or after 1:30pm. Near TRON Lightcycle / Run",
     [
-     "4bbaa21d",
-     "5af2c3a9",
+     "5135ff2e",
      "4c1ccb9e"
     ]
    ],
@@ -591,16 +586,16 @@
     "Before Happily Ever After. Counter service takes a meal credit",
     [
      "48d0c81e",
-     "5135ff2e",
-     "ab1b9ce7"
+     "4bbaa21d",
+     "5af2c3a9"
     ]
    ],
    [
     "Treat before the fireworks",
     "Eat it on the way to the viewing spot",
     [
-     "a5098eb1",
-     "1b9a6231"
+     "5f42b43a",
+     "a5098eb1"
     ]
    ]
   ],
@@ -613,46 +608,43 @@
    "22b78ed9"
   ],
   "at": {
-   "86a41273": "07:34",
-   "de3309ca": "08:06",
-   "352feb94": "08:33",
-   "2551a77d": "09:27",
-   "f5aad2d4": "10:25",
-   "30fe3c64": "11:14",
-   "6fd1e225": "13:02",
-   "73cb9445": "13:40",
-   "2ebfb38c": "16:45",
-   "7c5e1e02": "17:28",
-   "e39b831b": "18:18",
-   "796b0a25": "18:59",
-   "d9d12438": "20:58"
+   "72c7343a": "07:33",
+   "0d94ad60": "07:50",
+   "9d4d5229": "08:06",
+   "b2260923": "08:25",
+   "5a43d1a7": "08:42",
+   "924a3b2c": "13:03",
+   "f163ddcd": "13:24",
+   "d9d12438": "13:45",
+   "ffcfeaa2": "14:00",
+   "e8f0b426": "14:24"
   },
-  "bonus": [
-   "d9d12438"
-  ],
+  "bonus": [],
   "again": []
  },
  {
   "date": "2026-12-26",
   "park": "mk",
-  "title": "Magic Kingdom, visit 2: TRON Lightcycle / Run first",
+  "title": "Magic Kingdom, visit 2: Peter Pan's Flight first",
   "rides": [
-   "5a43d1a7",
-   "b2260923",
-   "72c7343a",
-   "0d94ad60",
-   "924a3b2c",
-   "9d4d5229",
-   "f163ddcd",
-   "ffcfeaa2",
-   "e8f0b426",
-   "0f57cecf"
+   "86a41273",
+   "2551a77d",
+   "de3309ca",
+   "352feb94",
+   "796b0a25",
+   "73cb9445",
+   "7c5e1e02",
+   "f5aad2d4",
+   "0f57cecf",
+   "6fd1e225",
+   "30fe3c64",
+   "e39b831b"
   ],
   "steps": [
    "Leave the hotel at 6:45 am: Bus from Caribbean Beach (about 25 min)",
-   "Early Entry 7:39 am. Rides in this order: TRON Lightcycle / Run (about 23 min wait), Space Mountain, Buzz Lightyear's Space Ranger Spin (about 24 min wait), The Many Adventures of Winnie the Pooh (about 43 min wait), The Barnstormer (about 22 min wait), Seven Dwarfs Mine Train, Tomorrowland Speedway (about 28 min wait)",
-   "After lunch, slow down: Tomorrowland Transit Authority PeopleMover (about 21 min wait), Monsters, Inc. Laugh Floor (about 21 min wait), then a show or a rest",
-   "Only if there is energy left, a few extra rides: Country Bear Musical Jamboree",
+   "Early Entry 7:34 am. Rides in this order: Peter Pan's Flight, Haunted Mansion, Big Thunder Mountain Railroad, Pirates of the Caribbean",
+   "After lunch, slow down: Jingle Cruise, Tiana's Bayou Adventure, Mickey's PhilharMagic, \"it's a small world\", then a show or a rest",
+   "Evening, before the show: Country Bear Musical Jamboree, Walt Disney's Enchanted Tiki Room, Swiss Family Treehouse, Walt Disney World Railroad - Main Street, U.S.A.",
    "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
    "Happily Ever After at 8:00 pm: be in place about 45 min early"
   ],
@@ -671,15 +663,24 @@
    ],
    [
     "Snack, about 10am",
-    "Near The Many Adventures of Winnie the Pooh",
+    "Near Pirates of the Caribbean",
     [
-     "ab89d1f3",
-     "5f42b43a"
+     "be2c6511",
+     "a5098eb1"
     ]
    ],
    [
     "Lunch, 11:00",
-    "Busiest week of the year, so eat early or after 1:30pm. Near Seven Dwarfs Mine Train",
+    "Busiest week of the year, so eat early or after 1:30pm. Near Pirates of the Caribbean",
+    [
+     "ab1b9ce7",
+     "5af2c3a9",
+     "48d0c81e"
+    ]
+   ],
+   [
+    "Dinner, 5:00",
+    "Before Happily Ever After. Counter service takes a meal credit",
     [
      "4c1ccb9e",
      "5135ff2e",
@@ -687,19 +688,10 @@
     ]
    ],
    [
-    "Dinner, 5:00",
-    "Before Happily Ever After. Counter service takes a meal credit",
-    [
-     "48d0c81e",
-     "5af2c3a9",
-     "ab1b9ce7"
-    ]
-   ],
-   [
     "Treat before the fireworks",
     "Eat it on the way to the viewing spot",
     [
-     "a5098eb1",
+     "5f42b43a",
      "1b9a6231"
     ]
    ]
@@ -713,33 +705,36 @@
    "22b78ed9"
   ],
   "at": {
-   "5a43d1a7": "07:39",
-   "b2260923": "08:13",
-   "72c7343a": "08:31",
-   "0d94ad60": "09:09",
-   "924a3b2c": "10:06",
-   "9d4d5229": "10:38",
-   "f163ddcd": "11:01",
-   "ffcfeaa2": "13:02",
-   "e8f0b426": "13:38",
-   "0f57cecf": "20:57"
+   "86a41273": "07:34",
+   "2551a77d": "07:51",
+   "de3309ca": "08:09",
+   "352feb94": "08:27",
+   "796b0a25": "13:01",
+   "73cb9445": "13:30",
+   "7c5e1e02": "13:59",
+   "f5aad2d4": "14:28",
+   "0f57cecf": "16:45",
+   "6fd1e225": "17:17",
+   "30fe3c64": "17:49",
+   "e39b831b": "18:23"
   },
-  "bonus": [
-   "0f57cecf"
-  ],
+  "bonus": [],
   "again": []
  },
  {
   "date": "2026-12-27",
   "park": "ep",
-  "title": "EPCOT, visit 3: Mission: SPACE first",
+  "title": "EPCOT, visit 3: Test Track first",
   "rides": [
+   "37ae57c5",
    "5b6475ad",
-   "e3549451"
+   "e3549451",
+   "81b15dfd",
+   "8f353879"
   ],
   "steps": [
    "Check out of the hotel. Bell Services can hold the bags",
-   "From 9:36 am. Rides in this order: Mission: SPACE again (about 23 min wait), Guardians of the Galaxy: Cosmic Rewind (about 95 min wait)",
+   "From 9:34 am. Rides in this order: Test Track again, Mission: SPACE again, Guardians of the Galaxy: Cosmic Rewind, Soarin' Across America again, Living with the Land – Glimmering Greenhouses",
    "Leave Disney by 16:30. Check-in closes at 19:45, 60 min before the flight",
    "20:45 VS92 to Heathrow, lands 09:50 on Mon 28 Dec"
   ],
@@ -768,12 +763,17 @@
   ],
   "shows": [],
   "at": {
-   "5b6475ad": "09:36",
-   "e3549451": "10:11"
+   "37ae57c5": "09:34",
+   "5b6475ad": "09:57",
+   "e3549451": "10:21",
+   "81b15dfd": "10:51",
+   "8f353879": "11:15"
   },
   "bonus": [],
   "again": [
-   "5b6475ad"
+   "37ae57c5",
+   "5b6475ad",
+   "81b15dfd"
   ]
  }
 ]
