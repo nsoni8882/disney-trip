@@ -594,22 +594,22 @@ const DAYS=[
    "f163ddcd-43e1-488d-8276-2381c1db0a39",
    "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48",
    "9d4d5229-7142-44b6-b4fb-528920969a2c",
-   "b2260923-9315-40fd-9c6b-44dd811dbe64",
-   "30fe3c64-af71-4c66-a54b-aa61fd7af177",
-   "de3309ca-97d5-4211-bffe-739fed47e92f",
    "0d94ad60-72f0-4551-83a6-ebaecdd89737",
    "352feb94-e52e-45eb-9c92-e4b44c6b1a9d",
    "2551a77d-023f-4ab1-9a19-8afec0190f39",
-   "2ebfb38c-5cb5-4de1-86c0-f7af14188022"
+   "de3309ca-97d5-4211-bffe-739fed47e92f",
+   "30fe3c64-af71-4c66-a54b-aa61fd7af177",
+   "2ebfb38c-5cb5-4de1-86c0-f7af14188022",
+   "0f57cecf-5502-4503-8bc3-ba84d3708ace",
+   "796b0a25-c51e-456e-9bb8-50a324e301b3"
   ],
   "steps": [
    "Leave the hotel at 6:45 am: Bus from Caribbean Beach (about 25 min)",
-   "Lightning Lane Multi Pass: in the Disney app, book The Many Adventures of Winnie the Pooh (arrival near 4:48 pm), Haunted Mansion (arrival near 6:34 pm), Big Thunder Mountain Railroad (arrival near 2:09 pm). After riding one, book the next ride marked Lightning Lane below. TRON and Seven Dwarfs Mine Train are not in the pass: standby",
-   "Rain likely around 6:00 pm to 11:00 pm (up to 72%). The plan puts indoor rides then. Bring ponchos",
+   "Rain likely around 2:00 pm to 11:00 pm (up to 80%). The plan puts indoor rides then. Bring ponchos",
    "From 8:32 am. Rides in this order: Buzz Lightyear's Space Ranger Spin, Tomorrowland Transit Authority PeopleMover, Astro Orbiter, Tomorrowland Speedway, The Barnstormer, Seven Dwarfs Mine Train",
-   "After lunch, slow down: Space Mountain, Swiss Family Treehouse, Big Thunder Mountain Railroad (about 26 min wait), then a show or a rest",
-   "Evening, before the show: The Many Adventures of Winnie the Pooh (about 49 min wait), Pirates of the Caribbean (about 19 min wait), Haunted Mansion (about 27 min wait)",
-   "Only if there is energy left, a few extra rides: The Hall of Presidents",
+   "After lunch, slow down: The Many Adventures of Winnie the Pooh, Pirates of the Caribbean, Haunted Mansion, then a show or a rest",
+   "Evening, before the show: Big Thunder Mountain Railroad, Swiss Family Treehouse",
+   "Only if there is energy left, a few extra rides: The Hall of Presidents, Country Bear Musical Jamboree, Jingle Cruise",
    "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
    "Happily Ever After at 8:00 pm: be in place about 45 min early"
   ],
@@ -676,44 +676,38 @@ const DAYS=[
    "f163ddcd-43e1-488d-8276-2381c1db0a39": "09:38",
    "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48": "09:57",
    "9d4d5229-7142-44b6-b4fb-528920969a2c": "10:02",
-   "b2260923-9315-40fd-9c6b-44dd811dbe64": "13:06",
-   "30fe3c64-af71-4c66-a54b-aa61fd7af177": "13:34",
-   "de3309ca-97d5-4211-bffe-739fed47e92f": "14:09",
-   "0d94ad60-72f0-4551-83a6-ebaecdd89737": "16:48",
-   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d": "17:55",
-   "2551a77d-023f-4ab1-9a19-8afec0190f39": "18:34",
-   "2ebfb38c-5cb5-4de1-86c0-f7af14188022": "20:53"
+   "0d94ad60-72f0-4551-83a6-ebaecdd89737": "12:41",
+   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d": "14:25",
+   "2551a77d-023f-4ab1-9a19-8afec0190f39": "14:52",
+   "de3309ca-97d5-4211-bffe-739fed47e92f": "17:49",
+   "30fe3c64-af71-4c66-a54b-aa61fd7af177": "18:12",
+   "2ebfb38c-5cb5-4de1-86c0-f7af14188022": "20:53",
+   "0f57cecf-5502-4503-8bc3-ba84d3708ace": "21:23",
+   "796b0a25-c51e-456e-9bb8-50a324e301b3": "22:00"
   },
   "bonus": [
-   "2ebfb38c-5cb5-4de1-86c0-f7af14188022"
+   "0f57cecf-5502-4503-8bc3-ba84d3708ace",
+   "2ebfb38c-5cb5-4de1-86c0-f7af14188022",
+   "796b0a25-c51e-456e-9bb8-50a324e301b3"
   ],
   "again": [],
-  "ll": [
-   "0d94ad60-72f0-4551-83a6-ebaecdd89737",
-   "2551a77d-023f-4ab1-9a19-8afec0190f39",
-   "de3309ca-97d5-4211-bffe-739fed47e92f"
-  ]
+  "ll": []
  },
  {
   "date": "2026-12-25",
   "park": "mk",
-  "title": "Magic Kingdom, visit 2: Tiana's Bayou Adventure first",
+  "title": "Magic Kingdom, visit 2: TRON Lightcycle / Run first",
   "rides": [
-   "73cb9445-0695-47a3-87ce-d08ae36b5f3c",
-   "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48",
-   "0f57cecf-5502-4503-8bc3-ba84d3708ace",
-   "6fd1e225-53a0-4a80-a577-4bbc9a471075",
-   "e39b831b-7731-49bb-815b-289b4f49a9fd",
-   "f5aad2d4-a419-4384-bd9a-42f86385c750",
+   "5a43d1a7-ad53-4d25-abfe-25625f0da304",
+   "b2260923-9315-40fd-9c6b-44dd811dbe64",
    "9d4d5229-7142-44b6-b4fb-528920969a2c",
-   "796b0a25-c51e-456e-9bb8-50a324e301b3"
+   "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48"
   ],
   "steps": [
    "Leave the hotel at 6:45 am: Bus from Caribbean Beach (about 25 min)",
-   "Lightning Lane Multi Pass: in the Disney app, book Tiana's Bayou Adventure (arrival near 1:07 pm). After riding one, book the next ride marked Lightning Lane below. TRON and Seven Dwarfs Mine Train are not in the pass: standby",
-   "After lunch, slow down: Tiana's Bayou Adventure (about 69 min wait), then a show or a rest",
-   "Evening, before the show: Country Bear Musical Jamboree, Walt Disney's Enchanted Tiki Room, Walt Disney World Railroad - Main Street, U.S.A. (about 15 min wait), \"it's a small world\"",
-   "Only if there is energy left, a few extra rides: The Barnstormer again (about 36 min wait), Seven Dwarfs Mine Train again (about 44 min wait), Jingle Cruise",
+   "Lightning Lane Multi Pass: in the Disney app, book Space Mountain (arrival near 8:12 am). After riding one, book the next ride marked Lightning Lane below. TRON and Seven Dwarfs Mine Train are not in the pass: standby",
+   "Early Entry 7:39 am. Rides in this order: TRON Lightcycle / Run (about 22 min wait), Space Mountain (about 20 min wait)",
+   "Only if there is energy left, a few extra rides: Seven Dwarfs Mine Train again (about 86 min wait), The Barnstormer again",
    "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
    "Happily Ever After at 8:00 pm: be in place about 45 min early",
    "Presents at the hotel first. Christmas Day is the busiest day of the year, so eat early"
@@ -733,17 +727,16 @@ const DAYS=[
    ],
    [
     "Snack, about 10am",
-    "Near the entrance",
+    "Near Space Mountain",
     [
-     "819fd147",
-     "a5098eb1"
+     "1b9a6231",
+     "ab89d1f3"
     ]
    ],
    [
     "Lunch, 11:00",
-    "Busiest week of the year, so eat early or after 1:30pm. Near the entrance",
+    "Busiest week of the year, so eat early or after 1:30pm. Near Space Mountain",
     [
-     "48d0c81e",
      "5135ff2e",
      "4c1ccb9e"
     ]
@@ -752,9 +745,9 @@ const DAYS=[
     "Dinner, 5:00",
     "Before Happily Ever After. Counter service takes a meal credit",
     [
+     "48d0c81e",
      "4bbaa21d",
-     "5af2c3a9",
-     "ab1b9ce7"
+     "5af2c3a9"
     ]
    ],
    [
@@ -762,7 +755,7 @@ const DAYS=[
     "Eat it on the way to the viewing spot",
     [
      "5f42b43a",
-     "1b9a6231"
+     "a5098eb1"
     ]
    ]
   ],
@@ -775,17 +768,12 @@ const DAYS=[
    "22b78ed9"
   ],
   "at": {
-   "73cb9445-0695-47a3-87ce-d08ae36b5f3c": "13:07",
-   "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48": "15:12",
-   "0f57cecf-5502-4503-8bc3-ba84d3708ace": "16:43",
-   "6fd1e225-53a0-4a80-a577-4bbc9a471075": "17:19",
-   "e39b831b-7731-49bb-815b-289b4f49a9fd": "18:01",
-   "f5aad2d4-a419-4384-bd9a-42f86385c750": "18:48",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c": "20:53",
-   "796b0a25-c51e-456e-9bb8-50a324e301b3": "21:52"
+   "5a43d1a7-ad53-4d25-abfe-25625f0da304": "07:39",
+   "b2260923-9315-40fd-9c6b-44dd811dbe64": "08:12",
+   "9d4d5229-7142-44b6-b4fb-528920969a2c": "15:06",
+   "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48": "20:53"
   },
   "bonus": [
-   "796b0a25-c51e-456e-9bb8-50a324e301b3",
    "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48",
    "9d4d5229-7142-44b6-b4fb-528920969a2c"
   ],
@@ -794,26 +782,28 @@ const DAYS=[
    "9d4d5229-7142-44b6-b4fb-528920969a2c"
   ],
   "ll": [
-   "73cb9445-0695-47a3-87ce-d08ae36b5f3c"
+   "b2260923-9315-40fd-9c6b-44dd811dbe64"
   ]
  },
  {
   "date": "2026-12-26",
   "park": "mk",
-  "title": "Magic Kingdom, visit 3: TRON Lightcycle / Run first",
+  "title": "Magic Kingdom, visit 3: Peter Pan's Flight first",
   "rides": [
-   "5a43d1a7-ad53-4d25-abfe-25625f0da304",
    "86a41273-5f15-4b54-93b6-829f140e5161",
-   "7c5e1e02-3a44-4151-9005-44066d5ba1da",
-   "e8f0b426-7645-4ea3-8b41-b94ae7091a41",
+   "73cb9445-0695-47a3-87ce-d08ae36b5f3c",
    "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48",
+   "e39b831b-7731-49bb-815b-289b4f49a9fd",
+   "e8f0b426-7645-4ea3-8b41-b94ae7091a41",
+   "f5aad2d4-a419-4384-bd9a-42f86385c750",
    "9d4d5229-7142-44b6-b4fb-528920969a2c"
   ],
   "steps": [
    "Leave the hotel at 6:45 am: Bus from Caribbean Beach (about 25 min)",
-   "Lightning Lane Multi Pass: in the Disney app, book Peter Pan's Flight (arrival near 8:21 am), Mickey's PhilharMagic (arrival near 1:01 pm). After riding one, book the next ride marked Lightning Lane below. TRON and Seven Dwarfs Mine Train are not in the pass: standby",
-   "Early Entry 7:39 am. Rides in this order: TRON Lightcycle / Run (about 25 min wait), Peter Pan's Flight (about 44 min wait)",
-   "After lunch, slow down: Mickey's PhilharMagic (about 21 min wait), Monsters, Inc. Laugh Floor, then a show or a rest",
+   "Lightning Lane Multi Pass: in the Disney app, book Tiana's Bayou Adventure (arrival near 1:06 pm). After riding one, book the next ride marked Lightning Lane below. TRON and Seven Dwarfs Mine Train are not in the pass: standby",
+   "Early Entry 7:34 am. Rides in this order: Peter Pan's Flight (about 15 min wait)",
+   "After lunch, slow down: Tiana's Bayou Adventure (about 77 min wait), then a show or a rest",
+   "Evening, before the show: Walt Disney World Railroad - Main Street, U.S.A. (about 18 min wait), Monsters, Inc. Laugh Floor, \"it's a small world\" (about 19 min wait)",
    "Only if there is energy left, a few extra rides: The Barnstormer again (about 41 min wait), Seven Dwarfs Mine Train again (about 49 min wait)",
    "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
    "Happily Ever After at 8:00 pm: be in place about 45 min early"
@@ -875,11 +865,12 @@ const DAYS=[
    "22b78ed9"
   ],
   "at": {
-   "5a43d1a7-ad53-4d25-abfe-25625f0da304": "07:39",
-   "86a41273-5f15-4b54-93b6-829f140e5161": "08:21",
-   "7c5e1e02-3a44-4151-9005-44066d5ba1da": "13:01",
-   "e8f0b426-7645-4ea3-8b41-b94ae7091a41": "13:45",
-   "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48": "15:06",
+   "86a41273-5f15-4b54-93b6-829f140e5161": "07:34",
+   "73cb9445-0695-47a3-87ce-d08ae36b5f3c": "13:06",
+   "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48": "15:12",
+   "e39b831b-7731-49bb-815b-289b4f49a9fd": "16:49",
+   "e8f0b426-7645-4ea3-8b41-b94ae7091a41": "17:35",
+   "f5aad2d4-a419-4384-bd9a-42f86385c750": "18:18",
    "9d4d5229-7142-44b6-b4fb-528920969a2c": "20:53"
   },
   "bonus": [
@@ -891,8 +882,7 @@ const DAYS=[
    "9d4d5229-7142-44b6-b4fb-528920969a2c"
   ],
   "ll": [
-   "86a41273-5f15-4b54-93b6-829f140e5161",
-   "7c5e1e02-3a44-4151-9005-44066d5ba1da"
+   "73cb9445-0695-47a3-87ce-d08ae36b5f3c"
   ]
  },
  {
@@ -907,7 +897,7 @@ const DAYS=[
   ],
   "steps": [
    "Leave about 7:40 am for Early Entry at EPCOT: check out of the hotel first. Bell Services can hold the bags",
-   "Early Entry 8:39 am. Rides in this order: Guardians of the Galaxy: Cosmic Rewind (about 28 min wait), Mission: SPACE again (about 22 min wait), Test Track again, Soarin' Across America again (about 18 min wait)",
+   "Early Entry 8:39 am. Rides in this order: Guardians of the Galaxy: Cosmic Rewind (about 28 min wait), Mission: SPACE again (about 22 min wait), Test Track again, Soarin' Across America again (about 41 min wait)",
    "Leave Disney by 16:30. Check-in closes at 19:45, 60 min before the flight",
    "20:45 VS92 to Heathrow, lands 09:50 on Mon 28 Dec"
   ],
@@ -951,16 +941,18 @@ const DAYS=[
  }
 ];
 const PLAN_META={
-"at": "2026-12-24 12:40",
+"at": "2026-12-24 17:46",
 "from": "2026-12-25",
 "notes": [
 "No day left that fits Slinky Dog Dash. Ride it if you pass by with a short line, or switch a day's park in the app"
 ],
-"nope": [],
+"nope": [
+"273ddb8d"
+],
 "park": {
 "2026-12-23": "none",
 "2026-12-26": "mk",
-"2026-12-24": "mk",
-"2026-12-25": "mk"
+"2026-12-25": "mk",
+"2026-12-24": "mk"
 }
 };

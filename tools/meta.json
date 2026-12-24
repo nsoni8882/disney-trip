@@ -1,14 +1,16 @@
 {
-"at": "2026-12-24 12:40",
+"at": "2026-12-24 17:46",
 "from": "2026-12-25",
 "notes": [
 "No day left that fits Slinky Dog Dash. Ride it if you pass by with a short line, or switch a day's park in the app"
 ],
-"nope": [],
+"nope": [
+"273ddb8d"
+],
 "park": {
 "2026-12-23": "none",
 "2026-12-26": "mk",
-"2026-12-24": "mk",
-"2026-12-25": "mk"
+"2026-12-25": "mk",
+"2026-12-24": "mk"
 }
 }
