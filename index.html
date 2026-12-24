@@ -18,7 +18,7 @@
 <script>/* phones keep index.html for up to 10 min: ask the server for the newest one and reload once if the version stamp changed */
 addEventListener('load', () => fetch(location.pathname, { cache: 'no-store' }).then(r => r.text()).then(t => { const v = (t.match(/app\.js\?v\=(\d+)/) || [])[1]; // "v\=" not "v=", so bumping the stamp never rewrites this line
   if (v && !document.querySelector('script[src*="' + v + '"]')) { if (!sessionStorage.upd) { sessionStorage.upd = 1; location.reload(); } } else sessionStorage.removeItem('upd'); }).catch(() => {}));</script>
-<link rel="stylesheet" href="styles.css?v=202612242246">
+<link rel="stylesheet" href="styles.css?v=202612242345">
 </head>
 <body>
 <header class="top">
@@ -106,9 +106,9 @@ addEventListener('load', () => fetch(location.pathname, { cache: 'no-store' }).t
 </svg>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="config.js?v=202612242246"></script>
-<script src="data.js?v=202612242246"></script>
-<script src="app.js?v=202612242246"></script>
+<script src="config.js?v=202612242345"></script>
+<script src="data.js?v=202612242345"></script>
+<script src="app.js?v=202612242345"></script>
 <script type="module">import './vendor/number-flow/index.js'; customElements.whenDefined('number-flow').then(() => hydrateNums());</script>
 </body>
 </html>
