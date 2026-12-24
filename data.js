@@ -613,7 +613,7 @@ const DAYS=[
   ],
   "steps": [
    "Leave the hotel at 6:45 am: Bus from Caribbean Beach (about 25 min)",
-   "Rain likely around 4:00 pm to 11:00 pm (up to 77%). The plan puts indoor rides then. Bring ponchos",
+   "Rain likely around 4:00 pm to 11:00 pm (up to 82%). The plan puts indoor rides then. Bring ponchos",
    "Early Entry 7:37 am. Rides in this order: Space Mountain, TRON Lightcycle / Run, Seven Dwarfs Mine Train, The Many Adventures of Winnie the Pooh, Peter Pan's Flight, Haunted Mansion, Big Thunder Mountain Railroad, Pirates of the Caribbean, Jingle Cruise, The Barnstormer, Buzz Lightyear's Space Ranger Spin, Tiana's Bayou Adventure",
    "After lunch, slow down: \"it's a small world\", Mickey's PhilharMagic, Tomorrowland Speedway, Tomorrowland Transit Authority PeopleMover, Astro Orbiter, then a show or a rest",
    "Evening, before the show: Monsters, Inc. Laugh Floor, Swiss Family Treehouse, Walt Disney's Enchanted Tiki Room, Country Bear Musical Jamboree",
@@ -636,10 +636,10 @@ const DAYS=[
    ],
    [
     "Snack, about 10am",
-    "Near Jingle Cruise",
+    "Near Pirates of the Caribbean",
     [
-     "a5098eb1",
-     "be2c6511"
+     "be2c6511",
+     "a5098eb1"
     ]
    ],
    [
@@ -682,14 +682,14 @@ const DAYS=[
    "5a43d1a7-ad53-4d25-abfe-25625f0da304": "07:51",
    "9d4d5229-7142-44b6-b4fb-528920969a2c": "08:08",
    "0d94ad60-72f0-4551-83a6-ebaecdd89737": "08:21",
-   "86a41273-5f15-4b54-93b6-829f140e5161": "08:38",
-   "2551a77d-023f-4ab1-9a19-8afec0190f39": "08:56",
-   "de3309ca-97d5-4211-bffe-739fed47e92f": "09:16",
-   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d": "09:36",
-   "796b0a25-c51e-456e-9bb8-50a324e301b3": "10:00",
-   "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48": "10:35",
-   "72c7343a-f7fb-4f66-95df-c91016de7338": "10:59",
-   "73cb9445-0695-47a3-87ce-d08ae36b5f3c": "11:31",
+   "86a41273-5f15-4b54-93b6-829f140e5161": "08:39",
+   "2551a77d-023f-4ab1-9a19-8afec0190f39": "08:57",
+   "de3309ca-97d5-4211-bffe-739fed47e92f": "09:17",
+   "352feb94-e52e-45eb-9c92-e4b44c6b1a9d": "09:37",
+   "796b0a25-c51e-456e-9bb8-50a324e301b3": "10:01",
+   "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48": "10:36",
+   "72c7343a-f7fb-4f66-95df-c91016de7338": "11:00",
+   "73cb9445-0695-47a3-87ce-d08ae36b5f3c": "11:32",
    "f5aad2d4-a419-4384-bd9a-42f86385c750": "13:06",
    "7c5e1e02-3a44-4151-9005-44066d5ba1da": "13:31",
    "f163ddcd-43e1-488d-8276-2381c1db0a39": "14:03",
@@ -698,7 +698,7 @@ const DAYS=[
    "e8f0b426-7645-4ea3-8b41-b94ae7091a41": "16:42",
    "30fe3c64-af71-4c66-a54b-aa61fd7af177": "17:22",
    "6fd1e225-53a0-4a80-a577-4bbc9a471075": "17:52",
-   "0f57cecf-5502-4503-8bc3-ba84d3708ace": "18:20",
+   "0f57cecf-5502-4503-8bc3-ba84d3708ace": "18:21",
    "2ebfb38c-5cb5-4de1-86c0-f7af14188022": "20:54"
   },
   "bonus": [
@@ -942,7 +942,7 @@ const DAYS=[
    "37ae57c5-feaf-4e47-8f27-4b385be200f0": "08:59",
    "5b6475ad-4e9a-4793-b841-501aa382c9c0": "09:15",
    "e3549451-b284-453d-9c31-e3b1207abd79": "09:35",
-   "8f353879-d6ac-4211-9352-4029efb47c18": "10:02"
+   "8f353879-d6ac-4211-9352-4029efb47c18": "10:03"
   },
   "bonus": [],
   "again": [
@@ -954,7 +954,7 @@ const DAYS=[
  }
 ];
 const PLAN_META={
-"at": "2026-12-24 00:55",
+"at": "2026-12-24 03:41",
 "from": "2026-12-24",
 "notes": [
 "No day left that fits Slinky Dog Dash. Ride it if you pass by with a short line, or switch a day's park in the app",
