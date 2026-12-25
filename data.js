@@ -689,20 +689,18 @@ const DAYS=[
   "rides": [
    "86a41273-5f15-4b54-93b6-829f140e5161",
    "e39b831b-7731-49bb-815b-289b4f49a9fd",
-   "b2260923-9315-40fd-9c6b-44dd811dbe64",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c",
    "de3309ca-97d5-4211-bffe-739fed47e92f",
+   "b2260923-9315-40fd-9c6b-44dd811dbe64",
    "e8f0b426-7645-4ea3-8b41-b94ae7091a41",
-   "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48",
-   "f5aad2d4-a419-4384-bd9a-42f86385c750",
+   "9d4d5229-7142-44b6-b4fb-528920969a2c",
    "796b0a25-c51e-456e-9bb8-50a324e301b3"
   ],
   "steps": [
    "Leave the hotel at 6:45 am: Bus from Caribbean Beach (about 25 min)",
-   "From 10:46 am. Rides in this order: Peter Pan's Flight, Walt Disney World Railroad - Main Street, U.S.A.",
+   "From 10:46 am. Rides in this order: Peter Pan's Flight, Walt Disney World Railroad - Main Street, U.S.A., Big Thunder Mountain Railroad",
    "After lunch, slow down: Space Mountain, then a show or a rest",
    "Evening, before the show: Monsters, Inc. Laugh Floor",
-   "Only if there is energy left, a few extra rides: Seven Dwarfs Mine Train again, Big Thunder Mountain Railroad again (about 41 min wait), The Barnstormer again, \"it's a small world\" (about 15 min wait), Jingle Cruise",
+   "Only if there is energy left, a few extra rides: Seven Dwarfs Mine Train again (about 57 min wait), Jingle Cruise",
    "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
    "Happily Ever After at 8:00 pm: be in place about 45 min early",
    "Presents at the hotel first. Christmas Day is the busiest day of the year, so eat early"
@@ -765,25 +763,18 @@ const DAYS=[
   "at": {
    "86a41273-5f15-4b54-93b6-829f140e5161": "10:46",
    "e39b831b-7731-49bb-815b-289b4f49a9fd": "10:52",
+   "de3309ca-97d5-4211-bffe-739fed47e92f": "11:43",
    "b2260923-9315-40fd-9c6b-44dd811dbe64": "12:38",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c": "15:06",
-   "de3309ca-97d5-4211-bffe-739fed47e92f": "15:33",
-   "e8f0b426-7645-4ea3-8b41-b94ae7091a41": "16:45",
-   "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48": "21:01",
-   "f5aad2d4-a419-4384-bd9a-42f86385c750": "21:28",
-   "796b0a25-c51e-456e-9bb8-50a324e301b3": "22:03"
+   "e8f0b426-7645-4ea3-8b41-b94ae7091a41": "16:11",
+   "9d4d5229-7142-44b6-b4fb-528920969a2c": "20:55",
+   "796b0a25-c51e-456e-9bb8-50a324e301b3": "22:08"
   },
   "bonus": [
    "796b0a25-c51e-456e-9bb8-50a324e301b3",
-   "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c",
-   "de3309ca-97d5-4211-bffe-739fed47e92f",
-   "f5aad2d4-a419-4384-bd9a-42f86385c750"
+   "9d4d5229-7142-44b6-b4fb-528920969a2c"
   ],
   "again": [
-   "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c",
-   "de3309ca-97d5-4211-bffe-739fed47e92f"
+   "9d4d5229-7142-44b6-b4fb-528920969a2c"
   ],
   "ll": []
  },
@@ -795,7 +786,6 @@ const DAYS=[
    "5a43d1a7-ad53-4d25-abfe-25625f0da304",
    "30fe3c64-af71-4c66-a54b-aa61fd7af177",
    "de3309ca-97d5-4211-bffe-739fed47e92f",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c",
    "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48",
    "b2260923-9315-40fd-9c6b-44dd811dbe64"
   ],
@@ -803,7 +793,7 @@ const DAYS=[
    "Leave the hotel at 6:45 am: Bus from Caribbean Beach (about 25 min)",
    "Early Entry 7:39 am. Rides in this order: TRON Lightcycle / Run (about 29 min wait)",
    "After lunch, slow down: Swiss Family Treehouse, then a show or a rest",
-   "Only if there is energy left, a few extra rides: Big Thunder Mountain Railroad again (about 46 min wait), Seven Dwarfs Mine Train again, The Barnstormer again, Space Mountain again (about 55 min wait)",
+   "Only if there is energy left, a few extra rides: Big Thunder Mountain Railroad again (about 47 min wait), The Barnstormer again, Space Mountain again (about 58 min wait)",
    "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
    "Happily Ever After at 8:00 pm: be in place about 45 min early"
   ],
@@ -866,19 +856,16 @@ const DAYS=[
    "5a43d1a7-ad53-4d25-abfe-25625f0da304": "07:39",
    "30fe3c64-af71-4c66-a54b-aa61fd7af177": "13:12",
    "de3309ca-97d5-4211-bffe-739fed47e92f": "15:05",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c": "16:07",
-   "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48": "20:53",
-   "b2260923-9315-40fd-9c6b-44dd811dbe64": "21:18"
+   "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48": "21:01",
+   "b2260923-9315-40fd-9c6b-44dd811dbe64": "21:26"
   },
   "bonus": [
    "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c",
    "b2260923-9315-40fd-9c6b-44dd811dbe64",
    "de3309ca-97d5-4211-bffe-739fed47e92f"
   ],
   "again": [
    "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c",
    "b2260923-9315-40fd-9c6b-44dd811dbe64",
    "de3309ca-97d5-4211-bffe-739fed47e92f"
   ],
@@ -896,7 +883,7 @@ const DAYS=[
   ],
   "steps": [
    "Leave about 7:40 am for Early Entry at EPCOT: check out of the hotel first. Bell Services can hold the bags",
-   "Early Entry 8:39 am. Rides in this order: Guardians of the Galaxy: Cosmic Rewind (about 43 min wait), Mission: SPACE again, Test Track again, Soarin' Across America again (about 71 min wait)",
+   "Early Entry 8:39 am. Rides in this order: Guardians of the Galaxy: Cosmic Rewind (about 43 min wait), Mission: SPACE again (about 25 min wait), Test Track again, Soarin' Across America again (about 61 min wait)",
    "Leave Disney by 16:30. Check-in closes at 19:45, 60 min before the flight",
    "20:45 VS92 to Heathrow, lands 09:50 on Mon 28 Dec"
   ],
@@ -927,8 +914,8 @@ const DAYS=[
   "at": {
    "e3549451-b284-453d-9c31-e3b1207abd79": "08:39",
    "5b6475ad-4e9a-4793-b841-501aa382c9c0": "09:32",
-   "37ae57c5-feaf-4e47-8f27-4b385be200f0": "09:53",
-   "81b15dfd-cf6a-466f-be59-3dd65d2a2807": "10:23"
+   "37ae57c5-feaf-4e47-8f27-4b385be200f0": "10:08",
+   "81b15dfd-cf6a-466f-be59-3dd65d2a2807": "10:38"
   },
   "bonus": [],
   "again": [
@@ -940,7 +927,7 @@ const DAYS=[
  }
 ];
 const PLAN_META={
-"at": "2026-12-25 12:39",
+"at": "2026-12-25 17:46",
 "from": "2026-12-26",
 "notes": [
 "No day left that fits Tiana's Bayou Adventure, Slinky Dog Dash. Ride it if you pass by with a short line, or switch a day's park in the app"
