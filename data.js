@@ -779,16 +779,23 @@ const DAYS=[
   "title": "Magic Kingdom, visit 3: TRON Lightcycle / Run first",
   "rides": [
    "5a43d1a7-ad53-4d25-abfe-25625f0da304",
-   "30fe3c64-af71-4c66-a54b-aa61fd7af177",
+   "f5aad2d4-a419-4384-bd9a-42f86385c750",
+   "796b0a25-c51e-456e-9bb8-50a324e301b3",
+   "73cb9445-0695-47a3-87ce-d08ae36b5f3c",
    "de3309ca-97d5-4211-bffe-739fed47e92f",
+   "9d4d5229-7142-44b6-b4fb-528920969a2c",
    "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48",
-   "b2260923-9315-40fd-9c6b-44dd811dbe64"
+   "b2260923-9315-40fd-9c6b-44dd811dbe64",
+   "0f57cecf-5502-4503-8bc3-ba84d3708ace",
+   "30fe3c64-af71-4c66-a54b-aa61fd7af177",
+   "2ebfb38c-5cb5-4de1-86c0-f7af14188022"
   ],
   "steps": [
    "Leave the hotel at 6:45 am: Bus from Caribbean Beach (about 25 min)",
-   "Early Entry 7:39 am. Rides in this order: TRON Lightcycle / Run (about 29 min wait)",
-   "After lunch, slow down: Swiss Family Treehouse, then a show or a rest",
-   "Only if there is energy left, a few extra rides: Big Thunder Mountain Railroad again (about 35 min wait), The Barnstormer again, Space Mountain again (about 58 min wait)",
+   "Early Entry 7:39 am. Rides in this order: TRON Lightcycle / Run",
+   "After lunch, slow down: \"it's a small world\", Jingle Cruise, Tiana's Bayou Adventure, then a show or a rest",
+   "Evening, before the show: Country Bear Musical Jamboree, Swiss Family Treehouse",
+   "Only if there is energy left, a few extra rides: Big Thunder Mountain Railroad again, Seven Dwarfs Mine Train again, The Barnstormer again, Space Mountain again, The Hall of Presidents",
    "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
    "Happily Ever After at 8:00 pm: be in place about 45 min early"
   ],
@@ -849,18 +856,27 @@ const DAYS=[
   ],
   "at": {
    "5a43d1a7-ad53-4d25-abfe-25625f0da304": "07:39",
-   "30fe3c64-af71-4c66-a54b-aa61fd7af177": "13:12",
-   "de3309ca-97d5-4211-bffe-739fed47e92f": "15:05",
-   "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48": "21:01",
-   "b2260923-9315-40fd-9c6b-44dd811dbe64": "21:26"
+   "f5aad2d4-a419-4384-bd9a-42f86385c750": "13:10",
+   "796b0a25-c51e-456e-9bb8-50a324e301b3": "13:41",
+   "73cb9445-0695-47a3-87ce-d08ae36b5f3c": "14:09",
+   "de3309ca-97d5-4211-bffe-739fed47e92f": "15:02",
+   "9d4d5229-7142-44b6-b4fb-528920969a2c": "15:28",
+   "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48": "15:48",
+   "b2260923-9315-40fd-9c6b-44dd811dbe64": "16:09",
+   "0f57cecf-5502-4503-8bc3-ba84d3708ace": "16:43",
+   "30fe3c64-af71-4c66-a54b-aa61fd7af177": "17:15",
+   "2ebfb38c-5cb5-4de1-86c0-f7af14188022": "20:59"
   },
   "bonus": [
+   "2ebfb38c-5cb5-4de1-86c0-f7af14188022",
    "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48",
+   "9d4d5229-7142-44b6-b4fb-528920969a2c",
    "b2260923-9315-40fd-9c6b-44dd811dbe64",
    "de3309ca-97d5-4211-bffe-739fed47e92f"
   ],
   "again": [
    "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48",
+   "9d4d5229-7142-44b6-b4fb-528920969a2c",
    "b2260923-9315-40fd-9c6b-44dd811dbe64",
    "de3309ca-97d5-4211-bffe-739fed47e92f"
   ],
@@ -911,8 +927,8 @@ const DAYS=[
    "81b15dfd-cf6a-466f-be59-3dd65d2a2807": "08:36",
    "37ae57c5-feaf-4e47-8f27-4b385be200f0": "08:59",
    "5b6475ad-4e9a-4793-b841-501aa382c9c0": "09:15",
-   "e3549451-b284-453d-9c31-e3b1207abd79": "09:35",
-   "8f353879-d6ac-4211-9352-4029efb47c18": "10:03"
+   "e3549451-b284-453d-9c31-e3b1207abd79": "09:34",
+   "8f353879-d6ac-4211-9352-4029efb47c18": "10:02"
   },
   "bonus": [],
   "again": [
@@ -924,18 +940,18 @@ const DAYS=[
  }
 ];
 const PLAN_META={
-"at": "2026-12-25 21:55",
+"at": "2026-12-26 00:42",
 "from": "2026-12-26",
 "notes": [
-"No day left that fits Tiana's Bayou Adventure, Slinky Dog Dash. Ride it if you pass by with a short line, or switch a day's park in the app"
+"No day left that fits Slinky Dog Dash. Ride it if you pass by with a short line, or switch a day's park in the app"
 ],
 "nope": [
 "273ddb8d"
 ],
 "park": {
 "2026-12-23": "none",
-"2026-12-26": "mk",
 "2026-12-24": "mk",
-"2026-12-25": "mk"
+"2026-12-25": "mk",
+"2026-12-26": "mk"
 }
 };

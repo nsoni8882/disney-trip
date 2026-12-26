@@ -667,16 +667,23 @@
   "title": "Magic Kingdom, visit 3: TRON Lightcycle / Run first",
   "rides": [
    "5a43d1a7",
-   "30fe3c64",
+   "f5aad2d4",
+   "796b0a25",
+   "73cb9445",
    "de3309ca",
+   "9d4d5229",
    "924a3b2c",
-   "b2260923"
+   "b2260923",
+   "0f57cecf",
+   "30fe3c64",
+   "2ebfb38c"
   ],
   "steps": [
    "Leave the hotel at 6:45 am: Bus from Caribbean Beach (about 25 min)",
-   "Early Entry 7:39 am. Rides in this order: TRON Lightcycle / Run (about 29 min wait)",
-   "After lunch, slow down: Swiss Family Treehouse, then a show or a rest",
-   "Only if there is energy left, a few extra rides: Big Thunder Mountain Railroad again (about 35 min wait), The Barnstormer again, Space Mountain again (about 58 min wait)",
+   "Early Entry 7:39 am. Rides in this order: TRON Lightcycle / Run",
+   "After lunch, slow down: \"it's a small world\", Jingle Cruise, Tiana's Bayou Adventure, then a show or a rest",
+   "Evening, before the show: Country Bear Musical Jamboree, Swiss Family Treehouse",
+   "Only if there is energy left, a few extra rides: Big Thunder Mountain Railroad again, Seven Dwarfs Mine Train again, The Barnstormer again, Space Mountain again, The Hall of Presidents",
    "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
    "Happily Ever After at 8:00 pm: be in place about 45 min early"
   ],
@@ -737,18 +744,27 @@
   ],
   "at": {
    "5a43d1a7": "07:39",
-   "30fe3c64": "13:12",
-   "de3309ca": "15:05",
-   "924a3b2c": "21:01",
-   "b2260923": "21:26"
+   "f5aad2d4": "13:10",
+   "796b0a25": "13:41",
+   "73cb9445": "14:09",
+   "de3309ca": "15:02",
+   "9d4d5229": "15:28",
+   "924a3b2c": "15:48",
+   "b2260923": "16:09",
+   "0f57cecf": "16:43",
+   "30fe3c64": "17:15",
+   "2ebfb38c": "20:59"
   },
   "bonus": [
+   "2ebfb38c",
    "924a3b2c",
+   "9d4d5229",
    "b2260923",
    "de3309ca"
   ],
   "again": [
    "924a3b2c",
+   "9d4d5229",
    "b2260923",
    "de3309ca"
   ],
@@ -799,8 +815,8 @@
    "81b15dfd": "08:36",
    "37ae57c5": "08:59",
    "5b6475ad": "09:15",
-   "e3549451": "09:35",
-   "8f353879": "10:03"
+   "e3549451": "09:34",
+   "8f353879": "10:02"
   },
   "bonus": [],
   "again": [
