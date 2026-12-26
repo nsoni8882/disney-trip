@@ -861,10 +861,10 @@ const DAYS=[
    "73cb9445-0695-47a3-87ce-d08ae36b5f3c": "14:09",
    "de3309ca-97d5-4211-bffe-739fed47e92f": "15:02",
    "9d4d5229-7142-44b6-b4fb-528920969a2c": "15:28",
-   "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48": "15:48",
+   "924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48": "15:49",
    "b2260923-9315-40fd-9c6b-44dd811dbe64": "16:09",
    "0f57cecf-5502-4503-8bc3-ba84d3708ace": "16:43",
-   "30fe3c64-af71-4c66-a54b-aa61fd7af177": "17:15",
+   "30fe3c64-af71-4c66-a54b-aa61fd7af177": "17:16",
    "2ebfb38c-5cb5-4de1-86c0-f7af14188022": "20:59"
   },
   "bonus": [
@@ -940,7 +940,7 @@ const DAYS=[
  }
 ];
 const PLAN_META={
-"at": "2026-12-26 00:42",
+"at": "2026-12-26 03:30",
 "from": "2026-12-26",
 "notes": [
 "No day left that fits Slinky Dog Dash. Ride it if you pass by with a short line, or switch a day's park in the app"
@@ -950,8 +950,8 @@ const PLAN_META={
 ],
 "park": {
 "2026-12-23": "none",
-"2026-12-24": "mk",
 "2026-12-25": "mk",
-"2026-12-26": "mk"
+"2026-12-26": "mk",
+"2026-12-24": "mk"
 }
 };
