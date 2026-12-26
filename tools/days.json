@@ -580,7 +580,6 @@
    "de3309ca",
    "b2260923",
    "e8f0b426",
-   "9d4d5229",
    "796b0a25"
   ],
   "steps": [
@@ -588,7 +587,7 @@
    "From 10:46 am. Rides in this order: Peter Pan's Flight, Walt Disney World Railroad - Main Street, U.S.A., Big Thunder Mountain Railroad",
    "After lunch, slow down: Space Mountain, then a show or a rest",
    "Evening, before the show: Monsters, Inc. Laugh Floor",
-   "Only if there is energy left, a few extra rides: Seven Dwarfs Mine Train again (about 57 min wait), Jingle Cruise",
+   "Only if there is energy left, a few extra rides: Jingle Cruise",
    "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
    "Happily Ever After at 8:00 pm: be in place about 45 min early",
    "Presents at the hotel first. Christmas Day is the busiest day of the year, so eat early"
@@ -654,16 +653,12 @@
    "de3309ca": "11:43",
    "b2260923": "12:38",
    "e8f0b426": "16:11",
-   "9d4d5229": "20:55",
-   "796b0a25": "22:08"
+   "796b0a25": "22:01"
   },
   "bonus": [
-   "796b0a25",
-   "9d4d5229"
+   "796b0a25"
   ],
-  "again": [
-   "9d4d5229"
-  ],
+  "again": [],
   "ll": []
  },
  {
@@ -681,7 +676,7 @@
    "Leave the hotel at 6:45 am: Bus from Caribbean Beach (about 25 min)",
    "Early Entry 7:39 am. Rides in this order: TRON Lightcycle / Run (about 29 min wait)",
    "After lunch, slow down: Swiss Family Treehouse, then a show or a rest",
-   "Only if there is energy left, a few extra rides: Big Thunder Mountain Railroad again (about 47 min wait), The Barnstormer again, Space Mountain again (about 58 min wait)",
+   "Only if there is energy left, a few extra rides: Big Thunder Mountain Railroad again (about 35 min wait), The Barnstormer again, Space Mountain again (about 58 min wait)",
    "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
    "Happily Ever After at 8:00 pm: be in place about 45 min early"
   ],
@@ -762,16 +757,17 @@
  {
   "date": "2026-12-27",
   "park": "ep",
-  "title": "EPCOT, visit 3: Guardians of the Galaxy: Cosmic Rewind first",
+  "title": "EPCOT, visit 3: Soarin' Across America first",
   "rides": [
-   "e3549451",
-   "5b6475ad",
+   "81b15dfd",
    "37ae57c5",
-   "81b15dfd"
+   "5b6475ad",
+   "e3549451",
+   "8f353879"
   ],
   "steps": [
    "Leave about 7:40 am for Early Entry at EPCOT: check out of the hotel first. Bell Services can hold the bags",
-   "Early Entry 8:39 am. Rides in this order: Guardians of the Galaxy: Cosmic Rewind (about 43 min wait), Mission: SPACE again (about 25 min wait), Test Track again, Soarin' Across America again (about 61 min wait)",
+   "Early Entry 8:36 am. Rides in this order: Soarin' Across America again, Test Track again, Mission: SPACE again, Guardians of the Galaxy: Cosmic Rewind, Living with the Land – Glimmering Greenhouses",
    "Leave Disney by 16:30. Check-in closes at 19:45, 60 min before the flight",
    "20:45 VS92 to Heathrow, lands 09:50 on Mon 28 Dec"
   ],
@@ -800,10 +796,11 @@
   ],
   "shows": [],
   "at": {
-   "e3549451": "08:39",
-   "5b6475ad": "09:32",
-   "37ae57c5": "10:08",
-   "81b15dfd": "10:38"
+   "81b15dfd": "08:36",
+   "37ae57c5": "08:59",
+   "5b6475ad": "09:15",
+   "e3549451": "09:35",
+   "8f353879": "10:03"
   },
   "bonus": [],
   "again": [

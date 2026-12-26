@@ -1,4 +1,4 @@
-// Generated from api.themeparks.wiki on 25 Dec 2026 by tools/gen.py, rebuilt each morning by .github/workflows/replan.yml. h = min height in inches, t = thrill 1-3, k = kid priority 1-5
+// Generated from api.themeparks.wiki on 26 Dec 2026 by tools/gen.py, rebuilt each morning by .github/workflows/replan.yml. h = min height in inches, t = thrill 1-3, k = kid priority 1-5
 const SHOWPIC=[["Dapper Dans", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/dapper-dans/DapperDans-16x9.jpg"], ["Casey's Corner", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/dam/wdpro-assets/parks-and-tickets/entertainment/magic-kingdom/caseys-corner-pianist/caseys-corner-pianist-00.jpg"], ["Ariel at Her Grotto", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/dam/wdpro-assets/parks-and-tickets/entertainment/character-experience/magic-kingdom/character-meet-ariel-grotto-fantasyland/meet-ariel-character-grotto-16x9.jpg"], ["Daring Disney Pals", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/dam/wdpro-assets/parks-and-tickets/entertainment/character-experience/magic-kingdom/character-meet-minnie-daisy-donald-goofy/character-meet-and-greet-minnie-daisy-petes-silly-slideshow-00.jpg"], ["Dashing Disney Pals", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/dam/wdpro-assets/parks-and-tickets/entertainment/character-experience/magic-kingdom/character-meet-goofy-donald/character-meet-and-greet-goofy-donald-petes-silly-slideshow-00.jpg"], ["Cinderella and Princess Tiana", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/meet/Cinderella_Tiana_PFTH_2026-16x9.jpg"], ["Princess Fairytale Hall", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/meet/PFTH_Marquee-16x9.jpg"], ["Santa Claus in Storybook", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/events/mickeys-very-merry-christmas-party/MK16-MMMC1105-398-Edit_1-16x9.jpg"], ["Mickey at Town Square", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/meet-greet/Meet-Mickey-at-Town-Square-16x9.jpg"], ["Flag Retreat", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/attractions/cinderella-castle/0506ZK_0106MS-16x9.jpg"], ["Pluto", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/meet-greet/Pluto_02-16x9.jpg"], ["Anna and Elsa", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/meet-greet/Anna-and-Elsa-New-Look-02-full-outside-16x9.jpg"], ["JAMMitors", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/jammin-gardeners/2025_JAMMitors_MDX_Final-16x9.jpg"], ["Rose & Crown", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/dining/rose-crown/2022_Rose_Crown_Kelly_Richards_MDX_FINAL-16x9.jpg"], ["Matsuriza|Daruma", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/dam/wdpro-assets/parks-and-tickets/entertainment/epcot/matsuriza/matsuriza-00.jpg"], ["Voices of Liberty", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/voices-of-liberty/VoicesofLiberty-Amy-011725-8-16x9.jpg"], ["Canad", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/events/holiday/entertainment/2019-Canadian-Holiday-Voyageurs-16x9.jpg"], ["Legendary Warrior", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/dam/wdpro-assets/parks-and-tickets/entertainment/character-experience/epcot/character-meet-mulan/character-meet-mulan-02.jpg"], ["Figment", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/imageworks/Figment-16x9.jpg"], ["Princess Aurora", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/dam/wdpro-assets/parks-and-tickets/entertainment/character-experience/epcot/character-meet-aurora-france/character-meet-aurora-france-00.jpg"], ["Three Caballeros", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/dam/wdpro-assets/parks-and-tickets/entertainment/character-experience/epcot/character-meet-donald-duck-mexico/character-meet-donald-duck-mexico-00.jpg"], ["Mexico|Mariachi|Encanto", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/attractions/gran-fiesta-tour/240824WS-_5880-1-1-16x9.jpg"], ["Acrobatico", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/live-performances/2025-Acrobatico-Final-MDX.jpg"], ["Joy at Pixar", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/events/summer/2024-activations-announcement/Joy_at_Pixar_Plaza-16x9.jpg"], ["Clubhouse", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/disney-jr-mickey-mouse-clubhouse-live/Clubhouse-Live-8-L-16x9.jpg"], ["Olaf", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/dam/wdpro-assets/parks-and-tickets/entertainment/character-experience/hollywood-studios/character-meet-olaf-frozen/character-meet-olaf-frozen-03.jpg"], ["First Order", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/mdx/tiles/First-Order-Searches-for-the-Resistance-Media-16x9.jpg"], ["Villains", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/disney-villains-unfairly-ever/0616ZL_4209OK_mm_R2-16x9.jpg"], ["Edna", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/campaign/pixar/DHS19-Edna0117-1031-16x9.jpg"], ["Record Setters", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/live-performances/Record-Setters-final-16x9.jpg"], ["Movie Magic", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/dam/wdpro-assets/parks-and-tickets/entertainment/hollywood-studios/disney-movie-magic/new-disney-movie-magic-chinese-theater-16x9.jpg"], ["Wonderful World of Animation", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/dam/disney-world/entertainment/hollywood-studios/wonderful-world-of-animation/wonderful-world-of-animation-16x9_1.jpg"], ["Green Army", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/dam/disney-world/entertainment/hollywood-studios/green-army-drum-corps/green-army-men-drum-corps-16x9.jpg"], ["Hollygroove", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/live-performances/Hollygroove-Swingin-final-16x9.jpg"], ["Walt Disney Presents", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/attractions/walt-disney-presents/240824WS-_4269-1-16x9.jpg"], ["Toys in Toy Story", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/events/holiday/entertainment/toystory-holiday-16x9.jpg"], ["Adventurers Outpost", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/meet-greet/MM-AO-Updated-Feb-2026-16x9.jpg"], ["Viva Gaia", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/performers/Viva-Gaia-16x9.jpg"], ["Burudika", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/dam/wdpro-assets/parks-and-tickets/entertainment/animal-kingdom/burudika/burudika-03.jpg"], ["Winged Encounters", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/dam/wdpro-assets/parks-and-tickets/entertainment/animal-kingdom/winged-encounters/wdw-kingdom-flight-00.jpg"], ["Feathered Friends", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/attractions/feathered-friends-in-flight/DSC_1721_Hero-16x9.jpg"], ["Tam Tam", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/dam/wdpro-assets/gallery/entertainment/animal-kingdom/tam-tam-congo/tam-tam-congo-gallery01.jpg"], ["Eco-Rhythmics", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/live-performances/Eco-Rythmics-Updated-Feb-2026-1x1.jpg"], ["Moana", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/entertainment/meet-greet/Moana-at-DAK-16x9.jpg"], ["Zoogether", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/attractions/zootopia-better-zoogether/DAK-Zootopia-Nick-Judy-11.12.25-19-1-16x9.jpg"], ["Santa|Christmas|Hanukkah|Holiday|Noel|P\u00e8re", "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/events/holiday/entertainment/1215ZP_6505MS_JRoh-16x9.jpg"]];
 const PARKPIC={"mk": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/attractions/cinderella-castle/0506ZK_0106MS-16x9.jpg", "ep": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/attractions/spaceship-earth/Spaceship-Earth-16x9.jpg", "hs": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/attractions/fantasmic/1024ZO_3792AFN_xak-16x9.jpg", "ak": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/900/506/75/vision-dam/digital/parks-platform/parks-global-assets/disney-world/attractions/tree-of-life/0926ZP_2586DR_xak-16x9.jpg"};
 const PARKS={
@@ -692,7 +692,6 @@ const DAYS=[
    "de3309ca-97d5-4211-bffe-739fed47e92f",
    "b2260923-9315-40fd-9c6b-44dd811dbe64",
    "e8f0b426-7645-4ea3-8b41-b94ae7091a41",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c",
    "796b0a25-c51e-456e-9bb8-50a324e301b3"
   ],
   "steps": [
@@ -700,7 +699,7 @@ const DAYS=[
    "From 10:46 am. Rides in this order: Peter Pan's Flight, Walt Disney World Railroad - Main Street, U.S.A., Big Thunder Mountain Railroad",
    "After lunch, slow down: Space Mountain, then a show or a rest",
    "Evening, before the show: Monsters, Inc. Laugh Floor",
-   "Only if there is energy left, a few extra rides: Seven Dwarfs Mine Train again (about 57 min wait), Jingle Cruise",
+   "Only if there is energy left, a few extra rides: Jingle Cruise",
    "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
    "Happily Ever After at 8:00 pm: be in place about 45 min early",
    "Presents at the hotel first. Christmas Day is the busiest day of the year, so eat early"
@@ -766,16 +765,12 @@ const DAYS=[
    "de3309ca-97d5-4211-bffe-739fed47e92f": "11:43",
    "b2260923-9315-40fd-9c6b-44dd811dbe64": "12:38",
    "e8f0b426-7645-4ea3-8b41-b94ae7091a41": "16:11",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c": "20:55",
-   "796b0a25-c51e-456e-9bb8-50a324e301b3": "22:08"
+   "796b0a25-c51e-456e-9bb8-50a324e301b3": "22:01"
   },
   "bonus": [
-   "796b0a25-c51e-456e-9bb8-50a324e301b3",
-   "9d4d5229-7142-44b6-b4fb-528920969a2c"
+   "796b0a25-c51e-456e-9bb8-50a324e301b3"
   ],
-  "again": [
-   "9d4d5229-7142-44b6-b4fb-528920969a2c"
-  ],
+  "again": [],
   "ll": []
  },
  {
@@ -793,7 +788,7 @@ const DAYS=[
    "Leave the hotel at 6:45 am: Bus from Caribbean Beach (about 25 min)",
    "Early Entry 7:39 am. Rides in this order: TRON Lightcycle / Run (about 29 min wait)",
    "After lunch, slow down: Swiss Family Treehouse, then a show or a rest",
-   "Only if there is energy left, a few extra rides: Big Thunder Mountain Railroad again (about 47 min wait), The Barnstormer again, Space Mountain again (about 58 min wait)",
+   "Only if there is energy left, a few extra rides: Big Thunder Mountain Railroad again (about 35 min wait), The Barnstormer again, Space Mountain again (about 58 min wait)",
    "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
    "Happily Ever After at 8:00 pm: be in place about 45 min early"
   ],
@@ -874,16 +869,17 @@ const DAYS=[
  {
   "date": "2026-12-27",
   "park": "ep",
-  "title": "EPCOT, visit 3: Guardians of the Galaxy: Cosmic Rewind first",
+  "title": "EPCOT, visit 3: Soarin' Across America first",
   "rides": [
-   "e3549451-b284-453d-9c31-e3b1207abd79",
-   "5b6475ad-4e9a-4793-b841-501aa382c9c0",
+   "81b15dfd-cf6a-466f-be59-3dd65d2a2807",
    "37ae57c5-feaf-4e47-8f27-4b385be200f0",
-   "81b15dfd-cf6a-466f-be59-3dd65d2a2807"
+   "5b6475ad-4e9a-4793-b841-501aa382c9c0",
+   "e3549451-b284-453d-9c31-e3b1207abd79",
+   "8f353879-d6ac-4211-9352-4029efb47c18"
   ],
   "steps": [
    "Leave about 7:40 am for Early Entry at EPCOT: check out of the hotel first. Bell Services can hold the bags",
-   "Early Entry 8:39 am. Rides in this order: Guardians of the Galaxy: Cosmic Rewind (about 43 min wait), Mission: SPACE again (about 25 min wait), Test Track again, Soarin' Across America again (about 61 min wait)",
+   "Early Entry 8:36 am. Rides in this order: Soarin' Across America again, Test Track again, Mission: SPACE again, Guardians of the Galaxy: Cosmic Rewind, Living with the Land – Glimmering Greenhouses",
    "Leave Disney by 16:30. Check-in closes at 19:45, 60 min before the flight",
    "20:45 VS92 to Heathrow, lands 09:50 on Mon 28 Dec"
   ],
@@ -912,10 +908,11 @@ const DAYS=[
   ],
   "shows": [],
   "at": {
-   "e3549451-b284-453d-9c31-e3b1207abd79": "08:39",
-   "5b6475ad-4e9a-4793-b841-501aa382c9c0": "09:32",
-   "37ae57c5-feaf-4e47-8f27-4b385be200f0": "10:08",
-   "81b15dfd-cf6a-466f-be59-3dd65d2a2807": "10:38"
+   "81b15dfd-cf6a-466f-be59-3dd65d2a2807": "08:36",
+   "37ae57c5-feaf-4e47-8f27-4b385be200f0": "08:59",
+   "5b6475ad-4e9a-4793-b841-501aa382c9c0": "09:15",
+   "e3549451-b284-453d-9c31-e3b1207abd79": "09:35",
+   "8f353879-d6ac-4211-9352-4029efb47c18": "10:03"
   },
   "bonus": [],
   "again": [
@@ -927,7 +924,7 @@ const DAYS=[
  }
 ];
 const PLAN_META={
-"at": "2026-12-25 17:46",
+"at": "2026-12-25 21:55",
 "from": "2026-12-26",
 "notes": [
 "No day left that fits Tiana's Bayou Adventure, Slinky Dog Dash. Ride it if you pass by with a short line, or switch a day's park in the app"
@@ -937,8 +934,8 @@ const PLAN_META={
 ],
 "park": {
 "2026-12-23": "none",
-"2026-12-25": "mk",
+"2026-12-26": "mk",
 "2026-12-24": "mk",
-"2026-12-26": "mk"
+"2026-12-25": "mk"
 }
 };
