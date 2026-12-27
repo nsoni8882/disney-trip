@@ -759,13 +759,15 @@
   "park": "ep",
   "title": "EPCOT, visit 3: Guardians of the Galaxy: Cosmic Rewind first",
   "rides": [
-   "e3549451",
+   "81b15dfd",
+   "37ae57c5",
    "5b6475ad",
-   "81b15dfd"
+   "e3549451",
+   "8f353879"
   ],
   "steps": [
    "Leave about 7:40 am for Early Entry at EPCOT: check out of the hotel first. Bell Services can hold the bags",
-   "Early Entry 8:39 am. Rides in this order: Guardians of the Galaxy: Cosmic Rewind again (about 43 min wait), Mission: SPACE again (about 25 min wait), Soarin' Across America again (about 36 min wait)",
+   "Early Entry 8:36 am. Rides in this order: Soarin' Across America again, Test Track again, Mission: SPACE again, Guardians of the Galaxy: Cosmic Rewind again, Living with the Land – Glimmering Greenhouses",
    "Leave Disney by 16:30. Check-in closes at 19:45, 60 min before the flight",
    "20:45 VS92 to Heathrow, lands 09:50 on Mon 28 Dec"
   ],
@@ -794,12 +796,15 @@
   ],
   "shows": [],
   "at": {
-   "e3549451": "08:39",
-   "5b6475ad": "09:32",
-   "81b15dfd": "10:15"
+   "81b15dfd": "08:36",
+   "37ae57c5": "08:59",
+   "5b6475ad": "09:15",
+   "e3549451": "09:35",
+   "8f353879": "10:04"
   },
   "bonus": [],
   "again": [
+   "37ae57c5",
    "5b6475ad",
    "81b15dfd",
    "e3549451"
