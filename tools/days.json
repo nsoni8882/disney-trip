@@ -668,20 +668,15 @@
   "rides": [
    "5a43d1a7",
    "73cb9445",
-   "0f57cecf",
-   "30fe3c64",
-   "f5aad2d4",
    "de3309ca",
    "924a3b2c",
    "b2260923"
   ],
   "steps": [
    "Leave the hotel at 6:45 am: Bus from Caribbean Beach (about 25 min)",
-   "Lightning Lane Multi Pass: in the Disney app, book \"it's a small world\" (arrival near 5:57 pm). After riding one, book the next ride marked Lightning Lane below. TRON and Seven Dwarfs Mine Train are not in the pass: standby",
    "From 10:57 am. Rides in this order: TRON Lightcycle / Run",
    "After lunch, slow down: Tiana's Bayou Adventure, then a show or a rest",
-   "Evening, before the show: Country Bear Musical Jamboree, Swiss Family Treehouse, \"it's a small world\" (about 22 min wait)",
-   "Only if there is energy left, a few extra rides: Big Thunder Mountain Railroad again (about 17 min wait), The Barnstormer again, Space Mountain again (about 38 min wait)",
+   "Only if there is energy left, a few extra rides: Big Thunder Mountain Railroad again, The Barnstormer again, Space Mountain again (about 40 min wait)",
    "A rest or snack from about 3pm to 4:40pm. Only go back to the hotel if someone needs a proper break",
    "Happily Ever After at 8:00 pm: be in place about 45 min early"
   ],
@@ -743,12 +738,9 @@
   "at": {
    "5a43d1a7": "10:57",
    "73cb9445": "14:14",
-   "0f57cecf": "16:43",
-   "30fe3c64": "17:21",
-   "f5aad2d4": "17:57",
-   "de3309ca": "20:55",
-   "924a3b2c": "21:31",
-   "b2260923": "21:48"
+   "de3309ca": "20:52",
+   "924a3b2c": "21:20",
+   "b2260923": "21:38"
   },
   "bonus": [
    "924a3b2c",
@@ -760,9 +752,7 @@
    "b2260923",
    "de3309ca"
   ],
-  "ll": [
-   "f5aad2d4"
-  ]
+  "ll": []
  },
  {
   "date": "2026-12-27",
@@ -771,12 +761,11 @@
   "rides": [
    "e3549451",
    "5b6475ad",
-   "37ae57c5",
    "81b15dfd"
   ],
   "steps": [
    "Leave about 7:40 am for Early Entry at EPCOT: check out of the hotel first. Bell Services can hold the bags",
-   "Early Entry 8:39 am. Rides in this order: Guardians of the Galaxy: Cosmic Rewind again (about 43 min wait), Mission: SPACE again (about 25 min wait), Test Track again, Soarin' Across America again (about 49 min wait)",
+   "Early Entry 8:39 am. Rides in this order: Guardians of the Galaxy: Cosmic Rewind again (about 43 min wait), Mission: SPACE again (about 25 min wait), Soarin' Across America again (about 36 min wait)",
    "Leave Disney by 16:30. Check-in closes at 19:45, 60 min before the flight",
    "20:45 VS92 to Heathrow, lands 09:50 on Mon 28 Dec"
   ],
@@ -807,12 +796,10 @@
   "at": {
    "e3549451": "08:39",
    "5b6475ad": "09:32",
-   "37ae57c5": "10:08",
-   "81b15dfd": "10:38"
+   "81b15dfd": "10:15"
   },
   "bonus": [],
   "again": [
-   "37ae57c5",
    "5b6475ad",
    "81b15dfd",
    "e3549451"
